@@ -461,8 +461,8 @@ public final class CrateService {
         CrateDefinition d = catalog.get(crateId);
         try {
             db.tx(c -> {
-                insertLedger(c, d.realm(), account, crateId, 1, KIND_ADMIN_GRANT, "test", "t" + n + UUID.randomUUID(), null, "test", clock.millis());
-                addBalance(c, d.realm(), account, crateId, 1);
+                insertLedger(c, d.realm(), account, crateId, n, KIND_ADMIN_GRANT, "test", "t" + UUID.randomUUID(), null, "test", clock.millis());
+                addBalance(c, d.realm(), account, crateId, n);
                 return null;
             });
         } catch (SQLException e) {

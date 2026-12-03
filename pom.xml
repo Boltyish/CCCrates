@@ -48,6 +48,13 @@
       <version>1.5.2</version>
       <scope>test</scope>
     </dependency>
+    <!-- Paper bundles fastutil at runtime; MockBukkit's timings init needs it on the test classpath only. -->
+    <dependency>
+      <groupId>it.unimi.dsi</groupId>
+      <artifactId>fastutil</artifactId>
+      <version>8.5.12</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>

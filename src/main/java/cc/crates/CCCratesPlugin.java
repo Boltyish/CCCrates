@@ -74,6 +74,17 @@ public final class CCCratesPlugin extends JavaPlugin {
     private CrateController controller;
     private boolean ready;
 
+    /** Used by the real server loader. */
+    public CCCratesPlugin() {
+        super();
+    }
+
+    /** Test seam required by MockBukkit; never used by the real server. */
+    protected CCCratesPlugin(org.bukkit.plugin.java.JavaPluginLoader loader, org.bukkit.plugin.PluginDescriptionFile description,
+                             File dataFolder, File file) {
+        super(loader, description, dataFolder, file);
+    }
+
     // ---- accessors used by tests and tooling
     public ProducerManager producers() {
         return producers;
@@ -201,6 +212,7 @@ public final class CCCratesPlugin extends JavaPlugin {
     @Override
     public void onDisable() {
         ready = false;
+        Bukkit.getScheduler().cancelTasks(this);
         for (Player p : Bukkit.getOnlinePlayers()) {
             if (p.getOpenInventory().getTopInventory().getHolder() instanceof GuiHolder) {
                 p.closeInventory();
