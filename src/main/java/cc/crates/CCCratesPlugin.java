@@ -183,8 +183,9 @@ public final class CCCratesPlugin extends JavaPlugin {
                 }
             });
             getServer().getPluginManager().registerEvents(new CrateBlockListener(placements, controller), this);
-            getServer().getPluginManager().registerEvents(
-                    new SessionListener(this, realms, service, controller, () -> settings.settleTicks()), this);
+            SessionListener sessions = new SessionListener(this, realms, service, controller, () -> settings.settleTicks());
+            getServer().getPluginManager().registerEvents(sessions, this);
+            sessions.sweepOnline();
 
             CratesCommand crates = new CratesCommand(this, controller, producers, placements, () -> settings,
                     this::reloadConfigSafely, this::statusLines);

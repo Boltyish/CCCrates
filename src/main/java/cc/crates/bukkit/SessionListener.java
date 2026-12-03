@@ -54,6 +54,13 @@ public final class SessionListener implements Listener {
         Bukkit.getScheduler().runTask(plugin, realms::rebuild);
     }
 
+    /** After enable/reload: record verified accounts of players who are already online. */
+    public void sweepOnline() {
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            later(p);
+        }
+    }
+
     private void later(Player p) {
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (!p.isOnline()) {

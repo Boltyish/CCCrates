@@ -15,7 +15,7 @@ Realm-isolated virtual-key crates and automatic weekly challenges for **Clark Co
 Build and test:
 
 ```bash
-mvn -B clean verify      # 150 tests, builds target/CCCrates-1.0.0.jar
+mvn -B clean verify      # 153 tests, builds target/CCCrates-1.0.0.jar
 ```
 
 Docs: [`docs/OPERATIONS.md`](docs/OPERATIONS.md) (enable checklist, recovery, rollback) and
