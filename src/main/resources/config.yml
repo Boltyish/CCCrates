@@ -1,4 +1,4 @@
-# CCCrates 1.0.0 - Clark County SMP | New Horizons
+# CCCrates 1.0.1 - Clark County SMP | New Horizons
 # Realm-scoped (SURVIVAL / ONEBLOCK) virtual-key crates. Keys are free, account-bound grants; there is nothing to buy,
 # trade or wager. Everything that could mint keys or touch an inventory is OFF or LOCKED until you verify and enable it.
 # Edit, then run: /crate admin reload   (invalid values fall back to the safest option and are reported in the console)

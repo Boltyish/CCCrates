@@ -73,3 +73,10 @@ becomes `UNCERTAIN` on the next start and is never redelivered or discarded auto
 
 There are no wildcard nodes. Grant `cccrates.admin` only to the owner group, preferably with the same verified-owner
 context you use for other owner permissions.
+
+## Diagnosing "not eligible" reports (1.0.1+)
+* A refused `/crates` or `/challenges` tells the player the failing fact; the console logs
+  `[realm] denied <player> in '<world>': <reason>` once a minute per player.
+* Boot log line `[auth] bound to <plugin>: <signature>` confirms the login API was resolved. If it says `could not bind`,
+  the reason follows and every player is refused (fail closed) until it is fixed.
+* `/crates admin status` and `/crates admin realm` run from the console as well as in game.

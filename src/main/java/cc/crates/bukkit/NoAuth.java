@@ -13,4 +13,9 @@ public final class NoAuth implements AuthAdapter {
     public String describe() {
         return "NONE (everything locked)";
     }
+
+    @Override
+    public boolean healthy() {
+        return false;
+    }
 }

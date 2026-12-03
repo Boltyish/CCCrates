@@ -42,6 +42,7 @@ public final class CrateController {
     private final Supplier<Settings> settings;
     private final Supplier<OneBlockAdapter> oneblock;
     private final Set<UUID> opening = Collections.synchronizedSet(new HashSet<>());
+    private final Map<UUID, Long> deniedLogged = new java.util.concurrent.ConcurrentHashMap<>();
 
     public CrateController(Plugin plugin, RealmService realms, CrateService service, DeliveryService delivery,
                            Supplier<Settings> settings, Supplier<OneBlockAdapter> oneblock) {
@@ -67,11 +68,18 @@ public final class CrateController {
         }
     }
 
-    /** Scope or a denial message (no GUI, no key use). */
+    /** Scope or a denial message (no GUI, no key use). The denial names its reason and is logged (at most once a minute per player). */
     public Optional<Scope> requireScope(Player p) {
         Optional<Scope> s = realms.scopeOf(p);
         if (s.isEmpty()) {
-            Msg.bad(p, "Crates are only available in an eligible, verified realm after you have logged in. Head to Survival and try again.");
+            String why = realms.denialReason(p).orElse("not eligible right now");
+            Msg.bad(p, "Crates are only available in an eligible, verified realm after you have logged in. Head to Survival and try again. (" + why + ")");
+            long now = System.currentTimeMillis();
+            Long last = deniedLogged.get(p.getUniqueId());
+            if (last == null || now - last >= 60_000L) {
+                deniedLogged.put(p.getUniqueId(), now);
+                plugin.getLogger().info("[realm] denied " + p.getName() + " in '" + p.getWorld().getName() + "': " + why);
+            }
         }
         return s;
     }

@@ -64,7 +64,7 @@ class ScannerAndMetadataTest {
         try (var in = getClass().getResourceAsStream("/plugin.yml")) {
             PluginDescriptionFile d = new PluginDescriptionFile(in);
             assertEquals("CCCrates", d.getName());
-            assertEquals("1.0.0", d.getVersion());
+            assertEquals("1.0.1", d.getVersion());
             assertEquals("cc.crates.CCCratesPlugin", d.getMain());
             assertEquals("1.16", d.getAPIVersion());
             var perms = d.getPermissions();

@@ -7,4 +7,14 @@ public interface AuthAdapter {
     boolean isAuthenticated(Player player);
 
     String describe();
+
+    /** Resolve the underlying API now (enable, reload) and return a one-line report. Never throws. */
+    default String probe() {
+        return describe();
+    }
+
+    /** False when the login check itself is unavailable (plugin missing, API not found, call failing), as opposed to "not logged in". */
+    default boolean healthy() {
+        return true;
+    }
 }

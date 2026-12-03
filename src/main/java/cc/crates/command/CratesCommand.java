@@ -67,7 +67,10 @@ public final class CratesCommand implements TabExecutor {
     public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         String sub = args.length == 0 ? "" : args[0].toLowerCase(Locale.ROOT);
         if (sub.equals("admin")) {
-            if (!sender.hasPermission("cccrates.admin")) {
+            // The server console is the owner by definition; a default-false permission is otherwise never granted to it.
+            boolean console = sender instanceof org.bukkit.command.ConsoleCommandSender
+                    || sender instanceof org.bukkit.command.RemoteConsoleCommandSender;
+            if (!console && !sender.hasPermission("cccrates.admin")) {
                 Msg.bad(sender, "You do not have permission.");
                 return true;
             }

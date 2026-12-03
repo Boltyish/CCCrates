@@ -148,6 +148,40 @@ public final class RealmService {
                 online && transitions.isSettled(p), eligible);
     }
 
+    /**
+     * Why this player currently has no realm scope (player hint and console diagnostics); empty when every fact checks out.
+     * Re-reads the same per-player facts as {@link #contextOf}, so the two cannot disagree for long.
+     */
+    public Optional<String> denialReason(Player p) {
+        if (p == null || !p.isOnline() || p.isDead()) {
+            return Optional.of("you must be online and alive");
+        }
+        if (!auth.isAuthenticated(p)) {
+            return Optional.of(auth.healthy() ? "you have not logged in yet" : "the login check is unavailable, please tell staff");
+        }
+        GameMode gm = p.getGameMode();
+        if (gm != GameMode.SURVIVAL && gm != GameMode.ADVENTURE) {
+            return Optional.of("switch to survival or adventure mode");
+        }
+        World w = p.getWorld();
+        Optional<Binding> b = gate.binding(w.getUID());
+        if (b.isEmpty()) {
+            return Optional.of("world '" + w.getName() + "' is not a crate world");
+        }
+        if (!gate.isRealmEnabled(b.get().realm())) {
+            return Optional.of(b.get().realm() + " crates are locked");
+        }
+        String group = groups.groupOf(w.getName()).orElse(null);
+        if (!b.get().inventoryGroup().equals(group)) {
+            return Optional.of("inventory group '" + (group == null ? "unknown" : group) + "' does not match '"
+                    + b.get().inventoryGroup() + "'");
+        }
+        if (!transitions.isSettled(p)) {
+            return Optional.of("your inventory is still switching, try again in a moment");
+        }
+        return Optional.empty();
+    }
+
     public Optional<Scope> scopeOf(Player p) {
         if (p == null) {
             return Optional.empty();

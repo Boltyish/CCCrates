@@ -56,7 +56,7 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * CCCrates 1.0.0. Fail-closed: invalid catalogs or an unusable database disable the plugin entirely (no rewards at all).
+ * CCCrates 1.0.1. Fail-closed: invalid catalogs or an unusable database disable the plugin entirely (no rewards at all).
  * Everything that mints keys or touches inventories is off or locked until the owner verifies and enables it in config.yml.
  */
 public final class CCCratesPlugin extends JavaPlugin {
@@ -159,6 +159,7 @@ public final class CCCratesPlugin extends JavaPlugin {
             getServer().getPluginManager().registerEvents(realms.transitions(), this);
             realms.transitions().beginAll(Bukkit.getOnlinePlayers());
             realms.rebuild();
+            getLogger().info("[auth] " + realms.auth().probe() + " | [groups] " + realms.groups().describe());
 
             producers = new ProducerManager(service, () -> settings, realms::gate, clock);
             getServer().getServicesManager().register(CCCratesApi.class, producers, this, ServicePriority.Normal);
@@ -301,7 +302,7 @@ public final class CCCratesPlugin extends JavaPlugin {
     }
 
     private AuthAdapter buildAuth(Settings s) {
-        return "OPENLOGIN".equalsIgnoreCase(s.authProvider()) ? new OpenLoginAuth(s.authPlugin()) : new NoAuth();
+        return "OPENLOGIN".equalsIgnoreCase(s.authProvider()) ? new OpenLoginAuth(s.authPlugin(), getLogger()) : new NoAuth();
     }
 
     private GroupAdapter buildGroups(Settings s) {
@@ -405,8 +406,9 @@ public final class CCCratesPlugin extends JavaPlugin {
         @Override
         public List<String> playerNotes() {
             return List.of("Virtual-key crates with full odds previews (/crates).",
-                    "Weekly challenges tracked automatically (/challenges) once the server enables them.",
-                    "Survival and OneBlock rewards are kept separate.");
+                    "Weekly challenges tracked automatically (/challenges).",
+                    "Survival and OneBlock rewards are kept separate.",
+                    "Fixed: logged-in players in the Survival worlds are now recognised, and a locked crate menu tells you why.");
         }
     }
 }

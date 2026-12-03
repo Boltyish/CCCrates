@@ -33,10 +33,19 @@ public final class TransitionTracker implements Listener {
         readyAt.put(p.getUniqueId(), millis.getAsLong() + settleTicks.getAsInt() * 50L);
     }
 
-    /** Players never seen (e.g. plugin loaded mid-session) are treated as in transition until observed once. */
+    /**
+     * Players never observed (join missed, e.g. plugin loaded mid-session) start their settle window on first sight, so
+     * they are denied for the settle period only and never stay locked out for the whole session.
+     */
     public boolean isSettled(Player p) {
+        long now = millis.getAsLong();
         Long t = readyAt.get(p.getUniqueId());
-        return t != null && millis.getAsLong() >= t;
+        if (t == null) {
+            long window = settleTicks.getAsInt() * 50L;
+            readyAt.putIfAbsent(p.getUniqueId(), now + window);
+            return window == 0;
+        }
+        return now >= t;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

@@ -116,6 +116,24 @@ class RealmServiceTest {
     }
 
     @Test
+    void denialReasonNamesTheFailingFactAndIsEmptyWhenEligible() {
+        PlayerMock p = k.player("Alex", k.survival);
+        assertTrue(k.realms.denialReason(p).isEmpty());
+
+        k.authenticated.remove("Alex");
+        assertTrue(k.realms.denialReason(p).orElseThrow().contains("not logged in"));
+        k.authenticated.add("Alex");
+
+        k.transitions.begin(p);
+        assertTrue(k.realms.denialReason(p).orElseThrow().contains("switching"));
+        k.kit.clock.advanceSeconds(2);
+        assertTrue(k.realms.denialReason(p).isEmpty());
+
+        PlayerMock lobby = k.player("InLobby", k.lobby);
+        assertTrue(k.realms.denialReason(lobby).orElseThrow().contains("not a crate world"));
+    }
+
+    @Test
     void movingToLobbyRevokesScopeImmediately() {
         PlayerMock p = k.player("Alex", k.survival);
         var scope = k.realms.scopeOf(p).orElseThrow();
