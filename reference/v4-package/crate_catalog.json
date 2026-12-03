@@ -1,0 +1,1823 @@
+{
+  "schema_version": 2,
+  "status": "proposed_balance_review_required",
+  "scope": "survival",
+  "currency": "free account-bound virtual keys; never purchased, traded or wagered",
+  "weights_percent": [
+    28,
+    22,
+    18,
+    12,
+    9,
+    6,
+    4,
+    1
+  ],
+  "issuance_policy": {
+    "ordinary_non_daily_aggregate": "Maximum 5 regular Survival keys per account per Pacific calendar week (Monday midnight America/Los_Angeles), including at most 1 high-tier key. Daily and Christmas have separate limits. All individual caps apply; earn through verified objectives only, no automatic grants. Monthly, event and season limits remain; no separate multi-week cooldown. Never bypass caps using alternate sources. Enable internal sources after owner approval and verification; external sources wait for dependencies.",
+    "daily": "1 per completed calendar week",
+    "christmas": "Present 3/week, Frostfall 2/week, Santa’s 2/event, separate from regular and Daily caps; each milestone one-time per event; all sources combined obey each crate cap.",
+    "manual_grants": "owner-only, audited, default same caps; no bypass by alternate source",
+    "source_default": "Internal automatic tracking coded now, enable only after approved configuration and verified tests; external producers remain dormant until compatible, enabled and configured; no recursive key rewards.",
+    "high_tier_ids": [
+      "epic",
+      "legendary",
+      "mythic",
+      "lifesteal",
+      "champion",
+      "monthly",
+      "mystery",
+      "inferno",
+      "void",
+      "nightmare",
+      "treasure",
+      "new_horizons"
+    ]
+  },
+  "crates": [
+    {
+      "id": "common",
+      "name": "Common",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "4/week",
+      "key_source": "Complete 3 distinct basic Survival objectives.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Bread"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Oak Logs"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Coal"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "2 Diamonds"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "3 distinct basic objective completions per grant"
+    },
+    {
+      "id": "rare",
+      "name": "Rare",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Complete 5 distinct basic Survival objectives.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Gold Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "32 Spruce Logs"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "5 Diamonds"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "5 distinct basic objective completions per grant"
+    },
+    {
+      "id": "epic",
+      "name": "Epic",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete 3 distinct advanced Survival objectives.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "24 Iron Ingots"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "24 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "3 Golden Apples"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Pickaxe"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Chestplate"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "3 advanced objective completions"
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete a major weekly challenge: mine 100 eligible ores, harvest 256 crops and defeat 50 eligible hostile mobs.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Iron Ingots"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "24 Gold Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "32 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "5 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Diamond Helmet"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Netherite Scrap"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Netherite Ingot"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "all three thresholds"
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete a difficult multi-part weekly challenge: mine 200 eligible ores, defeat 100 eligible hostile mobs and discover 10 eligible new chunks.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 XP Bottles"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "24 Gold Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "5 Diamonds"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "6 Diamonds"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Golden Apples + 4 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Diamond Chestplate (Protection II)"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Netherite Scrap"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Netherite Ingot + 4 Diamonds"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "all three thresholds"
+    },
+    {
+      "id": "miner",
+      "name": "Miner",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Mine 100 naturally generated eligible ore blocks.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "24 Torches"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Coal"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "12 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Redstone"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Gold Ingots"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Iron Pickaxe (Efficiency III)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Pickaxe (Fortune II)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "100 eligible ore blocks"
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Harvest 256 fully grown eligible crops.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Wheat"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Carrots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Potatoes"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Bone Meal"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Pumpkins"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "8 Cooked Beef + 8 Bread"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Iron Hoe (Unbreaking III)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Hoe (Efficiency IV)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "256 mature crops"
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Place 256 eligible building blocks that remain placed after validation.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "64 Cobblestone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "32 Oak Logs"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "32 Stone Bricks"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "32 Glass"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "32 Terracotta"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "16 Lanterns"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "32 Quartz Blocks"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "64 Quartz Blocks"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "256 net eligible placements"
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Defeat 50 eligible hostile mobs.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Bones"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Arrows"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 String"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Cooked Beef"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Gunpowder"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Ender Pearls"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Bow (Power III)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Bow (Power IV, Unbreaking II)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "50 eligible hostile mobs"
+    },
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Discover 5 previously unvisited eligible chunks across distinct areas.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Bread"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Torches"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "4 Ender Pearls"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "1 Compass + 1 Map"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Water Breathing Potions (3 min)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Golden Apple + 2 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Boots (Feather Falling IV)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "5 eligible chunks; deduplicate per account"
+    },
+    {
+      "id": "warrior",
+      "name": "Warrior",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Defeat 40 eligible hostile mobs with a sword.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Cooked Beef"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "12 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Iron Sword (Sharpness II)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Shield + 2 Golden Apples"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Sword"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Sword (Sharpness III, Unbreaking II)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "40 eligible sword kills"
+    },
+    {
+      "id": "berserker",
+      "name": "Berserker",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Defeat 40 eligible hostile mobs with an axe.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Cooked Porkchops"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "12 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "1 Strength Potion (3 min)"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Iron Axe (Sharpness II)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Axe"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Axe (Sharpness III, Unbreaking II)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "40 eligible axe kills"
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Successfully block 30 eligible hostile mob attacks with a shield.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "1 Shield"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Iron Chestplate (Protection II)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Helmet (Protection II)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Chestplate (Protection III)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "30 verified blocks; throttle repeated attacks"
+    },
+    {
+      "id": "archer",
+      "name": "Archer",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Defeat 30 eligible hostile mobs with a bow or crossbow.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Arrows"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 String"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Feathers"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "1 Bow (Power I)"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Crossbow (Quick Charge I)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Bow (Power II)"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Crossbow (Quick Charge II)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Bow (Power IV, Unbreaking II)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "30 eligible ranged kills"
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchemist",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Brew 12 completed eligible potions.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Glass Bottles"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Nether Wart"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "4 Blaze Powder"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Redstone + 4 Glowstone Dust"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Fire Resistance Potions (3 min)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Healing Potions (Instant Health I)"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Strength Potions (3 min)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "3 Healing Potions (Instant Health II)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "12 resulting potions, not ingredient moves"
+    },
+    {
+      "id": "enchanter",
+      "name": "Enchanter",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Enchant 5 eligible items using an enchanting table.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Lapis Lazuli"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Books"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Lapis Lazuli"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Book (Unbreaking I)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Book (Efficiency II)"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Book (Protection III)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Book (Mending)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "5 completed paid-XP vanilla enchant actions"
+    },
+    {
+      "id": "lifesteal",
+      "name": "Lifesteal",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "While verified as an active Lifesteal participant, defeat 40 eligible hostile mobs in Survival.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Cooked Beef"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Shield"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Sword (Sharpness II)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Totem of Undying"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "CCLifesteal",
+      "objective_threshold": "40 eligible hostile mobs; no PvP kill farming or hearts"
+    },
+    {
+      "id": "champion",
+      "name": "Champion",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete 3 distinct advanced combat challenges in a week.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "24 Cooked Beef"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Diamond Axe (Sharpness II)"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Chestplate (Protection II)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Sword (Sharpness III, Unbreaking III, named County Champion)"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "3 distinct advanced combat objectives"
+    },
+    {
+      "id": "daily",
+      "name": "Daily",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete all seven claims of the current Survival daily calendar.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Bread"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Oak Logs"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Diamond"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "4 Diamonds"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "CCRewards",
+      "objective_threshold": "1 completed calendar week"
+    },
+    {
+      "id": "weekly",
+      "name": "Weekly",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete 5 distinct weekly Survival objectives.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Bread"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "5 Diamonds"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "5 distinct weekly objectives"
+    },
+    {
+      "id": "monthly",
+      "name": "Monthly",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/month",
+      "key_source": "Complete 3 distinct weekly Survival challenges within the same Pacific calendar month.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 XP Bottles"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "32 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "24 Gold Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "3 Golden Apples"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "5 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Netherite Scrap"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Block"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "3 distinct week IDs"
+    },
+    {
+      "id": "vote",
+      "name": "Vote",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Cast a verified server vote through the installed voting integration.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Bread"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Oak Logs"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Gold Ingots"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "3 Diamonds"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "verified vote provider",
+      "objective_threshold": "1 unique verified vote; no raw client events"
+    },
+    {
+      "id": "event",
+      "name": "Event",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/event",
+      "key_source": "Complete an owner-approved server event objective.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Cookies"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Netherite Scrap"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "approved event provider",
+      "objective_threshold": "1 unique event completion"
+    },
+    {
+      "id": "mystery",
+      "name": "Mystery",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete the published rotating mystery objective.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Cobblestone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Bread"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Block"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "1 approved weekly objective ID"
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "In the Nether, discover 5 eligible new chunks and defeat 30 eligible hostile mobs.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Blackstone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Quartz"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Gold Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Glowstone Dust"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Fire Resistance Potions (3 min)"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Netherite Scrap"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Netherite Ingot"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "both thresholds"
+    },
+    {
+      "id": "void",
+      "name": "Void",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "In the End, discover 5 eligible new chunks and defeat 20 eligible hostile mobs.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 End Stone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Purpur Blocks"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "4 Ender Pearls"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Chorus Fruit"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Obsidian"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Shulker Shell"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Shulker Box + 3 Diamonds"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "both thresholds"
+    },
+    {
+      "id": "frostbite",
+      "name": "Frostbite",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete snowy-biome objectives: discover 5 eligible new chunks and collect 32 naturally occurring snow or ice blocks.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Snow Blocks"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Packed Ice"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Spruce Logs"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Lanterns"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Boots (Feather Falling IV, named Frostwalker)"
+        }
+      ],
+      "high_tier": false,
+      "source_provider": "internal",
+      "objective_threshold": "both thresholds"
+    },
+    {
+      "id": "nightmare",
+      "name": "Nightmare",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Defeat 50 eligible hostile mobs at night in the Survival Overworld.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Bones"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Rotten Flesh + 8 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Gunpowder"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "4 Ender Pearls"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Sword (Sharpness II)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Totem of Undying"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "50 eligible kills during world night"
+    },
+    {
+      "id": "treasure",
+      "name": "Treasure",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/week",
+      "key_source": "Complete a multi-part resource challenge: mine 100 eligible ores, collect 16 naturally generated gold ores and discover 5 eligible new chunks.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "24 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "3 Golden Apples"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "6 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Block"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "2 Diamond Blocks"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "internal",
+      "objective_threshold": "all three thresholds"
+    },
+    {
+      "id": "new_horizons",
+      "name": "New Horizons",
+      "realm": "survival",
+      "enabled_by_default": true,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "1/season",
+      "key_source": "Complete a published owner-approved major server milestone.",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Spruce Logs"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "32 Stone Bricks"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "24 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Diamond Pickaxe (Efficiency III)"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Pickaxe (Efficiency IV, Unbreaking III, named New Horizons)"
+        }
+      ],
+      "high_tier": true,
+      "source_provider": "approved milestone provider",
+      "objective_threshold": "1 unique season milestone"
+    },
+    {
+      "id": "present",
+      "name": "Present",
+      "realm": "survival",
+      "enabled_by_default": false,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "3/week",
+      "key_source": "Find 5 unique presents (once per event).; Complete a verified festive quest (one per distinct quest completion).",
+      "source_provider": "CCChristmas (advent also requires CCRewards)",
+      "seasonal": true,
+      "high_tier": false,
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Cookies"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "32 Spruce Logs"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Snow Blocks"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Lanterns"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond"
+        }
+      ]
+    },
+    {
+      "id": "frostfall",
+      "name": "Frostfall",
+      "realm": "survival",
+      "enabled_by_default": false,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/week",
+      "key_source": "Find 10 unique presents (once per event).; Complete the weekly Christmas challenge.; Defeat the Frost Guardian (one eligible completion per week).",
+      "source_provider": "CCChristmas (advent also requires CCRewards)",
+      "seasonal": true,
+      "high_tier": false,
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Packed Ice"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Netherite Scrap"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Pickaxe (Efficiency IV)"
+        }
+      ]
+    },
+    {
+      "id": "santas",
+      "name": "Santa’s",
+      "realm": "survival",
+      "enabled_by_default": false,
+      "key_source_enabled_by_default": false,
+      "issuance_cap": "2/event",
+      "key_source": "Find all 20 unique presents (once per event).; Complete 8 distinct advent rewards (once per event; CCRewards required).",
+      "source_provider": "CCChristmas (advent also requires CCRewards)",
+      "seasonal": true,
+      "high_tier": false,
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "Christmas Collectible + 16 Cookies"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "32 XP Bottles"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "3 Golden Apples"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "5 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Diamond Chestplate (Protection III)"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Netherite Scrap"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Netherite Ingot"
+        }
+      ]
+    }
+  ],
+  "objective_tuning_status": "Proposed thresholds, including newly specified compound and combat objectives; approve before activation. No time-online grinding requirement.",
+  "objective_policy": "Track automatically, without accepting a quest. Publish current-week objectives and progress. Player chooses which completed eligible objective to redeem for a free key; capped objectives cannot consume completion credit or grant duplicate keys. Define distinct objective IDs, tier classification and credit consumption; no reusing the same objective completion for multiple progression claims; weekly and monthly meta objectives intentionally recognize distinct completions. Avoid double counting, including cancelled events and VeinMiner/TreeFeller synthetic events. Persist across restart. Reset weekly counters at Pacific Monday; monthly/event/season/lifetime ledgers use their own IDs. Show expiry and limits up front."
+}

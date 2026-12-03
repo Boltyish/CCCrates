@@ -1,0 +1,2 @@
+CCCrates V4 — Clark County SMP | New Horizons
+Start with CLAUDE_HANDOFF.md and CCIS.md. JSON catalogs are canonical; text files are generated review copies. 30 regular + 3 Christmas + 10 OneBlock = 43 crates, 344 reward outcomes; 100 Survival weekly rotations, 700 daily slots. No OneBlock or Christmas activation yet. Claude implements CCCrates; Codex standby for CCLobbyGuard only. All new numerical challenge details are tuning defaults pending owner review. Pure Java scaffold is reference code, not a deployable plugin. No live server modifications.

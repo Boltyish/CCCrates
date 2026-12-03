@@ -1,0 +1,30 @@
+name: CCCrates
+version: ${project.version}
+main: cc.crates.CCCratesPlugin
+api-version: '1.16'
+load: POSTWORLD
+authors: [Clark County SMP]
+description: Realm-isolated virtual-key crates and automatic weekly challenges for Clark County SMP | New Horizons.
+softdepend: [plsjstlogin, My_Worlds, MyWorlds, ZNPCsPlus, CCLobbyGuard, CCRewards, CCChristmas, CCOneBlock, CCLifesteal, CCUpdates, LuckPerms]
+commands:
+  crates:
+    description: Open the crates menu (keys, previews, claims)
+    aliases: [crate]
+    usage: /crates [preview <crate>|keys|open <crate>|claim|guaranteed [on|off]]
+  challenges:
+    description: Weekly automatic challenges
+    aliases: [challenge]
+    usage: /challenges
+permissions:
+  cccrates.use:
+    description: Use /crates and /challenges (requires a verified realm session)
+    default: true
+  cccrates.preview:
+    description: Preview crate odds
+    default: true
+  cccrates.keys:
+    description: View own key balances
+    default: true
+  cccrates.admin:
+    description: Owner tools (grant/take keys, placements, reconciliation, reload). Not granted to anyone by default, not even operators.
+    default: false

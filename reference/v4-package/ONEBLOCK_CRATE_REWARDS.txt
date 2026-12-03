@@ -1,0 +1,134 @@
+CLARK COUNTY SMP | NEW HORIZONS
+V4 — proposed configuration, not deployed
+{'ordinary': '1 per account per event week across ordinary themed sources', 'daily': '1 per completed OneBlock calendar week', 'weekly_challenge': '1 per account per challenge week', 'milestones': 'once per account per explicitly approved milestone; Starter once per account lifetime'}
+
+ONEBLOCK STARTER | oneblock:starter | cap: 1 lifetime
+Earn: Break your first 50 verified OneBlocks; lifetime account milestone.
+Provider: CCOneBlock
+Phase alias: basic
+ 28%  8 Dirt
+ 22%  16 Cobblestone
+ 18%  8 Oak Planks
+ 12%  8 Torches
+  9%  8 Wheat Seeds
+  6%  4 Bone Meal
+  4%  8 Oak Logs
+  1%  4 Iron Ingots
+
+ONEBLOCK BUILDER | oneblock:builder | cap: 1/week
+Earn: Complete the verified island building challenge (proposed 128 net eligible placements).
+Provider: CCOneBlock
+Phase alias: basic
+ 28%  32 Cobblestone
+ 22%  24 Oak Planks
+ 18%  16 Stone Bricks
+ 12%  16 Glass
+  9%  8 Oak Logs
+  6%  8 Lanterns
+  4%  32 Spruce Planks
+  1%  64 Stone Bricks
+
+ONEBLOCK FARMER | oneblock:farmer | cap: 1/week
+Earn: Harvest 128 fully grown eligible island crops.
+Provider: CCOneBlock
+Phase alias: farming
+ 28%  8 Wheat
+ 22%  8 Carrots
+ 18%  8 Potatoes
+ 12%  8 Bone Meal
+  9%  4 Pumpkin Seeds
+  6%  4 Melon Seeds
+  4%  8 Sugar Cane
+  1%  16 Bone Meal + 8 Wheat
+
+ONEBLOCK MINER | oneblock:miner | cap: 1/week
+Earn: Break 250 verified regenerating OneBlocks.
+Provider: CCOneBlock
+Phase alias: mining
+ 28%  16 Cobblestone
+ 22%  8 Coal
+ 18%  4 Iron Ingots
+ 12%  8 Redstone
+  9%  4 Lapis Lazuli
+  6%  4 Gold Ingots
+  4%  8 Iron Ingots
+  1%  1 Diamond
+
+ONEBLOCK ENGINEER | oneblock:engineer | cap: 1/week
+Earn: Complete a verified island crafting or redstone challenge; exact recipe objective set with phase design.
+Provider: CCOneBlock
+Phase alias: redstone
+ 28%  8 Redstone
+ 22%  8 Stone
+ 18%  4 Iron Ingots
+ 12%  4 Quartz
+  9%  2 Redstone Torches + 8 Redstone
+  6%  2 Repeaters
+  4%  2 Pistons
+  1%  2 Comparators + 8 Redstone
+
+ONEBLOCK HUNTER | oneblock:hunter | cap: 1/week
+Earn: Defeat 25 eligible island mobs.
+Provider: CCOneBlock
+Phase alias: hostile_mobs
+ 28%  8 Bones
+ 22%  8 String
+ 18%  8 Arrows
+ 12%  8 Rotten Flesh
+  9%  4 Gunpowder
+  6%  4 Leather
+  4%  8 XP Bottles
+  1%  1 Bow with Power I
+
+ONEBLOCK EXPLORER | oneblock:explorer | cap: 1/week
+Earn: Unlock a new eligible island phase; credit once per phase.
+Provider: CCOneBlock
+Phase alias: exploration
+ 28%  16 Torches
+ 22%  8 Bread
+ 18%  8 Cooked Beef
+ 12%  4 Leather
+  9%  4 Ender Pearls
+  6%  8 XP Bottles
+  4%  1 Golden Apple
+  1%  1 Diamond
+
+ONEBLOCK DAILY | oneblock:daily | cap: 1/week
+Earn: Complete all seven claims of the separate OneBlock weekly calendar.
+Provider: CCOneBlock + CCRewards
+Phase alias: basic
+ 28%  8 Cobblestone
+ 22%  8 Oak Planks
+ 18%  4 Bread
+ 12%  4 Torches
+  9%  4 Oak Logs
+  6%  4 Bone Meal
+  4%  4 Iron Ingots
+  1%  8 Iron Ingots
+
+ONEBLOCK WEEKLY CHALLENGE | oneblock:weekly_challenge | cap: 1/week
+Earn: Complete the published weekly island objectives and verified individual contribution.
+Provider: CCOneBlock
+Phase alias: mining
+ 28%  16 Oak Logs + 16 Cobblestone
+ 22%  8 Iron Ingots
+ 18%  8 Gold Ingots
+ 12%  8 XP Bottles
+  9%  1 Golden Apple
+  6%  1 Diamond
+  4%  2 Diamonds
+  1%  3 Diamonds
+
+ONEBLOCK ISLAND MASTER | oneblock:island_master | cap: 1 lifetime per configured milestone
+Earn: Reach a configured major island progression milestone; once per account per milestone.
+Provider: CCOneBlock
+Phase alias: advanced
+ 28%  16 Iron Ingots
+ 22%  16 Gold Ingots
+ 18%  16 XP Bottles
+ 12%  2 Golden Apples
+  9%  2 Diamonds
+  6%  3 Diamonds
+  4%  4 Diamonds
+  1%  1 Diamond Pickaxe with Unbreaking I
+

@@ -1,0 +1,1004 @@
+CCRewards: 100 proposed seven-day Survival rotations (700 slots).
+Day 7 is unlocked on Sunday; one free Daily key only after all seven days are claimed.
+Missed days can be claimed before the current week ends. All claims and completion bonuses are realm-scoped.
+
+Rotation 001: Miner
+  Day 1: 16 Coal
+  Day 2: 12 Iron Ingots
+  Day 3: 8 Gold Ingots
+  Day 4: 16 Redstone
+  Day 5: 8 Lapis Lazuli
+  Day 6: 16 Torches
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 002: Miner
+  Day 1: 12 Iron Ingots
+  Day 2: 8 Gold Ingots
+  Day 3: 16 Redstone
+  Day 4: 8 Lapis Lazuli
+  Day 5: 16 Torches
+  Day 6: 16 Coal
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 003: Miner
+  Day 1: 8 Gold Ingots
+  Day 2: 16 Redstone
+  Day 3: 8 Lapis Lazuli
+  Day 4: 16 Torches
+  Day 5: 16 Coal
+  Day 6: 12 Iron Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 004: Miner
+  Day 1: 16 Redstone
+  Day 2: 8 Lapis Lazuli
+  Day 3: 16 Torches
+  Day 4: 16 Coal
+  Day 5: 12 Iron Ingots
+  Day 6: 8 Gold Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 005: Miner
+  Day 1: 8 Lapis Lazuli
+  Day 2: 16 Torches
+  Day 3: 16 Coal
+  Day 4: 12 Iron Ingots
+  Day 5: 8 Gold Ingots
+  Day 6: 16 Redstone
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 006: Miner
+  Day 1: 16 Torches
+  Day 2: 16 Coal
+  Day 3: 12 Iron Ingots
+  Day 4: 8 Gold Ingots
+  Day 5: 16 Redstone
+  Day 6: 8 Lapis Lazuli
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 007: Miner
+  Day 1: 16 Coal
+  Day 2: 16 Torches
+  Day 3: 8 Lapis Lazuli
+  Day 4: 16 Redstone
+  Day 5: 8 Gold Ingots
+  Day 6: 12 Iron Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 008: Miner
+  Day 1: 12 Iron Ingots
+  Day 2: 16 Coal
+  Day 3: 16 Torches
+  Day 4: 8 Lapis Lazuli
+  Day 5: 16 Redstone
+  Day 6: 8 Gold Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 009: Miner
+  Day 1: 8 Gold Ingots
+  Day 2: 12 Iron Ingots
+  Day 3: 16 Coal
+  Day 4: 16 Torches
+  Day 5: 8 Lapis Lazuli
+  Day 6: 16 Redstone
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 010: Miner
+  Day 1: 16 Redstone
+  Day 2: 8 Gold Ingots
+  Day 3: 12 Iron Ingots
+  Day 4: 16 Coal
+  Day 5: 16 Torches
+  Day 6: 8 Lapis Lazuli
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 011: Farmer
+  Day 1: 16 Wheat
+  Day 2: 16 Carrots
+  Day 3: 16 Potatoes
+  Day 4: 8 Pumpkins
+  Day 5: 8 Bone Meal
+  Day 6: 8 Cooked Beef
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 012: Farmer
+  Day 1: 16 Carrots
+  Day 2: 16 Potatoes
+  Day 3: 8 Pumpkins
+  Day 4: 8 Bone Meal
+  Day 5: 8 Cooked Beef
+  Day 6: 16 Wheat
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 013: Farmer
+  Day 1: 16 Potatoes
+  Day 2: 8 Pumpkins
+  Day 3: 8 Bone Meal
+  Day 4: 8 Cooked Beef
+  Day 5: 16 Wheat
+  Day 6: 16 Carrots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 014: Farmer
+  Day 1: 8 Pumpkins
+  Day 2: 8 Bone Meal
+  Day 3: 8 Cooked Beef
+  Day 4: 16 Wheat
+  Day 5: 16 Carrots
+  Day 6: 16 Potatoes
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 015: Farmer
+  Day 1: 8 Bone Meal
+  Day 2: 8 Cooked Beef
+  Day 3: 16 Wheat
+  Day 4: 16 Carrots
+  Day 5: 16 Potatoes
+  Day 6: 8 Pumpkins
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 016: Farmer
+  Day 1: 8 Cooked Beef
+  Day 2: 16 Wheat
+  Day 3: 16 Carrots
+  Day 4: 16 Potatoes
+  Day 5: 8 Pumpkins
+  Day 6: 8 Bone Meal
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 017: Farmer
+  Day 1: 16 Wheat
+  Day 2: 8 Cooked Beef
+  Day 3: 8 Bone Meal
+  Day 4: 8 Pumpkins
+  Day 5: 16 Potatoes
+  Day 6: 16 Carrots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 018: Farmer
+  Day 1: 16 Carrots
+  Day 2: 16 Wheat
+  Day 3: 8 Cooked Beef
+  Day 4: 8 Bone Meal
+  Day 5: 8 Pumpkins
+  Day 6: 16 Potatoes
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 019: Farmer
+  Day 1: 16 Potatoes
+  Day 2: 16 Carrots
+  Day 3: 16 Wheat
+  Day 4: 8 Cooked Beef
+  Day 5: 8 Bone Meal
+  Day 6: 8 Pumpkins
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 020: Farmer
+  Day 1: 8 Pumpkins
+  Day 2: 16 Potatoes
+  Day 3: 16 Carrots
+  Day 4: 16 Wheat
+  Day 5: 8 Cooked Beef
+  Day 6: 8 Bone Meal
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 021: Builder
+  Day 1: 32 Stone Bricks
+  Day 2: 32 Spruce Planks
+  Day 3: 16 Glass
+  Day 4: 8 Lanterns
+  Day 5: 16 Terracotta
+  Day 6: 16 Scaffolding
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 022: Builder
+  Day 1: 32 Spruce Planks
+  Day 2: 16 Glass
+  Day 3: 8 Lanterns
+  Day 4: 16 Terracotta
+  Day 5: 16 Scaffolding
+  Day 6: 32 Stone Bricks
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 023: Builder
+  Day 1: 16 Glass
+  Day 2: 8 Lanterns
+  Day 3: 16 Terracotta
+  Day 4: 16 Scaffolding
+  Day 5: 32 Stone Bricks
+  Day 6: 32 Spruce Planks
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 024: Builder
+  Day 1: 8 Lanterns
+  Day 2: 16 Terracotta
+  Day 3: 16 Scaffolding
+  Day 4: 32 Stone Bricks
+  Day 5: 32 Spruce Planks
+  Day 6: 16 Glass
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 025: Builder
+  Day 1: 16 Terracotta
+  Day 2: 16 Scaffolding
+  Day 3: 32 Stone Bricks
+  Day 4: 32 Spruce Planks
+  Day 5: 16 Glass
+  Day 6: 8 Lanterns
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 026: Builder
+  Day 1: 16 Scaffolding
+  Day 2: 32 Stone Bricks
+  Day 3: 32 Spruce Planks
+  Day 4: 16 Glass
+  Day 5: 8 Lanterns
+  Day 6: 16 Terracotta
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 027: Builder
+  Day 1: 32 Stone Bricks
+  Day 2: 16 Scaffolding
+  Day 3: 16 Terracotta
+  Day 4: 8 Lanterns
+  Day 5: 16 Glass
+  Day 6: 32 Spruce Planks
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 028: Builder
+  Day 1: 32 Spruce Planks
+  Day 2: 32 Stone Bricks
+  Day 3: 16 Scaffolding
+  Day 4: 16 Terracotta
+  Day 5: 8 Lanterns
+  Day 6: 16 Glass
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 029: Builder
+  Day 1: 16 Glass
+  Day 2: 32 Spruce Planks
+  Day 3: 32 Stone Bricks
+  Day 4: 16 Scaffolding
+  Day 5: 16 Terracotta
+  Day 6: 8 Lanterns
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 030: Builder
+  Day 1: 8 Lanterns
+  Day 2: 16 Glass
+  Day 3: 32 Spruce Planks
+  Day 4: 32 Stone Bricks
+  Day 5: 16 Scaffolding
+  Day 6: 16 Terracotta
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 031: Hunter
+  Day 1: 16 Arrows
+  Day 2: 8 Bones
+  Day 3: 8 String
+  Day 4: 8 Cooked Beef
+  Day 5: 1 Golden Apple
+  Day 6: 8 XP Bottles
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 032: Hunter
+  Day 1: 8 Bones
+  Day 2: 8 String
+  Day 3: 8 Cooked Beef
+  Day 4: 1 Golden Apple
+  Day 5: 8 XP Bottles
+  Day 6: 16 Arrows
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 033: Hunter
+  Day 1: 8 String
+  Day 2: 8 Cooked Beef
+  Day 3: 1 Golden Apple
+  Day 4: 8 XP Bottles
+  Day 5: 16 Arrows
+  Day 6: 8 Bones
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 034: Hunter
+  Day 1: 8 Cooked Beef
+  Day 2: 1 Golden Apple
+  Day 3: 8 XP Bottles
+  Day 4: 16 Arrows
+  Day 5: 8 Bones
+  Day 6: 8 String
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 035: Hunter
+  Day 1: 1 Golden Apple
+  Day 2: 8 XP Bottles
+  Day 3: 16 Arrows
+  Day 4: 8 Bones
+  Day 5: 8 String
+  Day 6: 8 Cooked Beef
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 036: Hunter
+  Day 1: 8 XP Bottles
+  Day 2: 16 Arrows
+  Day 3: 8 Bones
+  Day 4: 8 String
+  Day 5: 8 Cooked Beef
+  Day 6: 1 Golden Apple
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 037: Hunter
+  Day 1: 16 Arrows
+  Day 2: 8 XP Bottles
+  Day 3: 1 Golden Apple
+  Day 4: 8 Cooked Beef
+  Day 5: 8 String
+  Day 6: 8 Bones
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 038: Hunter
+  Day 1: 8 Bones
+  Day 2: 16 Arrows
+  Day 3: 8 XP Bottles
+  Day 4: 1 Golden Apple
+  Day 5: 8 Cooked Beef
+  Day 6: 8 String
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 039: Hunter
+  Day 1: 8 String
+  Day 2: 8 Bones
+  Day 3: 16 Arrows
+  Day 4: 8 XP Bottles
+  Day 5: 1 Golden Apple
+  Day 6: 8 Cooked Beef
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 040: Hunter
+  Day 1: 8 Cooked Beef
+  Day 2: 8 String
+  Day 3: 8 Bones
+  Day 4: 16 Arrows
+  Day 5: 8 XP Bottles
+  Day 6: 1 Golden Apple
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 041: Explorer
+  Day 1: 16 Bread
+  Day 2: 4 Ender Pearls
+  Day 3: 1 Compass
+  Day 4: 1 Map
+  Day 5: 2 Water Breathing Potions (3 min)
+  Day 6: 16 Torches
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 042: Explorer
+  Day 1: 4 Ender Pearls
+  Day 2: 1 Compass
+  Day 3: 1 Map
+  Day 4: 2 Water Breathing Potions (3 min)
+  Day 5: 16 Torches
+  Day 6: 16 Bread
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 043: Explorer
+  Day 1: 1 Compass
+  Day 2: 1 Map
+  Day 3: 2 Water Breathing Potions (3 min)
+  Day 4: 16 Torches
+  Day 5: 16 Bread
+  Day 6: 4 Ender Pearls
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 044: Explorer
+  Day 1: 1 Map
+  Day 2: 2 Water Breathing Potions (3 min)
+  Day 3: 16 Torches
+  Day 4: 16 Bread
+  Day 5: 4 Ender Pearls
+  Day 6: 1 Compass
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 045: Explorer
+  Day 1: 2 Water Breathing Potions (3 min)
+  Day 2: 16 Torches
+  Day 3: 16 Bread
+  Day 4: 4 Ender Pearls
+  Day 5: 1 Compass
+  Day 6: 1 Map
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 046: Explorer
+  Day 1: 16 Torches
+  Day 2: 16 Bread
+  Day 3: 4 Ender Pearls
+  Day 4: 1 Compass
+  Day 5: 1 Map
+  Day 6: 2 Water Breathing Potions (3 min)
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 047: Explorer
+  Day 1: 16 Bread
+  Day 2: 16 Torches
+  Day 3: 2 Water Breathing Potions (3 min)
+  Day 4: 1 Map
+  Day 5: 1 Compass
+  Day 6: 4 Ender Pearls
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 048: Explorer
+  Day 1: 4 Ender Pearls
+  Day 2: 16 Bread
+  Day 3: 16 Torches
+  Day 4: 2 Water Breathing Potions (3 min)
+  Day 5: 1 Map
+  Day 6: 1 Compass
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 049: Explorer
+  Day 1: 1 Compass
+  Day 2: 4 Ender Pearls
+  Day 3: 16 Bread
+  Day 4: 16 Torches
+  Day 5: 2 Water Breathing Potions (3 min)
+  Day 6: 1 Map
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 050: Explorer
+  Day 1: 1 Map
+  Day 2: 1 Compass
+  Day 3: 4 Ender Pearls
+  Day 4: 16 Bread
+  Day 5: 16 Torches
+  Day 6: 2 Water Breathing Potions (3 min)
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 051: Redstone
+  Day 1: 24 Redstone
+  Day 2: 8 Quartz
+  Day 3: 2 Repeaters
+  Day 4: 2 Comparators
+  Day 5: 4 Pistons
+  Day 6: 8 Iron Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 052: Redstone
+  Day 1: 8 Quartz
+  Day 2: 2 Repeaters
+  Day 3: 2 Comparators
+  Day 4: 4 Pistons
+  Day 5: 8 Iron Ingots
+  Day 6: 24 Redstone
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 053: Redstone
+  Day 1: 2 Repeaters
+  Day 2: 2 Comparators
+  Day 3: 4 Pistons
+  Day 4: 8 Iron Ingots
+  Day 5: 24 Redstone
+  Day 6: 8 Quartz
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 054: Redstone
+  Day 1: 2 Comparators
+  Day 2: 4 Pistons
+  Day 3: 8 Iron Ingots
+  Day 4: 24 Redstone
+  Day 5: 8 Quartz
+  Day 6: 2 Repeaters
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 055: Redstone
+  Day 1: 4 Pistons
+  Day 2: 8 Iron Ingots
+  Day 3: 24 Redstone
+  Day 4: 8 Quartz
+  Day 5: 2 Repeaters
+  Day 6: 2 Comparators
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 056: Redstone
+  Day 1: 8 Iron Ingots
+  Day 2: 24 Redstone
+  Day 3: 8 Quartz
+  Day 4: 2 Repeaters
+  Day 5: 2 Comparators
+  Day 6: 4 Pistons
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 057: Redstone
+  Day 1: 24 Redstone
+  Day 2: 8 Iron Ingots
+  Day 3: 4 Pistons
+  Day 4: 2 Comparators
+  Day 5: 2 Repeaters
+  Day 6: 8 Quartz
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 058: Redstone
+  Day 1: 8 Quartz
+  Day 2: 24 Redstone
+  Day 3: 8 Iron Ingots
+  Day 4: 4 Pistons
+  Day 5: 2 Comparators
+  Day 6: 2 Repeaters
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 059: Redstone
+  Day 1: 2 Repeaters
+  Day 2: 8 Quartz
+  Day 3: 24 Redstone
+  Day 4: 8 Iron Ingots
+  Day 5: 4 Pistons
+  Day 6: 2 Comparators
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 060: Redstone
+  Day 1: 2 Comparators
+  Day 2: 2 Repeaters
+  Day 3: 8 Quartz
+  Day 4: 24 Redstone
+  Day 5: 8 Iron Ingots
+  Day 6: 4 Pistons
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 061: Enchanter
+  Day 1: 8 Lapis Lazuli
+  Day 2: 8 XP Bottles
+  Day 3: 4 Books
+  Day 4: 8 Leather
+  Day 5: 8 Sugar Cane
+  Day 6: 1 Book (Unbreaking I)
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 062: Enchanter
+  Day 1: 8 XP Bottles
+  Day 2: 4 Books
+  Day 3: 8 Leather
+  Day 4: 8 Sugar Cane
+  Day 5: 1 Book (Unbreaking I)
+  Day 6: 8 Lapis Lazuli
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 063: Enchanter
+  Day 1: 4 Books
+  Day 2: 8 Leather
+  Day 3: 8 Sugar Cane
+  Day 4: 1 Book (Unbreaking I)
+  Day 5: 8 Lapis Lazuli
+  Day 6: 8 XP Bottles
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 064: Enchanter
+  Day 1: 8 Leather
+  Day 2: 8 Sugar Cane
+  Day 3: 1 Book (Unbreaking I)
+  Day 4: 8 Lapis Lazuli
+  Day 5: 8 XP Bottles
+  Day 6: 4 Books
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 065: Enchanter
+  Day 1: 8 Sugar Cane
+  Day 2: 1 Book (Unbreaking I)
+  Day 3: 8 Lapis Lazuli
+  Day 4: 8 XP Bottles
+  Day 5: 4 Books
+  Day 6: 8 Leather
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 066: Enchanter
+  Day 1: 1 Book (Unbreaking I)
+  Day 2: 8 Lapis Lazuli
+  Day 3: 8 XP Bottles
+  Day 4: 4 Books
+  Day 5: 8 Leather
+  Day 6: 8 Sugar Cane
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 067: Enchanter
+  Day 1: 8 Lapis Lazuli
+  Day 2: 1 Book (Unbreaking I)
+  Day 3: 8 Sugar Cane
+  Day 4: 8 Leather
+  Day 5: 4 Books
+  Day 6: 8 XP Bottles
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 068: Enchanter
+  Day 1: 8 XP Bottles
+  Day 2: 8 Lapis Lazuli
+  Day 3: 1 Book (Unbreaking I)
+  Day 4: 8 Sugar Cane
+  Day 5: 8 Leather
+  Day 6: 4 Books
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 069: Enchanter
+  Day 1: 4 Books
+  Day 2: 8 XP Bottles
+  Day 3: 8 Lapis Lazuli
+  Day 4: 1 Book (Unbreaking I)
+  Day 5: 8 Sugar Cane
+  Day 6: 8 Leather
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 070: Enchanter
+  Day 1: 8 Leather
+  Day 2: 4 Books
+  Day 3: 8 XP Bottles
+  Day 4: 8 Lapis Lazuli
+  Day 5: 1 Book (Unbreaking I)
+  Day 6: 8 Sugar Cane
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 071: Nether
+  Day 1: 16 Blackstone
+  Day 2: 16 Quartz
+  Day 3: 8 Gold Ingots
+  Day 4: 8 Glowstone Dust
+  Day 5: 4 Magma Cream
+  Day 6: 1 Fire Resistance Potion (3 min)
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 072: Nether
+  Day 1: 16 Quartz
+  Day 2: 8 Gold Ingots
+  Day 3: 8 Glowstone Dust
+  Day 4: 4 Magma Cream
+  Day 5: 1 Fire Resistance Potion (3 min)
+  Day 6: 16 Blackstone
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 073: Nether
+  Day 1: 8 Gold Ingots
+  Day 2: 8 Glowstone Dust
+  Day 3: 4 Magma Cream
+  Day 4: 1 Fire Resistance Potion (3 min)
+  Day 5: 16 Blackstone
+  Day 6: 16 Quartz
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 074: Nether
+  Day 1: 8 Glowstone Dust
+  Day 2: 4 Magma Cream
+  Day 3: 1 Fire Resistance Potion (3 min)
+  Day 4: 16 Blackstone
+  Day 5: 16 Quartz
+  Day 6: 8 Gold Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 075: Nether
+  Day 1: 4 Magma Cream
+  Day 2: 1 Fire Resistance Potion (3 min)
+  Day 3: 16 Blackstone
+  Day 4: 16 Quartz
+  Day 5: 8 Gold Ingots
+  Day 6: 8 Glowstone Dust
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 076: Nether
+  Day 1: 1 Fire Resistance Potion (3 min)
+  Day 2: 16 Blackstone
+  Day 3: 16 Quartz
+  Day 4: 8 Gold Ingots
+  Day 5: 8 Glowstone Dust
+  Day 6: 4 Magma Cream
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 077: Nether
+  Day 1: 16 Blackstone
+  Day 2: 1 Fire Resistance Potion (3 min)
+  Day 3: 4 Magma Cream
+  Day 4: 8 Glowstone Dust
+  Day 5: 8 Gold Ingots
+  Day 6: 16 Quartz
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 078: Nether
+  Day 1: 16 Quartz
+  Day 2: 16 Blackstone
+  Day 3: 1 Fire Resistance Potion (3 min)
+  Day 4: 4 Magma Cream
+  Day 5: 8 Glowstone Dust
+  Day 6: 8 Gold Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 079: Nether
+  Day 1: 8 Gold Ingots
+  Day 2: 16 Quartz
+  Day 3: 16 Blackstone
+  Day 4: 1 Fire Resistance Potion (3 min)
+  Day 5: 4 Magma Cream
+  Day 6: 8 Glowstone Dust
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 080: Nether
+  Day 1: 8 Glowstone Dust
+  Day 2: 8 Gold Ingots
+  Day 3: 16 Quartz
+  Day 4: 16 Blackstone
+  Day 5: 1 Fire Resistance Potion (3 min)
+  Day 6: 4 Magma Cream
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 081: Ender
+  Day 1: 4 Ender Pearls
+  Day 2: 16 End Stone
+  Day 3: 8 Obsidian
+  Day 4: 8 Purpur Blocks
+  Day 5: 8 Chorus Fruit
+  Day 6: 8 XP Bottles
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 082: Ender
+  Day 1: 16 End Stone
+  Day 2: 8 Obsidian
+  Day 3: 8 Purpur Blocks
+  Day 4: 8 Chorus Fruit
+  Day 5: 8 XP Bottles
+  Day 6: 4 Ender Pearls
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 083: Ender
+  Day 1: 8 Obsidian
+  Day 2: 8 Purpur Blocks
+  Day 3: 8 Chorus Fruit
+  Day 4: 8 XP Bottles
+  Day 5: 4 Ender Pearls
+  Day 6: 16 End Stone
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 084: Ender
+  Day 1: 8 Purpur Blocks
+  Day 2: 8 Chorus Fruit
+  Day 3: 8 XP Bottles
+  Day 4: 4 Ender Pearls
+  Day 5: 16 End Stone
+  Day 6: 8 Obsidian
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 085: Ender
+  Day 1: 8 Chorus Fruit
+  Day 2: 8 XP Bottles
+  Day 3: 4 Ender Pearls
+  Day 4: 16 End Stone
+  Day 5: 8 Obsidian
+  Day 6: 8 Purpur Blocks
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 086: Ender
+  Day 1: 8 XP Bottles
+  Day 2: 4 Ender Pearls
+  Day 3: 16 End Stone
+  Day 4: 8 Obsidian
+  Day 5: 8 Purpur Blocks
+  Day 6: 8 Chorus Fruit
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 087: Ender
+  Day 1: 4 Ender Pearls
+  Day 2: 8 XP Bottles
+  Day 3: 8 Chorus Fruit
+  Day 4: 8 Purpur Blocks
+  Day 5: 8 Obsidian
+  Day 6: 16 End Stone
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 088: Ender
+  Day 1: 16 End Stone
+  Day 2: 4 Ender Pearls
+  Day 3: 8 XP Bottles
+  Day 4: 8 Chorus Fruit
+  Day 5: 8 Purpur Blocks
+  Day 6: 8 Obsidian
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 089: Ender
+  Day 1: 8 Obsidian
+  Day 2: 16 End Stone
+  Day 3: 4 Ender Pearls
+  Day 4: 8 XP Bottles
+  Day 5: 8 Chorus Fruit
+  Day 6: 8 Purpur Blocks
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 090: Ender
+  Day 1: 8 Purpur Blocks
+  Day 2: 8 Obsidian
+  Day 3: 16 End Stone
+  Day 4: 4 Ender Pearls
+  Day 5: 8 XP Bottles
+  Day 6: 8 Chorus Fruit
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+
+Rotation 091: Supplies
+  Day 1: 8 Iron Ingots
+  Day 2: 8 Leather
+  Day 3: 16 Coal
+  Day 4: 8 Cooked Chicken
+  Day 5: 8 XP Bottles
+  Day 6: 1 Golden Apple
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Bread
+  Completion: 1 Daily Crate Key
+
+Rotation 092: Supplies
+  Day 1: 8 Leather
+  Day 2: 16 Coal
+  Day 3: 8 Cooked Chicken
+  Day 4: 8 XP Bottles
+  Day 5: 1 Golden Apple
+  Day 6: 8 Iron Ingots
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Cooked Beef
+  Completion: 1 Daily Crate Key
+
+Rotation 093: Supplies
+  Day 1: 16 Coal
+  Day 2: 8 Cooked Chicken
+  Day 3: 8 XP Bottles
+  Day 4: 1 Golden Apple
+  Day 5: 8 Iron Ingots
+  Day 6: 8 Leather
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Oak Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 094: Supplies
+  Day 1: 8 Cooked Chicken
+  Day 2: 8 XP Bottles
+  Day 3: 1 Golden Apple
+  Day 4: 8 Iron Ingots
+  Day 5: 8 Leather
+  Day 6: 16 Coal
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Spruce Logs
+  Completion: 1 Daily Crate Key
+
+Rotation 095: Supplies
+  Day 1: 8 XP Bottles
+  Day 2: 1 Golden Apple
+  Day 3: 8 Iron Ingots
+  Day 4: 8 Leather
+  Day 5: 16 Coal
+  Day 6: 8 Cooked Chicken
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Iron Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 096: Supplies
+  Day 1: 1 Golden Apple
+  Day 2: 8 Iron Ingots
+  Day 3: 8 Leather
+  Day 4: 16 Coal
+  Day 5: 8 Cooked Chicken
+  Day 6: 8 XP Bottles
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Gold Ingots
+  Completion: 1 Daily Crate Key
+
+Rotation 097: Supplies
+  Day 1: 8 Iron Ingots
+  Day 2: 1 Golden Apple
+  Day 3: 8 XP Bottles
+  Day 4: 8 Cooked Chicken
+  Day 5: 16 Coal
+  Day 6: 8 Leather
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Lapis Lazuli
+  Completion: 1 Daily Crate Key
+
+Rotation 098: Supplies
+  Day 1: 8 Leather
+  Day 2: 8 Iron Ingots
+  Day 3: 1 Golden Apple
+  Day 4: 8 XP Bottles
+  Day 5: 8 Cooked Chicken
+  Day 6: 16 Coal
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Redstone
+  Completion: 1 Daily Crate Key
+
+Rotation 099: Supplies
+  Day 1: 16 Coal
+  Day 2: 8 Leather
+  Day 3: 8 Iron Ingots
+  Day 4: 1 Golden Apple
+  Day 5: 8 XP Bottles
+  Day 6: 8 Cooked Chicken
+  Day 7: 2 Diamonds + 8 XP Bottles + 4 Quartz
+  Completion: 1 Daily Crate Key
+
+Rotation 100: Supplies
+  Day 1: 8 Cooked Chicken
+  Day 2: 16 Coal
+  Day 3: 8 Leather
+  Day 4: 8 Iron Ingots
+  Day 5: 1 Golden Apple
+  Day 6: 8 XP Bottles
+  Day 7: 2 Diamonds + 8 XP Bottles + 8 Arrows
+  Completion: 1 Daily Crate Key
+

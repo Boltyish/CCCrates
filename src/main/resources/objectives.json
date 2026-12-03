@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "PROPOSED thresholds from catalog V4; owner approval required before enabling any key source. Any recipe you do not specify stays disabled.",
+  "objectives": [
+    { "id": "miner_ores",      "name": "Ore Miner",      "tier": "BASIC",    "crate": "miner",     "description": "Mine 100 naturally generated ore blocks.",
+      "requirements": [ { "metric": "ORE_MINED", "target": 100 } ] },
+    { "id": "farmer_crops",    "name": "Harvester",      "tier": "BASIC",    "crate": "farmer",    "description": "Harvest 256 fully grown crops.",
+      "requirements": [ { "metric": "CROP_HARVESTED", "target": 256 } ] },
+    { "id": "builder_blocks",  "name": "Builder",        "tier": "BASIC",    "crate": "builder",   "description": "Place 256 building blocks that stay placed.",
+      "requirements": [ { "metric": "BLOCK_PLACED", "target": 256 } ] },
+    { "id": "hunter_mobs",     "name": "Monster Hunter", "tier": "BASIC",    "crate": "hunter",    "description": "Defeat 50 hostile mobs.",
+      "requirements": [ { "metric": "HOSTILE_KILL", "target": 50 } ] },
+    { "id": "explorer_areas",  "name": "Explorer",       "tier": "BASIC",    "crate": "explorer",  "description": "Discover 5 new areas.",
+      "requirements": [ { "metric": "CHUNK_DISCOVERED", "target": 5 } ] },
+
+    { "id": "warrior_sword",   "name": "Swordsmaster",   "tier": "ADVANCED", "crate": "warrior",   "combat": true, "description": "Defeat 40 hostile mobs with a sword.",
+      "requirements": [ { "metric": "KILL_SWORD", "target": 40 } ] },
+    { "id": "berserker_axe",   "name": "Berserker",      "tier": "ADVANCED", "crate": "berserker", "combat": true, "description": "Defeat 40 hostile mobs with an axe.",
+      "requirements": [ { "metric": "KILL_AXE", "target": 40 } ] },
+    { "id": "guardian_shield", "name": "Shield Guardian","tier": "ADVANCED", "crate": "guardian",  "combat": true, "description": "Block 30 hostile mob attacks with a shield.",
+      "requirements": [ { "metric": "SHIELD_BLOCK", "target": 30 } ] },
+    { "id": "archer_ranged",   "name": "Archer",         "tier": "ADVANCED", "crate": "archer",    "combat": true, "description": "Defeat 30 hostile mobs with a bow or crossbow.",
+      "requirements": [ { "metric": "KILL_RANGED", "target": 30 } ] },
+    { "id": "alchemist_brew",  "name": "Alchemist",      "tier": "ADVANCED", "crate": "alchemist", "description": "Brew 12 completed potions.",
+      "requirements": [ { "metric": "POTION_BREWED", "target": 12 } ] },
+    { "id": "enchanter_table", "name": "Enchanter",      "tier": "ADVANCED", "crate": "enchanter", "description": "Enchant 5 items at an enchanting table.",
+      "requirements": [ { "metric": "ENCHANT_TABLE", "target": 5 } ] },
+
+    { "id": "legendary_week",  "name": "Legendary Week", "tier": "MAJOR",    "crate": "legendary", "description": "Mine 100 ores, harvest 256 crops and defeat 50 hostile mobs.",
+      "requirements": [ { "metric": "ORE_MINED", "target": 100 }, { "metric": "CROP_HARVESTED", "target": 256 }, { "metric": "HOSTILE_KILL", "target": 50 } ] },
+    { "id": "mythic_week",     "name": "Mythic Week",    "tier": "MAJOR",    "crate": "mythic",    "description": "Mine 200 ores, defeat 100 hostile mobs and discover 10 new areas.",
+      "requirements": [ { "metric": "ORE_MINED", "target": 200 }, { "metric": "HOSTILE_KILL", "target": 100 }, { "metric": "CHUNK_DISCOVERED", "target": 10 } ] },
+    { "id": "inferno_nether",  "name": "Inferno",        "tier": "MAJOR",    "crate": "inferno",   "description": "In the Nether, discover 5 new areas and defeat 30 hostile mobs.",
+      "requirements": [ { "metric": "CHUNK_DISCOVERED_NETHER", "target": 5 }, { "metric": "KILL_NETHER", "target": 30 } ] },
+    { "id": "void_end",        "name": "Void",           "tier": "MAJOR",    "crate": "void",      "description": "In the End, discover 5 new areas and defeat 20 hostile mobs.",
+      "requirements": [ { "metric": "CHUNK_DISCOVERED_END", "target": 5 }, { "metric": "KILL_END", "target": 20 } ] },
+    { "id": "frostbite_snow",  "name": "Frostbite",      "tier": "MAJOR",    "crate": "frostbite", "description": "Discover 5 new snowy areas and collect 32 natural snow or ice blocks.",
+      "requirements": [ { "metric": "CHUNK_DISCOVERED_SNOWY", "target": 5 }, { "metric": "SNOW_ICE_COLLECTED", "target": 32 } ] },
+    { "id": "nightmare_night", "name": "Nightmare",      "tier": "MAJOR",    "crate": "nightmare", "description": "Defeat 50 hostile mobs at night in the Overworld.",
+      "requirements": [ { "metric": "KILL_NIGHT_OVERWORLD", "target": 50 } ] },
+    { "id": "treasure_week",   "name": "Treasure Hunter","tier": "MAJOR",    "crate": "treasure",  "description": "Mine 100 ores, collect 16 gold ores and discover 5 new areas.",
+      "requirements": [ { "metric": "ORE_MINED", "target": 100 }, { "metric": "GOLD_ORE_MINED", "target": 16 }, { "metric": "CHUNK_DISCOVERED", "target": 5 } ] },
+    { "id": "lifesteal_mobs",  "name": "Lifesteal Survivor", "tier": "MAJOR", "crate": "lifesteal", "requires": "lifesteal",
+      "description": "As a verified Lifesteal participant, defeat 40 hostile mobs. Needs CCLifesteal support.",
+      "requirements": [ { "metric": "KILL_LIFESTEAL", "target": 40 } ] }
+  ],
+  "progression": [
+    { "crate": "common",   "tier": "BASIC",    "count": 3 },
+    { "crate": "rare",     "tier": "BASIC",    "count": 5 },
+    { "crate": "epic",     "tier": "ADVANCED", "count": 3 },
+    { "crate": "champion", "tier": "ADVANCED", "count": 3, "combat": true }
+  ],
+  "meta": {
+    "weekly":  { "crate": "weekly",  "distinct": 5 },
+    "monthly": { "crate": "monthly", "distinctWeeks": 3 },
+    "mystery": { "crate": "mystery", "pool": [] }
+  }
+}

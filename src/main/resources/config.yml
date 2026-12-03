@@ -1,0 +1,162 @@
+# CCCrates 1.0.0 - Clark County SMP | New Horizons
+# Realm-scoped (SURVIVAL / ONEBLOCK) virtual-key crates. Keys are free, account-bound grants; there is nothing to buy,
+# trade or wager. Everything that could mint keys or touch an inventory is OFF or LOCKED until you verify and enable it.
+# Edit, then run: /crate admin reload   (invalid values fall back to the safest option and are reported in the console)
+
+config-version: 1
+
+database:
+  file: cccrates.db
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Realms. A realm only works when ALL are true: enabled, the world's name AND uuid match, the player's verified
+# MyWorlds inventory group equals inventory-group, the player is authenticated, and the transition has settled.
+# Leave a uuid blank to keep that world UNVERIFIED (locked). Run "/crate admin realm discover" to list uuids.
+# ---------------------------------------------------------------------------------------------------------------------
+realms:
+  survival:
+    enabled: true
+    # MyWorlds inventory "folder" (see plugins/My_Worlds/inventories.yml) shared by the Survival dimensions.
+    inventory-group: world
+    worlds:
+      - { name: world, uuid: "" }
+      - { name: world_nether, uuid: "" }
+      - { name: world_the_end, uuid: "" }
+  oneblock:
+    # Disabled: no OneBlock world/NPC exists yet. To enable you must ALSO set isolation-verified: true after confirming
+    # separate inventories, ender chests, extra slots, economy, island membership and no Lifesteal in that group.
+    enabled: false
+    isolation-verified: false
+    inventory-group: ""
+    worlds: []
+
+# Guarded worlds can never be reward worlds (the plugin refuses to start a realm that lists one).
+guarded-worlds: [lobby, backrooms, duels_lobby, minigames_lobby]
+
+transition:
+  # Ticks after join / world change / respawn / teleport before inventory-dependent actions are allowed
+  # (MyWorlds swaps inventories on those events).
+  settle-ticks: 20
+
+auth:
+  # OPENLOGIN = plsjstlogin (OpeNLogin-style getLoginManagement().isAuthenticated). NONE = nobody is ever authenticated (fail closed).
+  provider: OPENLOGIN
+  plugin-name: plsjstlogin
+
+inventory-groups:
+  # MYWORLDS_FILE reads MyWorlds' own inventories.yml (read-only). NONE = unknown group => everything locked.
+  provider: MYWORLDS_FILE
+  file: plugins/My_Worlds/inventories.yml
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Issuance caps (grants, not openings). Per-crate caps come from the canonical catalog; these are the aggregates.
+# ---------------------------------------------------------------------------------------------------------------------
+caps:
+  survival-weekly-aggregate: 5      # regular Survival keys / Pacific week (excludes Daily and seasonal crates)
+  survival-weekly-high-tier: 1      # of which high-tier
+  oneblock-weekly-ordinary: 1       # OneBlock themed keys / week
+  oneblock-ordinary-crates:
+    - "oneblock:builder"
+    - "oneblock:farmer"
+    - "oneblock:miner"
+    - "oneblock:engineer"
+    - "oneblock:hunter"
+    - "oneblock:explorer"
+  allow-admin-override: false       # true lets "/crate admin givekey ... override" bypass caps (still audited)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Per-crate overrides. Defaults come from the catalog: regular crates enabled, EVERY key source disabled, seasonal and
+# OneBlock crates disabled. Example:
+#   crates:
+#     miner: { enabled: true, key-source-enabled: true }
+# ---------------------------------------------------------------------------------------------------------------------
+crates: {}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# External producers (CCIS v1). A plugin may call grantKey only if it is listed here, enabled, API-compatible, healthy,
+# the realm and crate are allowed, the crate's key source is enabled and (seasonal) an event window is active.
+# ---------------------------------------------------------------------------------------------------------------------
+producers:
+  CCRewards:
+    enabled: false
+    min-api-version: 1
+    realms: [SURVIVAL, ONEBLOCK]
+    crates: ["daily", "oneblock:daily"]
+  CCChristmas:
+    enabled: false
+    min-api-version: 1
+    realms: [SURVIVAL]
+    crates: ["present", "frostfall", "santas"]
+  CCOneBlock:
+    enabled: false
+    min-api-version: 1
+    realms: [ONEBLOCK]
+    crates: ["oneblock:*"]
+  CCLifesteal:
+    enabled: false
+    min-api-version: 1
+    realms: [SURVIVAL]
+    crates: ["lifesteal"]
+  # Vote/event/milestone providers: set the exact plugin name you approve, then enable.
+  VerifiedVoteProvider:
+    enabled: false
+    min-api-version: 1
+    realms: [SURVIVAL]
+    crates: ["vote"]
+  ApprovedEventProvider:
+    enabled: false
+    min-api-version: 1
+    realms: [SURVIVAL]
+    crates: ["event"]
+  ApprovedMilestoneProvider:
+    enabled: false
+    min-api-version: 1
+    realms: [SURVIVAL]
+    crates: ["new_horizons"]
+
+# Seasonal event windows (inclusive Pacific dates). Seasonal grants need an enabled window whose id is the request scopeId.
+# Dates below are the PROPOSED, UNCONFIRMED Frostfall dates - disabled until you confirm.
+events:
+  frostfall-2026:
+    enabled: false
+    start: "2026-12-05"
+    end: "2027-01-03"
+
+selection:
+  # Owner-approval feature: players may opt for a deterministic guaranteed prize (the most probable outcome) instead of a roll.
+  guaranteed-option: false
+
+# OneBlock phase mapping. The aliases are placeholders; map each to the REAL island phase id before enabling OneBlock.
+# Crates are locked as a whole when the island has not verifiably reached the required alias. No silent rerolls.
+oneblock:
+  phases:
+    basic: ""
+    farming: ""
+    mining: ""
+    redstone: ""
+    hostile_mobs: ""
+    exploration: ""
+    advanced: ""
+  phase-order: [basic, farming, mining, redstone, hostile_mobs, exploration, advanced]
+  # Optional: MATERIAL: alias that must be reached before any crate containing that material can open.
+  item-phase-requirements: {}
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Automatic challenge tracking (/challenges). OFF by default: thresholds are proposals pending owner review.
+# Tracking only counts verified authenticated Survival activity; it never mints keys until a crate's key source is enabled.
+# ---------------------------------------------------------------------------------------------------------------------
+challenges:
+  enabled: false
+  anti-abuse:
+    max-credited-per-tick: 1          # synthetic multi-break plugins (VeinMiner/TreeFeller) credit only the initiating block
+    mob-kills-per-minute: 30
+    shield-block-throttle-ticks: 40
+    placement-validate-seconds: 300
+    teleport-grace-seconds: 5
+    exploration-area-chunks: 4        # one credit per 4x4-chunk area per account, ever
+    spawn-protection-radius: 200      # no exploration credit this close to world spawn
+    brew-credit-window-seconds: 300
+
+# Lore shown to players for the daily-style claim hint.
+messages:
+  prefix: "&5&l[&6&lCrates&5&l] &7"

@@ -1,0 +1,546 @@
+{
+  "schema_version": 1,
+  "status": "proposed; disabled until phase mapping, island membership, and inventory isolation verified",
+  "realm": "oneblock",
+  "phase_aliases_are_placeholders": true,
+  "key_transfer": "none, including identically named Survival crates",
+  "caps": {
+    "ordinary": "1 per account per event week across ordinary themed sources",
+    "daily": "1 per completed OneBlock calendar week",
+    "weekly_challenge": "1 per account per challenge week",
+    "milestones": "once per account per explicitly approved milestone; Starter once per account lifetime"
+  },
+  "eligibility": "Gate all grants and redemption by authenticated account and realm; verify island membership/phase where relevant. No lobby, Survival, island resetting, alt farming or cross-realm transfer. If a crate contains an item not yet unlocked, lock the entire crate until its verified phase. Never silently reroll. Keys remain pending and realm-bound. Phase aliases are not actual server phase names. Review all materials and unlocks before enabling. No paid keys or wagering.",
+  "crates": [
+    {
+      "id": "oneblock:starter",
+      "name": "OneBlock Starter",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "basic",
+      "key_source": "Break your first 50 verified OneBlocks; lifetime account milestone.",
+      "issuance_cap": "1 lifetime",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Dirt"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Cobblestone"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Oak Planks"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Torches"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Wheat Seeds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Bone Meal"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "8 Oak Logs"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "4 Iron Ingots"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:builder",
+      "name": "OneBlock Builder",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "basic",
+      "key_source": "Complete the verified island building challenge (proposed 128 net eligible placements).",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "32 Cobblestone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "24 Oak Planks"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 Stone Bricks"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "16 Glass"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "8 Oak Logs"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "8 Lanterns"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "32 Spruce Planks"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "64 Stone Bricks"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:farmer",
+      "name": "OneBlock Farmer",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "farming",
+      "key_source": "Harvest 128 fully grown eligible island crops.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Wheat"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Carrots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Potatoes"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Bone Meal"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Pumpkin Seeds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Melon Seeds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "8 Sugar Cane"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "16 Bone Meal + 8 Wheat"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:miner",
+      "name": "OneBlock Miner",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "mining",
+      "key_source": "Break 250 verified regenerating OneBlocks.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Cobblestone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Coal"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "4 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Redstone"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Lapis Lazuli"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Gold Ingots"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:engineer",
+      "name": "OneBlock Engineer",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "redstone",
+      "key_source": "Complete a verified island crafting or redstone challenge; exact recipe objective set with phase design.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Redstone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Stone"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "4 Iron Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "4 Quartz"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Redstone Torches + 8 Redstone"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "2 Repeaters"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Pistons"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "2 Comparators + 8 Redstone"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:hunter",
+      "name": "OneBlock Hunter",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "hostile_mobs",
+      "key_source": "Defeat 25 eligible island mobs.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Bones"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 String"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Arrows"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 Rotten Flesh"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Gunpowder"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Leather"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Bow with Power I"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:explorer",
+      "name": "OneBlock Explorer",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "exploration",
+      "key_source": "Unlock a new eligible island phase; credit once per phase.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Torches"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Bread"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Cooked Beef"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "4 Leather"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Ender Pearls"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:daily",
+      "name": "OneBlock Daily",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "basic",
+      "key_source": "Complete all seven claims of the separate OneBlock weekly calendar.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "8 Cobblestone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Oak Planks"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "4 Bread"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "4 Torches"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "4 Oak Logs"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "4 Bone Meal"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "4 Iron Ingots"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "8 Iron Ingots"
+        }
+      ],
+      "source_provider": "CCOneBlock + CCRewards",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:weekly_challenge",
+      "name": "OneBlock Weekly Challenge",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "mining",
+      "key_source": "Complete the published weekly island objectives and verified individual contribution.",
+      "issuance_cap": "1/week",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Oak Logs + 16 Cobblestone"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "8 Iron Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "8 Gold Ingots"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "8 XP Bottles"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "1 Golden Apple"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "1 Diamond"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "3 Diamonds"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    },
+    {
+      "id": "oneblock:island_master",
+      "name": "OneBlock Island Master",
+      "realm": "oneblock",
+      "enabled_by_default": false,
+      "minimum_phase_alias": "advanced",
+      "key_source": "Reach a configured major island progression milestone; once per account per milestone.",
+      "issuance_cap": "1 lifetime per configured milestone",
+      "outcomes": [
+        {
+          "id": "01",
+          "weight": 28,
+          "reward": "16 Iron Ingots"
+        },
+        {
+          "id": "02",
+          "weight": 22,
+          "reward": "16 Gold Ingots"
+        },
+        {
+          "id": "03",
+          "weight": 18,
+          "reward": "16 XP Bottles"
+        },
+        {
+          "id": "04",
+          "weight": 12,
+          "reward": "2 Golden Apples"
+        },
+        {
+          "id": "05",
+          "weight": 9,
+          "reward": "2 Diamonds"
+        },
+        {
+          "id": "06",
+          "weight": 6,
+          "reward": "3 Diamonds"
+        },
+        {
+          "id": "07",
+          "weight": 4,
+          "reward": "4 Diamonds"
+        },
+        {
+          "id": "08",
+          "weight": 1,
+          "reward": "1 Diamond Pickaxe with Unbreaking I"
+        }
+      ],
+      "source_provider": "CCOneBlock",
+      "key_source_enabled_by_default": false
+    }
+  ]
+}

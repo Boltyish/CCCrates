@@ -1,0 +1,5314 @@
+{
+  "schema_version": 1,
+  "status": "proposed",
+  "realm": "survival",
+  "timezone": "America/Los_Angeles",
+  "week_starts": "Monday 00:00",
+  "epoch": "owner sets first Monday; persisted, never silently reset",
+  "rotation_formula": "1 + floorMod(37 * global_week_index + assigned_player_slot, 100)",
+  "cycle_weeks": 100,
+  "catch_up": "claim any unlocked unclaimed day in current week; prior weeks expire; day 7 unlocks Sunday; no streak penalties",
+  "completion_bonus": "once only after all seven claims, in realm",
+  "rotations": [
+    {
+      "id": 1,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 4,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 5,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 6,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 7,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 8,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 9,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 10,
+      "theme": "Miner",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Redstone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "12 Iron Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 11,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 12,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 13,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 14,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 15,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 16,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 17,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 18,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 19,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 20,
+      "theme": "Farmer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Pumpkins"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Potatoes"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Carrots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Wheat"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Bone Meal"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 21,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 22,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 23,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 24,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 25,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 26,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 27,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 28,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 29,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 30,
+      "theme": "Builder",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Lanterns"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Glass"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "32 Spruce Planks"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "32 Stone Bricks"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Scaffolding"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Terracotta"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 31,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 32,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 33,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 34,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 35,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 36,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 37,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 38,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 39,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 40,
+      "theme": "Hunter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Cooked Beef"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 String"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Bones"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Arrows"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 41,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 42,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 43,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 44,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 45,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 46,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 47,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 48,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 49,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 50,
+      "theme": "Explorer",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Map"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Compass"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Bread"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Torches"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "2 Water Breathing Potions (3 min)"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 51,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 52,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 53,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 54,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 55,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 56,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 57,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 58,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 59,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 60,
+      "theme": "Redstone",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "2 Comparators"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "2 Repeaters"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Quartz"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "24 Redstone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Pistons"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 61,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 62,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 63,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 64,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 65,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 66,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 67,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 68,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 69,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 70,
+      "theme": "Enchanter",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Books"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Lapis Lazuli"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Book (Unbreaking I)"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Sugar Cane"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 71,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 72,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 73,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 74,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 75,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 76,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 77,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 78,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 79,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 80,
+      "theme": "Nether",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Glowstone Dust"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Gold Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Quartz"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Blackstone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Fire Resistance Potion (3 min)"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Magma Cream"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 81,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 82,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 83,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 84,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 85,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 86,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 87,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 88,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 89,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 90,
+      "theme": "Ender",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Purpur Blocks"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Obsidian"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 End Stone"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "4 Ender Pearls"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Chorus Fruit"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 91,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Bread"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 92,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Cooked Beef"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 93,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Oak Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 94,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Spruce Logs"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 95,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Iron Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 96,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Gold Ingots"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 97,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Lapis Lazuli"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 98,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Redstone"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 99,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "4 Quartz"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    },
+    {
+      "id": 100,
+      "theme": "Supplies",
+      "days": [
+        {
+          "day": 1,
+          "rewards": [
+            "8 Cooked Chicken"
+          ]
+        },
+        {
+          "day": 2,
+          "rewards": [
+            "16 Coal"
+          ]
+        },
+        {
+          "day": 3,
+          "rewards": [
+            "8 Leather"
+          ]
+        },
+        {
+          "day": 4,
+          "rewards": [
+            "8 Iron Ingots"
+          ]
+        },
+        {
+          "day": 5,
+          "rewards": [
+            "1 Golden Apple"
+          ]
+        },
+        {
+          "day": 6,
+          "rewards": [
+            "8 XP Bottles"
+          ]
+        },
+        {
+          "day": 7,
+          "rewards": [
+            "2 Diamonds",
+            "8 XP Bottles",
+            "8 Arrows"
+          ]
+        }
+      ],
+      "completion_bonus": [
+        "1 Daily Crate Key"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,400 @@
+CLARK COUNTY SMP | NEW HORIZONS
+V4 — proposed configuration, not deployed
+{'ordinary_non_daily_aggregate': 'Maximum 5 regular Survival keys per account per Pacific calendar week (Monday midnight America/Los_Angeles), including at most 1 high-tier key. Daily and Christmas have separate limits. All individual caps apply; earn through verified objectives only, no automatic grants. Monthly, event and season limits remain; no separate multi-week cooldown. Never bypass caps using alternate sources. Enable internal sources after owner approval and verification; external sources wait for dependencies.', 'daily': '1 per completed calendar week', 'christmas': 'Present 3/week, Frostfall 2/week, Santa’s 2/event, separate from regular and Daily caps; each milestone one-time per event; all sources combined obey each crate cap.', 'manual_grants': 'owner-only, audited, default same caps; no bypass by alternate source', 'source_default': 'Internal automatic tracking coded now, enable only after approved configuration and verified tests; external producers remain dormant until compatible, enabled and configured; no recursive key rewards.', 'high_tier_ids': ['epic', 'legendary', 'mythic', 'lifesteal', 'champion', 'monthly', 'mystery', 'inferno', 'void', 'nightmare', 'treasure', 'new_horizons']}
+
+COMMON | common | cap: 4/week
+Earn: Complete 3 distinct basic Survival objectives.
+Provider: internal
+ 28%  16 Bread
+ 22%  16 Oak Logs
+ 18%  8 Iron Ingots
+ 12%  16 Coal
+  9%  8 XP Bottles
+  6%  1 Golden Apple
+  4%  1 Diamond
+  1%  2 Diamonds
+
+RARE | rare | cap: 2/week
+Earn: Complete 5 distinct basic Survival objectives.
+Provider: internal
+ 28%  16 Iron Ingots
+ 22%  8 Gold Ingots
+ 18%  16 XP Bottles
+ 12%  32 Spruce Logs
+  9%  2 Golden Apples
+  6%  2 Diamonds
+  4%  3 Diamonds
+  1%  5 Diamonds
+
+EPIC | epic | cap: 1/week
+Earn: Complete 3 distinct advanced Survival objectives.
+Provider: internal
+ 28%  24 Iron Ingots
+ 22%  16 Gold Ingots
+ 18%  24 XP Bottles
+ 12%  3 Golden Apples
+  9%  3 Diamonds
+  6%  4 Diamonds
+  4%  1 Diamond Pickaxe
+  1%  1 Diamond Chestplate
+
+LEGENDARY | legendary | cap: 1/week
+Earn: Complete a major weekly challenge: mine 100 eligible ores, harvest 256 crops and defeat 50 eligible hostile mobs.
+Provider: internal
+ 28%  32 Iron Ingots
+ 22%  24 Gold Ingots
+ 18%  32 XP Bottles
+ 12%  4 Diamonds
+  9%  5 Diamonds
+  6%  1 Diamond Helmet
+  4%  1 Netherite Scrap
+  1%  1 Netherite Ingot
+
+MYTHIC | mythic | cap: 1/week
+Earn: Complete a difficult multi-part weekly challenge: mine 200 eligible ores, defeat 100 eligible hostile mobs and discover 10 eligible new chunks.
+Provider: internal
+ 28%  32 XP Bottles
+ 22%  24 Gold Ingots
+ 18%  5 Diamonds
+ 12%  6 Diamonds
+  9%  2 Golden Apples + 4 Diamonds
+  6%  1 Diamond Chestplate (Protection II)
+  4%  2 Netherite Scrap
+  1%  1 Netherite Ingot + 4 Diamonds
+
+MINER | miner | cap: 2/week
+Earn: Mine 100 naturally generated eligible ore blocks.
+Provider: internal
+ 28%  24 Torches
+ 22%  16 Coal
+ 18%  12 Iron Ingots
+ 12%  16 Redstone
+  9%  8 Gold Ingots
+  6%  2 Diamonds
+  4%  1 Iron Pickaxe (Efficiency III)
+  1%  1 Diamond Pickaxe (Fortune II)
+
+FARMER | farmer | cap: 2/week
+Earn: Harvest 256 fully grown eligible crops.
+Provider: internal
+ 28%  16 Wheat
+ 22%  16 Carrots
+ 18%  16 Potatoes
+ 12%  16 Bone Meal
+  9%  8 Pumpkins
+  6%  8 Cooked Beef + 8 Bread
+  4%  1 Iron Hoe (Unbreaking III)
+  1%  1 Diamond Hoe (Efficiency IV)
+
+BUILDER | builder | cap: 2/week
+Earn: Place 256 eligible building blocks that remain placed after validation.
+Provider: internal
+ 28%  64 Cobblestone
+ 22%  32 Oak Logs
+ 18%  32 Stone Bricks
+ 12%  32 Glass
+  9%  32 Terracotta
+  6%  16 Lanterns
+  4%  32 Quartz Blocks
+  1%  64 Quartz Blocks
+
+HUNTER | hunter | cap: 2/week
+Earn: Defeat 50 eligible hostile mobs.
+Provider: internal
+ 28%  16 Bones
+ 22%  16 Arrows
+ 18%  16 String
+ 12%  8 Cooked Beef
+  9%  8 Gunpowder
+  6%  4 Ender Pearls
+  4%  1 Bow (Power III)
+  1%  1 Bow (Power IV, Unbreaking II)
+
+EXPLORER | explorer | cap: 2/week
+Earn: Discover 5 previously unvisited eligible chunks across distinct areas.
+Provider: internal
+ 28%  16 Bread
+ 22%  16 Torches
+ 18%  4 Ender Pearls
+ 12%  1 Compass + 1 Map
+  9%  2 Water Breathing Potions (3 min)
+  6%  16 XP Bottles
+  4%  1 Golden Apple + 2 Diamonds
+  1%  1 Diamond Boots (Feather Falling IV)
+
+WARRIOR | warrior | cap: 1/week
+Earn: Defeat 40 eligible hostile mobs with a sword.
+Provider: internal
+ 28%  16 Cooked Beef
+ 22%  12 Iron Ingots
+ 18%  8 XP Bottles
+ 12%  1 Golden Apple
+  9%  1 Iron Sword (Sharpness II)
+  6%  1 Shield + 2 Golden Apples
+  4%  1 Diamond Sword
+  1%  1 Diamond Sword (Sharpness III, Unbreaking II)
+
+BERSERKER | berserker | cap: 1/week
+Earn: Defeat 40 eligible hostile mobs with an axe.
+Provider: internal
+ 28%  16 Cooked Porkchops
+ 22%  8 Iron Ingots
+ 18%  12 XP Bottles
+ 12%  1 Strength Potion (3 min)
+  9%  1 Iron Axe (Sharpness II)
+  6%  2 Golden Apples
+  4%  1 Diamond Axe
+  1%  1 Diamond Axe (Sharpness III, Unbreaking II)
+
+GUARDIAN | guardian | cap: 1/week
+Earn: Successfully block 30 eligible hostile mob attacks with a shield.
+Provider: internal
+ 28%  16 Iron Ingots
+ 22%  1 Shield
+ 18%  8 XP Bottles
+ 12%  1 Golden Apple
+  9%  1 Iron Chestplate (Protection II)
+  6%  2 Diamonds
+  4%  1 Diamond Helmet (Protection II)
+  1%  1 Diamond Chestplate (Protection III)
+
+ARCHER | archer | cap: 1/week
+Earn: Defeat 30 eligible hostile mobs with a bow or crossbow.
+Provider: internal
+ 28%  32 Arrows
+ 22%  16 String
+ 18%  8 Feathers
+ 12%  1 Bow (Power I)
+  9%  1 Crossbow (Quick Charge I)
+  6%  1 Bow (Power II)
+  4%  1 Crossbow (Quick Charge II)
+  1%  1 Bow (Power IV, Unbreaking II)
+
+ALCHEMIST | alchemist | cap: 1/week
+Earn: Brew 12 completed eligible potions.
+Provider: internal
+ 28%  8 Glass Bottles
+ 22%  8 Nether Wart
+ 18%  4 Blaze Powder
+ 12%  8 Redstone + 4 Glowstone Dust
+  9%  2 Fire Resistance Potions (3 min)
+  6%  2 Healing Potions (Instant Health I)
+  4%  2 Strength Potions (3 min)
+  1%  3 Healing Potions (Instant Health II)
+
+ENCHANTER | enchanter | cap: 1/week
+Earn: Enchant 5 eligible items using an enchanting table.
+Provider: internal
+ 28%  8 Lapis Lazuli
+ 22%  8 Books
+ 18%  16 XP Bottles
+ 12%  16 Lapis Lazuli
+  9%  1 Book (Unbreaking I)
+  6%  1 Book (Efficiency II)
+  4%  1 Book (Protection III)
+  1%  1 Book (Mending)
+
+LIFESTEAL | lifesteal | cap: 1/week
+Earn: While verified as an active Lifesteal participant, defeat 40 eligible hostile mobs in Survival.
+Provider: CCLifesteal
+ 28%  16 Cooked Beef
+ 22%  8 Iron Ingots
+ 18%  8 XP Bottles
+ 12%  1 Golden Apple
+  9%  1 Shield
+  6%  2 Diamonds
+  4%  1 Diamond Sword (Sharpness II)
+  1%  1 Totem of Undying
+
+CHAMPION | champion | cap: 1/week
+Earn: Complete 3 distinct advanced combat challenges in a week.
+Provider: internal
+ 28%  24 Cooked Beef
+ 22%  16 XP Bottles
+ 18%  16 Iron Ingots
+ 12%  2 Golden Apples
+  9%  3 Diamonds
+  6%  1 Diamond Axe (Sharpness II)
+  4%  1 Diamond Chestplate (Protection II)
+  1%  1 Diamond Sword (Sharpness III, Unbreaking III, named County Champion)
+
+DAILY | daily | cap: 1/week
+Earn: Complete all seven claims of the current Survival daily calendar.
+Provider: CCRewards
+ 28%  16 Bread
+ 22%  8 Iron Ingots
+ 18%  8 XP Bottles
+ 12%  16 Oak Logs
+  9%  1 Golden Apple
+  6%  1 Diamond
+  4%  2 Diamonds
+  1%  4 Diamonds
+
+WEEKLY | weekly | cap: 1/week
+Earn: Complete 5 distinct weekly Survival objectives.
+Provider: internal
+ 28%  32 Bread
+ 22%  16 Iron Ingots
+ 18%  16 XP Bottles
+ 12%  16 Gold Ingots
+  9%  2 Golden Apples
+  6%  2 Diamonds
+  4%  3 Diamonds
+  1%  5 Diamonds
+
+MONTHLY | monthly | cap: 1/month
+Earn: Complete 3 distinct weekly Survival challenges within the same Pacific calendar month.
+Provider: internal
+ 28%  32 XP Bottles
+ 22%  32 Iron Ingots
+ 18%  24 Gold Ingots
+ 12%  3 Golden Apples
+  9%  4 Diamonds
+  6%  5 Diamonds
+  4%  1 Netherite Scrap
+  1%  1 Diamond Block
+
+VOTE | vote | cap: 1/week
+Earn: Cast a verified server vote through the installed voting integration.
+Provider: verified vote provider
+ 28%  16 Bread
+ 22%  16 Oak Logs
+ 18%  8 Iron Ingots
+ 12%  8 XP Bottles
+  9%  8 Gold Ingots
+  6%  1 Golden Apple
+  4%  1 Diamond
+  1%  3 Diamonds
+
+EVENT | event | cap: 1/event
+Earn: Complete an owner-approved server event objective.
+Provider: approved event provider
+ 28%  32 Cookies
+ 22%  16 XP Bottles
+ 18%  16 Iron Ingots
+ 12%  16 Gold Ingots
+  9%  2 Golden Apples
+  6%  2 Diamonds
+  4%  4 Diamonds
+  1%  1 Netherite Scrap
+
+MYSTERY | mystery | cap: 1/week
+Earn: Complete the published rotating mystery objective.
+Provider: internal
+ 28%  32 Cobblestone
+ 22%  16 Bread
+ 18%  16 Iron Ingots
+ 12%  16 XP Bottles
+  9%  1 Golden Apple
+  6%  2 Diamonds
+  4%  3 Diamonds
+  1%  1 Diamond Block
+
+INFERNO | inferno | cap: 1/week
+Earn: In the Nether, discover 5 eligible new chunks and defeat 30 eligible hostile mobs.
+Provider: internal
+ 28%  32 Blackstone
+ 22%  16 Quartz
+ 18%  8 Gold Ingots
+ 12%  8 Glowstone Dust
+  9%  2 Fire Resistance Potions (3 min)
+  6%  4 Diamonds
+  4%  1 Netherite Scrap
+  1%  1 Netherite Ingot
+
+VOID | void | cap: 1/week
+Earn: In the End, discover 5 eligible new chunks and defeat 20 eligible hostile mobs.
+Provider: internal
+ 28%  16 End Stone
+ 22%  8 Purpur Blocks
+ 18%  4 Ender Pearls
+ 12%  16 Chorus Fruit
+  9%  8 Obsidian
+  6%  2 Diamonds
+  4%  1 Shulker Shell
+  1%  1 Shulker Box + 3 Diamonds
+
+FROSTBITE | frostbite | cap: 1/week
+Earn: Complete snowy-biome objectives: discover 5 eligible new chunks and collect 32 naturally occurring snow or ice blocks.
+Provider: internal
+ 28%  32 Snow Blocks
+ 22%  16 Packed Ice
+ 18%  16 Spruce Logs
+ 12%  8 Lanterns
+  9%  8 XP Bottles
+  6%  2 Golden Apples
+  4%  2 Diamonds
+  1%  1 Diamond Boots (Feather Falling IV, named Frostwalker)
+
+NIGHTMARE | nightmare | cap: 1/week
+Earn: Defeat 50 eligible hostile mobs at night in the Survival Overworld.
+Provider: internal
+ 28%  16 Bones
+ 22%  16 Rotten Flesh + 8 Iron Ingots
+ 18%  8 Gunpowder
+ 12%  4 Ender Pearls
+  9%  1 Golden Apple
+  6%  2 Diamonds
+  4%  1 Diamond Sword (Sharpness II)
+  1%  1 Totem of Undying
+
+TREASURE | treasure | cap: 1/week
+Earn: Complete a multi-part resource challenge: mine 100 eligible ores, collect 16 naturally generated gold ores and discover 5 eligible new chunks.
+Provider: internal
+ 28%  16 Gold Ingots
+ 22%  16 Iron Ingots
+ 18%  24 XP Bottles
+ 12%  3 Golden Apples
+  9%  4 Diamonds
+  6%  6 Diamonds
+  4%  1 Diamond Block
+  1%  2 Diamond Blocks
+
+NEW HORIZONS | new_horizons | cap: 1/season
+Earn: Complete a published owner-approved major server milestone.
+Provider: approved milestone provider
+ 28%  32 Spruce Logs
+ 22%  32 Stone Bricks
+ 18%  24 XP Bottles
+ 12%  16 Gold Ingots
+  9%  2 Golden Apples
+  6%  4 Diamonds
+  4%  1 Diamond Pickaxe (Efficiency III)
+  1%  1 Diamond Pickaxe (Efficiency IV, Unbreaking III, named New Horizons)
+
+PRESENT | present | cap: 3/week
+Earn: Find 5 unique presents (once per event).; Complete a verified festive quest (one per distinct quest completion).
+Provider: CCChristmas (advent also requires CCRewards)
+ 28%  16 Cookies
+ 22%  32 Spruce Logs
+ 18%  16 Snow Blocks
+ 12%  8 Lanterns
+  9%  8 Iron Ingots
+  6%  8 XP Bottles
+  4%  1 Golden Apple
+  1%  1 Diamond
+
+FROSTFALL | frostfall | cap: 2/week
+Earn: Find 10 unique presents (once per event).; Complete the weekly Christmas challenge.; Defeat the Frost Guardian (one eligible completion per week).
+Provider: CCChristmas (advent also requires CCRewards)
+ 28%  32 Packed Ice
+ 22%  16 XP Bottles
+ 18%  16 Gold Ingots
+ 12%  2 Golden Apples
+  9%  2 Diamonds
+  6%  3 Diamonds
+  4%  1 Netherite Scrap
+  1%  1 Diamond Pickaxe (Efficiency IV)
+
+SANTA’S | santas | cap: 2/event
+Earn: Find all 20 unique presents (once per event).; Complete 8 distinct advent rewards (once per event; CCRewards required).
+Provider: CCChristmas (advent also requires CCRewards)
+ 28%  Christmas Collectible + 16 Cookies
+ 22%  32 XP Bottles
+ 18%  3 Golden Apples
+ 12%  3 Diamonds
+  9%  5 Diamonds
+  6%  1 Diamond Chestplate (Protection III)
+  4%  2 Netherite Scrap
+  1%  1 Netherite Ingot
+

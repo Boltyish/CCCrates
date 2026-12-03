@@ -1,0 +1,50 @@
+V4 expected direct resources per opening; excludes gear, enchantments and resource resale values. Not live economy measurements.
+Realm | Crate | Diamonds | Netherite scrap-equivalent
+survival | Common | 0.06 | 0.00
+survival | Rare | 0.29 | 0.00
+survival | Epic | 0.51 | 0.00
+survival | Legendary | 0.93 | 0.08
+survival | Mythic | 2.02 | 0.12
+survival | Miner | 0.12 | 0.00
+survival | Farmer | 0.00 | 0.00
+survival | Builder | 0.00 | 0.00
+survival | Hunter | 0.00 | 0.00
+survival | Explorer | 0.08 | 0.00
+survival | Warrior | 0.00 | 0.00
+survival | Berserker | 0.00 | 0.00
+survival | Guardian | 0.12 | 0.00
+survival | Archer | 0.00 | 0.00
+survival | Alchemist | 0.00 | 0.00
+survival | Enchanter | 0.00 | 0.00
+survival | Lifesteal | 0.12 | 0.00
+survival | Champion | 0.27 | 0.00
+survival | Daily | 0.18 | 0.00
+survival | Weekly | 0.29 | 0.00
+survival | Monthly | 0.75 | 0.04
+survival | Vote | 0.07 | 0.00
+survival | Event | 0.28 | 0.01
+survival | Mystery | 0.33 | 0.00
+survival | Inferno | 0.24 | 0.08
+survival | Void | 0.15 | 0.00
+survival | Frostbite | 0.08 | 0.00
+survival | Nightmare | 0.12 | 0.00
+survival | Treasure | 1.26 | 0.00
+survival | New Horizons | 0.24 | 0.00
+survival | Present | 0.01 | 0.00
+survival | Frostfall | 0.36 | 0.04
+survival | Santa’s | 0.81 | 0.12
+oneblock | OneBlock Starter | 0.00 | 0.00
+oneblock | OneBlock Builder | 0.00 | 0.00
+oneblock | OneBlock Farmer | 0.00 | 0.00
+oneblock | OneBlock Miner | 0.01 | 0.00
+oneblock | OneBlock Engineer | 0.00 | 0.00
+oneblock | OneBlock Hunter | 0.00 | 0.00
+oneblock | OneBlock Explorer | 0.01 | 0.00
+oneblock | OneBlock Daily | 0.00 | 0.00
+oneblock | OneBlock Weekly Challenge | 0.17 | 0.00
+oneblock | OneBlock Island Master | 0.52 | 0.00
+
+Daily: 0.18 direct diamonds per key, plus 2 guaranteed on Day 7 = 2.18 per complete week.
+Four eligible Frostfall reward weeks maximum per account (illustration; dates not confirmed): 12 Present, 8 Frostfall, 2 Santa’s. Actual calendar windows must be explicitly configured.
+At those caps: 4.62 expected direct diamonds and 0.56 scrap-equivalents per account. Does not include Snowflake Shop, advent, or gear. Review combined supply before activation.
+Regular: max 5 keys/week (at most one high-tier), daily and seasonal separate. OneBlock: 1 themed key/week plus 1 daily and 1 weekly challenge key, milestone grants separate. No automatic giveaways.
