@@ -41,9 +41,18 @@ public final class CratesCommand implements TabExecutor {
     private final Supplier<Settings> settings;
     private final Supplier<List<String>> reload;
     private final Supplier<List<String>> status;
+    private final java.util.function.Function<Player, Block> targetBlock;
 
     public CratesCommand(Plugin plugin, CrateController controller, ProducerManager producers, PlacementStore placements,
                          Supplier<Settings> settings, Supplier<List<String>> reload, Supplier<List<String>> status) {
+        this(plugin, controller, producers, placements, settings, reload, status, p -> p.getTargetBlockExact(6));
+    }
+
+    /** @param targetBlock which block the admin is looking at (seam for tests; the default is 6 blocks of line of sight) */
+    public CratesCommand(Plugin plugin, CrateController controller, ProducerManager producers, PlacementStore placements,
+                         Supplier<Settings> settings, Supplier<List<String>> reload, Supplier<List<String>> status,
+                         java.util.function.Function<Player, Block> targetBlock) {
+        this.targetBlock = targetBlock;
         this.plugin = plugin;
         this.controller = controller;
         this.service = controller.service();
@@ -184,7 +193,7 @@ public final class CratesCommand implements TabExecutor {
             return;
         }
         CrateDefinition d = service.catalog().get(a[1].toLowerCase(Locale.ROOT));
-        Block b = p.getTargetBlockExact(6);
+        Block b = targetBlock.apply(p);
         if (d == null || b == null || b.getType().isAir()) {
             Msg.bad(s, "Unknown crate, or no block in view.");
             return;
@@ -207,7 +216,7 @@ public final class CratesCommand implements TabExecutor {
             Msg.bad(s, "In-game only.");
             return;
         }
-        Block b = p.getTargetBlockExact(6);
+        Block b = targetBlock.apply(p);
         if (b == null) {
             Msg.bad(s, "No block in view.");
             return;

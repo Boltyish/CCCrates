@@ -155,8 +155,10 @@ public final class ProducerManager implements CCCratesApi {
         if (d == null || d.realm() != realm) {
             return CompletableFuture.completedFuture(GrantResult.denied("Unknown crate for realm"));
         }
-        if (!settings.get().realm(realm).enabled()) {
-            return CompletableFuture.completedFuture(GrantResult.unavailable("Realm " + realm.id() + " is not enabled"));
+        // owner grants obey the same gates as every other source: realm, crate, key source and (seasonal) event window
+        GrantResult gate = checkCrateGates(d, scopeId);
+        if (gate != null) {
+            return CompletableFuture.completedFuture(gate);
         }
         if (overrideCaps && !settings.get().caps().allowAdminOverride()) {
             return CompletableFuture.completedFuture(GrantResult.denied("Cap override is disabled in config (caps.allow-admin-override)"));

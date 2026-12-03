@@ -181,10 +181,15 @@ class ProducerTest {
     void adminGrantsEnforceCapsByDefaultAndOverrideNeedsConfig() throws Exception {
         Kit k = new Kit();
         ProducerManager m = manager(k);
+        // owner grants obey the same gates: nothing mints until the owner enabled that crate's key source ...
+        assertEquals(Status.UNAVAILABLE, m.adminGrant("owner", A, RewardRealm.SURVIVAL, "warrior", 1, null, false).join().status());
+        // ... and seasonal crates stay locked (crate disabled, no event window) even for the owner
+        assertEquals(Status.UNAVAILABLE, m.adminGrant("owner", A, RewardRealm.SURVIVAL, "frostfall", 1, "frostfall-2026", false).join().status());
+        k.reconfigure(Kit.enableSource("warrior"));
         assertEquals(Status.GRANTED, m.adminGrant("owner", A, RewardRealm.SURVIVAL, "warrior", 1, null, false).join().status());
         assertEquals(Status.CAP_REACHED, m.adminGrant("owner", A, RewardRealm.SURVIVAL, "warrior", 1, null, false).join().status());
         assertEquals(Status.DENIED, m.adminGrant("owner", A, RewardRealm.SURVIVAL, "warrior", 1, null, true).join().status());
-        k.reconfigure(y -> y.set("caps.allow-admin-override", true));
+        k.reconfigure(Kit.enableSource("warrior").andThen(y -> y.set("caps.allow-admin-override", true)));
         assertEquals(Status.GRANTED, m.adminGrant("owner", A, RewardRealm.SURVIVAL, "warrior", 1, null, true).join().status());
         // OneBlock cannot be minted while its realm is disabled, even by the owner
         assertEquals(Status.UNAVAILABLE, m.adminGrant("owner", A, RewardRealm.ONEBLOCK, "oneblock:starter", 1, null, false).join().status());

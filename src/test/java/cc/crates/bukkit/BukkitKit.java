@@ -36,10 +36,10 @@ public final class BukkitKit implements AutoCloseable {
     public final Plugin plugin = MockBukkit.createMockPlugin();
     public final Set<String> authenticated = new HashSet<>();
     public final Map<String, String> groups = new HashMap<>();
-    public final WorldMock survival;
-    public final WorldMock nether;
-    public final WorldMock lobby;
-    public final WorldMock oneblockWorld;
+    public final CompatWorldMock survival;
+    public final CompatWorldMock nether;
+    public final CompatWorldMock lobby;
+    public final CompatWorldMock oneblockWorld;
     public final Kit kit;
     public final TransitionTracker transitions;
     public final RealmService realms;
@@ -56,13 +56,13 @@ public final class BukkitKit implements AutoCloseable {
     }
 
     public BukkitKit(Consumer<YamlConfiguration> tweak) throws Exception {
-        survival = new WorldMock();
+        survival = new CompatWorldMock();
         survival.setName("world");
-        nether = new WorldMock();
+        nether = new CompatWorldMock();
         nether.setName("world_nether");
-        lobby = new WorldMock();
+        lobby = new CompatWorldMock();
         lobby.setName("lobby");
-        oneblockWorld = new WorldMock();
+        oneblockWorld = new CompatWorldMock();
         oneblockWorld.setName("oneblock_world");
         for (WorldMock w : List.of(survival, nether, lobby, oneblockWorld)) {
             server.addWorld(w);
