@@ -76,7 +76,7 @@ class OneBlockGateTest {
     }
 
     private void grant(PlayerMock p, String crate) {
-        k.service().adminGrantForTest(p.getUniqueId(), crate, 1);
+        k.service().grantKeysForTest(p.getUniqueId(), crate, 1);
     }
 
     private int items(PlayerMock p) {
@@ -200,7 +200,7 @@ class OneBlockGateTest {
         k.oneblock = mock;
         PlayerMock p = k.player("Alex", k.oneblockWorld);
         grant(p, "oneblock:starter");
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         assertEquals(0, k.service().balance(p.getUniqueId(), RewardRealm.ONEBLOCK, "common").join());
         k.controller.open(p, "common");
         k.tick(60);

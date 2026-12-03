@@ -456,13 +456,22 @@ public final class CrateService {
         });
     }
 
-    /** Test hook: mint without gates or caps. Not used by production code. */
-    public void adminGrantForTest(UUID account, String crateId, int n) {
+    /** Test hook: mint ONE key without gates or caps; {@code token} only makes the ledger row unique. Not used by production code. */
+    public void adminGrantForTest(UUID account, String crateId, int token) {
+        grantKeysForTest(account, crateId, 1, "t" + token);
+    }
+
+    /** Test hook: mint {@code count} keys without gates or caps. Not used by production code. */
+    public void grantKeysForTest(UUID account, String crateId, int count) {
+        grantKeysForTest(account, crateId, count, "n" + count);
+    }
+
+    private void grantKeysForTest(UUID account, String crateId, int count, String tag) {
         CrateDefinition d = catalog.get(crateId);
         try {
             db.tx(c -> {
-                insertLedger(c, d.realm(), account, crateId, n, KIND_ADMIN_GRANT, "test", "t" + UUID.randomUUID(), null, "test", clock.millis());
-                addBalance(c, d.realm(), account, crateId, n);
+                insertLedger(c, d.realm(), account, crateId, count, KIND_ADMIN_GRANT, "test", tag + UUID.randomUUID(), null, "test", clock.millis());
+                addBalance(c, d.realm(), account, crateId, count);
                 return null;
             });
         } catch (SQLException e) {

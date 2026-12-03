@@ -159,7 +159,7 @@ class GuiFlowTest {
     @Test
     void openingConsumesOneKeyPersistsPrizeAndDeliversExactlyOnce() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         assertEquals(1, k.service().balance(p.getUniqueId(), RewardRealm.SURVIVAL, "common").join());
         k.controller.open(p, "common");
         k.tick(60);
@@ -177,7 +177,7 @@ class GuiFlowTest {
     @Test
     void rapidDoubleOpenConsumesOnlyOneKey() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 2);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 2);
         k.controller.open(p, "common");
         k.controller.open(p, "common");
         k.tick(60);
@@ -187,7 +187,7 @@ class GuiFlowTest {
     @Test
     void closingTheGuiMidAnimationNeverLosesOrDuplicatesThePrize() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         k.controller.open(p, "common");
         k.tick(6);
         assertNotNull(gui(p));
@@ -200,7 +200,7 @@ class GuiFlowTest {
     @Test
     void leavingTheRealmMidAnimationParksThePrizeInThePendingMailbox() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         k.controller.open(p, "common");
         k.tick(6);
         p.teleport(k.lobby.getSpawnLocation());
@@ -223,7 +223,7 @@ class GuiFlowTest {
         for (int i = 0; i < 36; i++) {
             p.getInventory().setItem(i, new ItemStack(Material.COBBLESTONE, 64));
         }
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         k.controller.open(p, "common");
         k.tick(80);
         assertEquals(1, k.service().claims(scope(p), Claim.State.PENDING).join().size());
@@ -239,7 +239,7 @@ class GuiFlowTest {
     @Test
     void staleGuiClickAfterRealmChangeRedeemsNothing() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         k.controller.openPreview(p, "common");
         k.tick(2);
         GuiHolder h = gui(p);
@@ -258,7 +258,7 @@ class GuiFlowTest {
     @Test
     void sameKeysInAnotherRealmAreInvisibleHere() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         assertEquals(0, k.service().balance(p.getUniqueId(), RewardRealm.ONEBLOCK, "common").join());
         k.controller.open(p, "oneblock:starter");
         k.tick(10);

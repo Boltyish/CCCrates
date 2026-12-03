@@ -123,7 +123,7 @@ class CommandTest {
     @Test
     void playerMenuAndKeysCommandsWork() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 2);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 2);
         run(p, "");
         k.tick(2);
         assertTrue(p.getOpenInventory().getTopInventory().getHolder() instanceof GuiHolder);
@@ -200,7 +200,7 @@ class CommandTest {
     void uncertainClaimsAreListedAndResolvedOnlyByTheOwner() {
         PlayerMock owner = admin("Owner");
         PlayerMock p = k.player("Alex", k.survival);
-        k.service().adminGrantForTest(p.getUniqueId(), "common", 1);
+        k.service().grantKeysForTest(p.getUniqueId(), "common", 1);
         Scope scope = new Scope(p.getUniqueId(), RewardRealm.SURVIVAL);
         var opened = k.service().open(scope, "common", false).join();
         Claim c = opened.claim();

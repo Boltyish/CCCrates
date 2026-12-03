@@ -49,6 +49,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -131,7 +133,8 @@ public final class CCCratesPlugin extends JavaPlugin {
                     saveResource(r, false);
                 }
             }
-            settings = Settings.parse(getConfig());
+            YamlConfiguration cfg = readConfigStrict();
+            settings = Settings.parse(cfg);
             settings.warnings().forEach(w -> getLogger().warning("[config] " + w));
 
             Catalog catalog = loadCatalog();
@@ -145,7 +148,7 @@ public final class CCCratesPlugin extends JavaPlugin {
                 t.setDaemon(true);
                 return t;
             });
-            Path dbFile = new File(getDataFolder(), getConfig().getString("database.file", "cccrates.db")).toPath();
+            Path dbFile = new File(getDataFolder(), cfg.getString("database.file", "cccrates.db")).toPath();
             database = Database.open(dbFile, dbExecutor, getLogger());
 
             Clock clock = Clock.systemUTC();
@@ -214,7 +217,8 @@ public final class CCCratesPlugin extends JavaPlugin {
         ready = false;
         Bukkit.getScheduler().cancelTasks(this);
         for (Player p : Bukkit.getOnlinePlayers()) {
-            if (p.getOpenInventory().getTopInventory().getHolder() instanceof GuiHolder) {
+            org.bukkit.inventory.InventoryView view = p.getOpenInventory();
+            if (view != null && view.getTopInventory() != null && view.getTopInventory().getHolder() instanceof GuiHolder) {
                 p.closeInventory();
             }
         }
@@ -244,6 +248,18 @@ public final class CCCratesPlugin extends JavaPlugin {
     }
 
     // ------------------------------------------------------------------------------------------ loading
+
+    /** A config.yml that cannot be parsed must never silently turn into an empty config: fail (start) or keep (reload). */
+    private YamlConfiguration readConfigStrict() throws IOException, InvalidConfigurationException {
+        YamlConfiguration y = new YamlConfiguration();
+        y.load(new File(getDataFolder(), "config.yml"));
+        try (InputStream in = getResource("config.yml")) {
+            if (in != null) {
+                y.setDefaults(YamlConfiguration.loadConfiguration(new java.io.InputStreamReader(in, StandardCharsets.UTF_8)));
+            }
+        }
+        return y;
+    }
 
     private Catalog loadCatalog() throws IOException {
         try (Reader s = Files.newBufferedReader(new File(getDataFolder(), CATALOG_SURVIVAL).toPath(), StandardCharsets.UTF_8);
@@ -349,13 +365,12 @@ public final class CCCratesPlugin extends JavaPlugin {
     private List<String> reloadConfigSafely() {
         List<String> out = new ArrayList<>();
         try {
-            reloadConfig();
-            Settings next = Settings.parse(getConfig());
+            Settings next = Settings.parse(readConfigStrict());
             settings = next;
             realms.rebuild();
             out.add("Config reloaded. Catalogs and objectives need a restart to change. Auth/inventory adapters need a restart to change.");
             next.warnings().forEach(w -> out.add("warning: " + w));
-        } catch (RuntimeException e) {
+        } catch (IOException | InvalidConfigurationException | RuntimeException e) {
             out.add("Reload failed (" + e.getClass().getSimpleName() + "); the previous settings stay active.");
         }
         return out;
