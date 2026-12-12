@@ -1,5 +1,5 @@
 name: CCCrates
-version: ${project.version}
+version: ${plugin.version}
 main: cc.crates.CCCratesPlugin
 api-version: '1.21.11'
 load: POSTWORLD

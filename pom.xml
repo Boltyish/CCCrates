@@ -10,6 +10,8 @@
   <description>Clark County SMP | New Horizons realm-scoped crate and key plugin</description>
 
   <properties>
+    <!-- Version the server reports and the jar name: marks the Paper 1.21.11 build apart from the 1.16.5 one. -->
+    <plugin.version>${project.version}-mc1.21.11</plugin.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
     <!-- fixed timestamp so the same sources always produce the same jar bytes -->
@@ -24,7 +26,7 @@
   </repositories>
 
   <dependencies>
-    <!-- Paper 1.16.5 API: provided by the server. -->
+    <!-- Paper 1.21.11 API: provided by the server. -->
     <dependency>
       <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
@@ -67,7 +69,7 @@
   </dependencies>
 
   <build>
-    <finalName>CCCrates-${project.version}</finalName>
+    <finalName>CCCrates-${plugin.version}</finalName>
     <resources>
       <resource>
         <directory>src/main/resources</directory>
