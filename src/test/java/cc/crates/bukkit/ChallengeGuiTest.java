@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.Kit;
 import cc.crates.api.RewardRealm;
 import cc.crates.challenge.Metric;
@@ -63,7 +63,7 @@ class ChallengeGuiTest {
 
     private void click(PlayerMock p, int slot) {
         InventoryView v = p.getOpenInventory();
-        k.server.getPluginManager().callEvent(new InventoryClickEvent(v, v.getSlotType(slot), slot, ClickType.LEFT, InventoryAction.PICKUP_ALL));
+        k.server.getPluginManager().callEvent(new InventoryClickEvent(v, TestSlots.of(v, slot), slot, ClickType.LEFT, InventoryAction.PICKUP_ALL));
         k.tick(3);
     }
 
@@ -136,7 +136,7 @@ class ChallengeGuiTest {
         int s = slot(gui(p), "obj:miner_ores");
         InventoryView stale = p.getOpenInventory();
         p.teleport(k.lobby.getSpawnLocation());
-        k.server.getPluginManager().callEvent(new InventoryClickEvent(stale, stale.getSlotType(s), s, ClickType.LEFT, InventoryAction.PICKUP_ALL));
+        k.server.getPluginManager().callEvent(new InventoryClickEvent(stale, TestSlots.of(stale, s), s, ClickType.LEFT, InventoryAction.PICKUP_ALL));
         k.tick(3);
         assertEquals(0, k.service().balance(p.getUniqueId(), RewardRealm.SURVIVAL, "miner").join());
     }

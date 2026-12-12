@@ -59,7 +59,8 @@ import org.bukkit.plugin.java.JavaPlugin;
  * CCCrates 1.0.1. Fail-closed: invalid catalogs or an unusable database disable the plugin entirely (no rewards at all).
  * Everything that mints keys or touches inventories is off or locked until the owner verifies and enables it in config.yml.
  */
-public final class CCCratesPlugin extends JavaPlugin {
+// Not final: MockBukkit 4 loads a plugin main class through a generated subclass.
+public class CCCratesPlugin extends JavaPlugin {
     static final String CATALOG_SURVIVAL = "catalog/crate_catalog.json";
     static final String CATALOG_ONEBLOCK = "catalog/oneblock_crate_catalog.json";
     static final String OBJECTIVES = "objectives.json";

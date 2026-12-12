@@ -1,15 +1,11 @@
 package cc.crates.bukkit;
 
-import be.seeseemelk.mockbukkit.enchantments.EnchantmentMock;
-import java.lang.reflect.Field;
 import java.util.Map;
 import org.bukkit.Material;
-import org.bukkit.enchantments.Enchantment;
 
 /**
- * TEST-ONLY vanilla 1.16.5 enchantment rules. MockBukkit's EnchantmentMock is a stub (start/max level 0, nothing is
- * applicable), so a strict production path such as addEnchant(.., false) could never pass under it. This table gives the
- * stubs real maximum levels and provides an independent applicability check for catalog validation.
+ * TEST-ONLY vanilla enchantment rules: an independent maximum-level table and applicability check for catalog validation.
+ * (On MockBukkit 1.5.2 it also patched the stub enchantments' levels; MockBukkit 4 has real enchantment data.)
  */
 final class VanillaEnchantments {
     static final Map<String, Integer> MAX = Map.ofEntries(
@@ -25,24 +21,6 @@ final class VanillaEnchantments {
             Map.entry("piercing", 4), Map.entry("mending", 1), Map.entry("vanishing_curse", 1));
 
     private VanillaEnchantments() {
-    }
-
-    static void install() {
-        try {
-            Field start = EnchantmentMock.class.getDeclaredField("startLevel");
-            Field max = EnchantmentMock.class.getDeclaredField("maxLevel");
-            start.setAccessible(true);
-            max.setAccessible(true);
-            for (Enchantment e : Enchantment.values()) {
-                Integer m = MAX.get(e.getKey().getKey());
-                if (m != null && e instanceof EnchantmentMock) {
-                    start.setInt(e, 1);
-                    max.setInt(e, m);
-                }
-            }
-        } catch (ReflectiveOperationException ex) {
-            throw new IllegalStateException(ex);
-        }
     }
 
     /** Independent vanilla applicability (enchanting table / anvil) for the categories the catalog uses. */

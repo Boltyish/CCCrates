@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.catalog.CrateDefinition;
 import cc.crates.catalog.ItemSpec;
 import cc.crates.catalog.Outcome;
@@ -85,8 +85,8 @@ class ItemFactoryTest {
                 }
                 if (spec.potionType() != null) {
                     PotionMeta pm = (PotionMeta) s.getItemMeta();
-                    assertEquals(spec.potionType(), pm.getBasePotionData().getType().name());
-                    assertEquals(spec.upgraded(), pm.getBasePotionData().isUpgraded());
+                    // 1.20.5+ folds "upgraded" into STRONG_* types and renamed some (INSTANT_HEAL -> HEALING)
+                    assertEquals(Potions.resolve(spec.potionType(), spec.upgraded()), pm.getBasePotionType(), spec.potionType());
                     potions++;
                 }
             }

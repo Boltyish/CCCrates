@@ -60,13 +60,13 @@ class ScannerAndMetadataTest {
 
     @Test
     void pluginYmlDeclaresSafePermissionDefaults() throws Exception {
-        be.seeseemelk.mockbukkit.MockBukkit.mock(new CompatServerMock());
+        org.mockbukkit.mockbukkit.MockBukkit.mock(new CompatServerMock());
         try (var in = getClass().getResourceAsStream("/plugin.yml")) {
             PluginDescriptionFile d = new PluginDescriptionFile(in);
             assertEquals("CCCrates", d.getName());
             assertEquals("1.0.1", d.getVersion());
             assertEquals("cc.crates.CCCratesPlugin", d.getMain());
-            assertEquals("1.16", d.getAPIVersion());
+            assertEquals("1.21.11", d.getAPIVersion());
             var perms = d.getPermissions();
             assertEquals(PermissionDefault.FALSE, perms.stream().filter(p -> p.getName().equals("cccrates.admin")).findFirst().orElseThrow().getDefault(),
                     "admin tools are not even OP by default");
@@ -77,7 +77,7 @@ class ScannerAndMetadataTest {
             assertTrue(d.getCommands().containsKey("crates") && d.getCommands().containsKey("challenges"));
             assertTrue(new InputStreamReader(getClass().getResourceAsStream("/config.yml"), StandardCharsets.UTF_8).ready());
         } finally {
-            be.seeseemelk.mockbukkit.MockBukkit.unmock();
+            org.mockbukkit.mockbukkit.MockBukkit.unmock();
         }
     }
 }

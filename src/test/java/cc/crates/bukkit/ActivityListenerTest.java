@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.Kit;
 import cc.crates.api.RewardRealm;
 import cc.crates.challenge.ActivityListener;
@@ -226,7 +226,7 @@ class ActivityListenerTest {
     @Test
     void snowyAreasAlsoFeedTheSnowMetric() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.survival.biome = org.bukkit.block.Biome.SNOWY_TUNDRA;
+        k.survival.biome = org.bukkit.block.Biome.SNOWY_PLAINS; // SNOWY_TUNDRA was renamed in 1.18
         Location far = new Location(k.survival, 6000, 70, 6000);
         k.kit.clock.advanceSeconds(10);
         step(p, new Location(k.survival, 10, 70, 10), far);
