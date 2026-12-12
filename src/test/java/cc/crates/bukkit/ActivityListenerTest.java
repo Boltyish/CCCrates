@@ -239,6 +239,23 @@ class ActivityListenerTest {
     }
 
     @Test
+    void groveAndJaggedPeaksCountAsSnowy() { // owner decision D-8
+        PlayerMock p = k.player("Alex", k.survival);
+        k.kit.clock.advanceSeconds(10);
+        k.survival.biome = org.bukkit.block.Biome.GROVE;
+        Location a = new Location(k.survival, 6000, 70, 6000);
+        step(p, new Location(k.survival, 10, 70, 10), a);
+        assertEquals(1, progress(p, "frostbite_snow"), "GROVE feeds the snowy metric");
+        k.survival.biome = org.bukkit.block.Biome.JAGGED_PEAKS;
+        Location b = new Location(k.survival, 7000, 70, 7000);
+        step(p, a, b);
+        assertEquals(2, progress(p, "frostbite_snow"), "JAGGED_PEAKS feeds the snowy metric");
+        k.survival.biome = org.bukkit.block.Biome.STONY_PEAKS;
+        step(p, b, new Location(k.survival, 8000, 70, 8000));
+        assertEquals(2, progress(p, "frostbite_snow"), "STONY_PEAKS has no snow cover and does not count");
+    }
+
+    @Test
     void placementsInUnloadedChunksAreNotCredited() {
         PlayerMock p = k.player("Alex", k.survival);
         Block b = k.survival.getBlockAt(70, 50, 70);

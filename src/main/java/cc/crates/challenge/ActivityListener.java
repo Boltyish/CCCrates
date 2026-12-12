@@ -518,7 +518,10 @@ public final class ActivityListener implements Listener {
         int az = Math.floorDiv(to.getBlockZ() >> 4, size);
         boolean snowy = false;
         String biome = w.getBiome(to.getBlockX(), to.getBlockY(), to.getBlockZ()).name();
-        if (biome.contains("SNOW") || biome.contains("FROZEN") || biome.contains("ICE")) {
+        // Owner decision D-8: the 1.18 snow-covered biomes GROVE and JAGGED_PEAKS count too (SNOWY_SLOPES and
+        // FROZEN_PEAKS already match by name).
+        if (biome.contains("SNOW") || biome.contains("FROZEN") || biome.contains("ICE")
+                || biome.equals("GROVE") || biome.equals("JAGGED_PEAKS")) {
             snowy = true;
         }
         final boolean snowyFinal = snowy;
