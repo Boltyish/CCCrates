@@ -1,7 +1,7 @@
 name: CCCrates
 version: ${project.version}
 main: cc.crates.CCCratesPlugin
-api-version: '1.16'
+api-version: '1.21.11'
 load: POSTWORLD
 authors: [Clark County SMP]
 description: Realm-isolated virtual-key crates and automatic weekly challenges for Clark County SMP | New Horizons.

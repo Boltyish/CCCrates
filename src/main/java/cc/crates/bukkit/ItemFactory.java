@@ -15,7 +15,6 @@ import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.EnchantmentStorageMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
-import org.bukkit.potion.PotionData;
 import org.bukkit.potion.PotionType;
 
 /** Turns catalog {@link ItemSpec}s into 1.16.5 ItemStacks and simulates inventory capacity. Main thread only. */
@@ -33,7 +32,7 @@ public final class ItemFactory {
     }
 
     public static List<ItemStack> create(ItemSpec spec) {
-        Material m = Material.valueOf(spec.material());
+        Material m = Material.valueOf(cc.crates.compat.LegacyNames.material(spec.material()));
         if (spec.special() != null) {
             // owner-visible special collectible (not a vanilla item); count taken from the spec
             ItemStack s = new ItemStack(m, spec.amount());
@@ -63,7 +62,7 @@ public final class ItemFactory {
         }
         if (spec.potionType() != null) {
             PotionMeta pm = (PotionMeta) meta;
-            pm.setBasePotionData(new PotionData(PotionType.valueOf(spec.potionType()), false, spec.upgraded()));
+            pm.setBasePotionType(Potions.resolve(spec.potionType(), spec.upgraded()));
         }
         for (Map.Entry<String, Integer> e : spec.enchants().entrySet()) {
             Enchantment ench = Enchantment.getByKey(NamespacedKey.minecraft(e.getKey()));
@@ -173,7 +172,7 @@ public final class ItemFactory {
     /** Icon for GUIs: the first (most valuable-looking) item of the bundle. */
     public static ItemStack icon(Outcome outcome) {
         ItemSpec first = outcome.items().get(0);
-        ItemStack s = new ItemStack(Material.valueOf(first.material()), Math.min(first.amount(), 64));
+        ItemStack s = new ItemStack(Material.valueOf(cc.crates.compat.LegacyNames.material(first.material())), Math.min(first.amount(), 64));
         if (s.getMaxStackSize() == 1) {
             s.setAmount(1);
         }
