@@ -18,5 +18,7 @@ Build and test:
 mvn -B clean verify      # 153 tests, builds target/CCCrates-1.0.0.jar
 ```
 
+Server list votes (NuVotifier to Vote Crate Keys) are a separate producer plugin in [`ccvotes/`](ccvotes/README.md).
+
 Docs: [`docs/OPERATIONS.md`](docs/OPERATIONS.md) (enable checklist, recovery, rollback) and
 [`docs/PRE_DEPLOYMENT_REPORT.md`](docs/PRE_DEPLOYMENT_REPORT.md) (what was tested, what was not, open decisions).

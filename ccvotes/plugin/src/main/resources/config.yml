@@ -1,0 +1,39 @@
+# CCVotes - Clark County SMP server list votes
+# Edit, then run in the console: votes reload
+# No tokens or keys belong in this file. They live in plugins/Votifier/ only.
+
+# Where server lists must send votes (host:port of the dedicated voting port). Only shown in the Owner dashboard.
+public-address: ""
+
+# One entry per server list.
+#   services: the service names its votes arrive with. A vote with any other service name is stored but never paid.
+#   hours:    the same name must wait this long on this site. A little under the site's own 24 hours, for clock differences.
+#   reward:   false for a list whose rules do not allow rewards. Its votes are counted without a key.
+sites:
+  eaglercraft:
+    name: "Eaglercraft.com"
+    url: "https://eaglercraft.com/servers/clark-county-smp-beyond-horizons/vote"
+    services: ["Eaglercraft"]
+    hours: 23
+    reward: true
+    icon: ENDER_EYE
+    note: "Type your in-game name in the username box. It says optional, but without it no reward can be sent."
+  mcsl:
+    name: "Minecraft Server List"
+    url: "https://minecraft-server-list.com/server/525664/"
+    services: ["MCSL"]
+    hours: 23
+    reward: true
+    icon: GRASS_BLOCK
+    note: "Press Vote and type your in-game name."
+
+# How many Vote Crate Keys a player can get is decided by CCCrates (1 a week, inside 5 regular keys a week), never here.
+# false = a vote above that limit counts for the server but gives no key.
+# true  = it is saved and becomes a key in a later week.
+save-over-limit: false
+
+# A vote for a name nobody has ever logged in with waits this many days.
+expire-days: 60
+
+# Flood guard: more stored votes than this in one hour are ignored.
+max-votes-per-hour: 500

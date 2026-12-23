@@ -1,0 +1,14 @@
+name: CCVotes
+version: ${plugin.version}
+main: cc.votes.CCVotes
+api-version: '1.21'
+authors: [Clark County SMP]
+description: Server list votes for Clark County SMP. Receives them from NuVotifier and asks CCCrates for Vote Crate Keys.
+softdepend: [Votifier, CCCrates, CCSMPControl]
+commands:
+  vote:
+    description: Vote for the server and see your vote reward
+    usage: /vote
+  votes:
+    description: Owner voting dashboard (verified Owners and the console only)
+    usage: /votes [status|history [name]|pending|retry|reload|token <service>]
