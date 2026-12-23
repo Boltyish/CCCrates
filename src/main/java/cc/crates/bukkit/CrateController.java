@@ -121,7 +121,7 @@ public final class CrateController {
                 CrateDefinition d = list.get(pg * slots.length + i);
                 String lock = lockReason(scope, d).orElse(null);
                 inv.setItem(slots[i], Guis.crateItem(d, balances.getOrDefault(d.id(), 0), service.crateEnabled(d),
-                        service.keySourceEnabled(d), lock));
+                        service.keySourceEnabled(d), lock, service.limitText(d)));
                 h.action(slots[i], "crate:" + d.id());
             }
             inv.setItem(48, Guis.button(Material.CHEST_MINECART, ChatColor.GOLD + "Pending rewards"));
@@ -162,7 +162,7 @@ public final class CrateController {
                 inv.setItem(Guis.PREVIEW_SLOTS[i], Guis.outcomeItem(d.outcomes().get(i), d.totalWeight()));
             }
             String lock = lockReason(scope, d).orElse(null);
-            inv.setItem(4, Guis.crateItem(d, keys, service.crateEnabled(d), service.keySourceEnabled(d), lock));
+            inv.setItem(4, Guis.crateItem(d, keys, service.crateEnabled(d), service.keySourceEnabled(d), lock, service.limitText(d)));
             if (lock == null && keys > 0) {
                 inv.setItem(22, Guis.button(Material.LIME_STAINED_GLASS_PANE, ChatColor.GREEN + "" + ChatColor.BOLD + "Open (uses 1 key)"));
                 h.action(22, "open:" + crateId);

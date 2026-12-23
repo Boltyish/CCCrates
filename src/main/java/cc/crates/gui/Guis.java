@@ -59,11 +59,11 @@ public final class Guis {
         return ChatColor.DARK_PURPLE + "" + ChatColor.BOLD + t;
     }
 
-    public static ItemStack crateItem(CrateDefinition d, int keys, boolean enabled, boolean sourceOn, String lock) {
+    public static ItemStack crateItem(CrateDefinition d, int keys, boolean enabled, boolean sourceOn, String lock, String limit) {
         List<String> lore = new ArrayList<>();
         lore.add(ChatColor.GRAY + "Keys: " + ChatColor.YELLOW + keys);
         lore.add(ChatColor.GRAY + "Earn: " + ChatColor.WHITE + d.keySource());
-        lore.add(ChatColor.GRAY + "Limit: " + ChatColor.WHITE + d.cap());
+        lore.add(ChatColor.GRAY + "Limit: " + ChatColor.WHITE + limit);
         if (lock != null) {
             lore.add(ChatColor.RED + lock);
         } else if (!enabled) {

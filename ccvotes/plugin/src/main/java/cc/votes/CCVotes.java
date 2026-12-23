@@ -42,6 +42,9 @@ public final class CCVotes extends JavaPlugin implements Listener {
     Links links() { return links; }
     String publicAddress() { return publicAddress; }
 
+    /** Runs before NuVotifier starts: it must never invent and print a token of its own. */
+    @Override public void onLoad() { Votifier.prepare(getLogger()); }
+
     @Override public void onEnable() {
         saveDefaultConfig();
         links = new Links(this);
@@ -83,9 +86,9 @@ public final class CCVotes extends JavaPlugin implements Listener {
             if (s == null) throw new IllegalArgumentException("sites." + id + " is not a section");
             String url = s.getString("url", "");
             if (!url.startsWith("https://")) throw new IllegalArgumentException("sites." + id + ".url must start with https://");
-            sites.add(new Site(id, s.getString("name", id), url, List.copyOf(s.getStringList("services")), Math.clamp(s.getInt("hours", 23), 0, 168), s.getBoolean("reward", false), s.getString("icon", "PAPER"), s.getString("note", "")));
+            sites.add(new Site(id, s.getString("name", id), url, List.copyOf(s.getStringList("services")), Math.clamp(s.getInt("hours", 24), 0, 168), s.getBoolean("reward", false), s.getString("icon", "PAPER"), s.getString("note", "")));
         }
-        settings = new Votes.Settings(List.copyOf(sites), y.getBoolean("save-over-limit"), Math.max(1, y.getInt("expire-days", 60)), Math.max(1, y.getInt("max-votes-per-hour", 500)));
+        settings = new Votes.Settings(List.copyOf(sites), Math.max(1, y.getInt("expire-days", 60)), Math.max(1, y.getInt("max-votes-per-hour", 500)));
         publicAddress = y.getString("public-address", "");
     }
 
@@ -119,10 +122,8 @@ public final class CCVotes extends JavaPlugin implements Listener {
         quiet("news", () -> {
             List<Votes.Entry> l = votes.news(p.getUniqueId());
             if (l.isEmpty()) return;
-            long keys = l.stream().filter(e -> e.state() == Votes.State.GRANTED).count();
             Txt.to(p, "Thank you for " + (l.size() == 1 ? "voting on &f" + siteName(l.get(0).site()) : "your &f" + l.size() + " votes") + "&7!");
-            if (keys > 0) Txt.to(p, "&aYou got " + Txt.plural(keys, "Vote Crate Key") + ". &7Open it with &f/crates &7in Survival.");
-            else Txt.to(p, "It counts for the server. You already reached this week's key limit, which resets &f" + Txt.when(Votes.weekStart(System.currentTimeMillis(), 1)) + "&7.");
+            Txt.to(p, "&aYou got " + Txt.plural(l.size(), "Vote Crate Key") + ". &7Open it with &f/crates &7in Survival.");
         });
     }
 
@@ -204,7 +205,6 @@ public final class CCVotes extends JavaPlugin implements Listener {
         l.add("&7Different voters this month: &f" + votes.voters(month));
         l.add("&7Keys paid this week: &f" + votes.count("state = 'GRANTED' AND settled >= ?", week) + " &7all: &f" + votes.count("state = 'GRANTED'"));
         l.add("&7Waiting for a reward: &f" + votes.count("state = 'PENDING'") + " &7failed: &f" + votes.count("state = 'FAILED'"));
-        l.add("&7Over the weekly limit this month: &f" + votes.count("state = 'LIMIT' AND received >= ?", month));
         l.add("&7Refused, 30 days: duplicate &f" + votes.count("state = 'DUPLICATE'") + "&7, unknown &f" + votes.count("state = 'UNKNOWN'") + "&7, bad name &f" + votes.count("state = 'INVALID'"));
         for (Site s : settings.sites()) l.add("&7" + s.name() + " this month: &f" + votes.count("site = ? AND " + since, s.id(), month) + "&7, last: &f" + Txt.when(votes.last(s)));
         return l;

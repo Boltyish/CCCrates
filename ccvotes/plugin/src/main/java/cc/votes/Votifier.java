@@ -38,6 +38,40 @@ final class Votifier {
         @EventHandler public void vote(VotifierEvent e) { Vote v = e.getVote(); pl.receive(v.getServiceName(), v.getUsername(), v.getTimeStamp()); }
     }
 
+    /** In plugins/Votifier/config.yml: a token with this value is replaced by a random one before NuVotifier starts. */
+    static final String GENERATE = "GENERATE";
+    private static final Pattern SPOKEN = Pattern.compile("(?i)(token is:? *)\\S+");
+
+    /** Called while plugins load. Fills in new tokens silently and keeps NuVotifier from printing any. */
+    static void prepare(java.util.logging.Logger log) {
+        Plugin p = Bukkit.getPluginManager().getPlugin("Votifier");
+        if (p == null) return;
+        p.getLogger().setFilter(r -> { r.setMessage(redact(r.getMessage())); return true; });
+        Path file = config(p).toPath();
+        if (!Files.exists(file)) return;
+        try {
+            String text = Files.readString(file, StandardCharsets.UTF_8);
+            YamlConfiguration y = flat(text);
+            var tokens = y.getConfigurationSection("tokens");
+            if (tokens == null) return;
+            String next = text;
+            for (String s : tokens.getKeys(false)) if (GENERATE.equals(tokens.getString(s))) {
+                next = withToken(next, s, random());
+                if (next == null) { log.warning("The token for " + s + " in plugins/Votifier/config.yml could not be generated."); return; }
+                log.info("Generated a private vote token for " + s + ". It is only in plugins/Votifier/config.yml.");
+            }
+            if (!next.equals(text)) write(file, next);
+        } catch (IOException | org.bukkit.configuration.InvalidConfigurationException e) { log.warning("plugins/Votifier/config.yml could not be prepared: " + e.getClass().getSimpleName()); }
+    }
+
+    static String redact(String s) { return s == null ? null : SPOKEN.matcher(s).replaceAll("$1[hidden]"); }
+    private static String random() { return new BigInteger(130, new SecureRandom()).toString(32); }
+    private static void write(Path file, String text) throws IOException {
+        Path tmp = file.resolveSibling("config.yml.new");
+        Files.writeString(tmp, text, StandardCharsets.UTF_8);
+        Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+    }
+
     static Plugin plugin() { Plugin p = Bukkit.getPluginManager().getPlugin("Votifier"); return p != null && p.isEnabled() ? p : null; }
     private static File config(Plugin p) { return new File(p.getDataFolder(), "config.yml"); }
 
@@ -72,11 +106,9 @@ final class Votifier {
         if (p == null) return "NuVotifier is not running.";
         if (!SERVICE.matcher(service).matches()) return "That is not a possible service name.";
         Path file = config(p).toPath();
-        String old = Files.readString(file, StandardCharsets.UTF_8), next = withToken(old, service, new BigInteger(130, new SecureRandom()).toString(32));
+        String old = Files.readString(file, StandardCharsets.UTF_8), next = withToken(old, service, random());
         if (next == null) return "The tokens section of plugins/Votifier/config.yml was not recognised. Nothing was changed.";
-        Path tmp = file.resolveSibling("config.yml.new");
-        Files.writeString(tmp, next, StandardCharsets.UTF_8);
-        Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+        write(file, next);
         return Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "votifier:nvreload") ? null : "The token was written, but NuVotifier did not reload. Restart the server.";
     }
 

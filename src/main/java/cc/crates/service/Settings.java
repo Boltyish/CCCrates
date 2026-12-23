@@ -25,7 +25,9 @@ public final class Settings {
     public record RealmSettings(boolean enabled, boolean isolationVerified, String inventoryGroup, List<WorldRef> worlds) {
     }
 
-    public record ProducerSettings(String name, boolean enabled, int minApiVersion, Set<RewardRealm> realms, Set<String> crates) {
+    /** {@code separateWeeklyCap}: 0 = this producer shares the normal caps; otherwise its keys per crate and Pacific week, apart from every other source. */
+    public record ProducerSettings(String name, boolean enabled, int minApiVersion, Set<RewardRealm> realms, Set<String> crates,
+                                   int separateWeeklyCap) {
         public boolean allowsCrate(String crateId) {
             for (String c : crates) {
                 if (c.equals(crateId) || (c.endsWith("*") && crateId.startsWith(c.substring(0, c.length() - 1)))) {
@@ -188,7 +190,8 @@ public final class Settings {
                     }
                 }
                 b.producers.put(name, new ProducerSettings(name, s.getBoolean("enabled", false),
-                        Math.max(1, s.getInt("min-api-version", 1)), realms, new LinkedHashSet<>(s.getStringList("crates"))));
+                        Math.max(1, s.getInt("min-api-version", 1)), realms, new LinkedHashSet<>(s.getStringList("crates")),
+                        separateCap(s, name, b)));
             }
         }
         ConfigurationSection es = c.getConfigurationSection("events");
@@ -220,6 +223,19 @@ public final class Settings {
             }
         }
         return new Settings(b);
+    }
+
+    /** Anything but a sensible whole number falls back to 0, the normal (stricter) shared caps. */
+    private static int separateCap(ConfigurationSection s, String producer, Builder b) {
+        if (!s.isSet("separate-weekly-cap")) {
+            return 0;
+        }
+        int v = s.isInt("separate-weekly-cap") ? s.getInt("separate-weekly-cap") : 0;
+        if (v < 1 || v > 100) {
+            b.warnings.add("producers." + producer + ".separate-weekly-cap must be 1..100; using the shared caps");
+            return 0;
+        }
+        return v;
     }
 
     private static int positive(ConfigurationSection c, String path, int def, Builder b) {

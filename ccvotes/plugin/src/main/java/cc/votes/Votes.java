@@ -22,18 +22,16 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 
 /**
- * The vote ledger: every delivered vote becomes exactly one row, is judged once, and pays at most one Vote Crate Key. CCCrates owns the keys
- * and every limit; this class only asks it. No Bukkit in here.
+ * The vote ledger: every delivered vote becomes exactly one row, is judged once, and pays at most one Vote Crate Key. The limit is one vote per
+ * name, listing and 24 hours. CCCrates owns the keys; this class only asks it. No Bukkit in here.
  * <p>The name in a vote is typed by a stranger on a website, so it is never trusted as an account: a key is only requested for an account that
  * has logged in on this server with that name. Until then the vote waits.
  */
 public final class Votes {
     public enum State {
-        /** Accepted, key not settled yet: the account has not logged in, or CCCrates is not available. */
+        /** Accepted, key not given yet: the account has not logged in, or CCCrates is not available or at its safety ceiling. */
         PENDING,
         GRANTED,
-        /** Accepted and counted, but CCCrates' weekly limit was already used up. */
-        LIMIT,
         /** Accepted and counted on a site whose rules do not allow rewards. */
         COUNTED,
         /** Same vote again, or too soon after the last one on the same site. */
@@ -50,7 +48,7 @@ public final class Votes {
 
     public record Entry(long id, String site, String service, String name, String stamp, long received, State state, String detail, UUID account, long settled) { }
     public record Account(UUID id, String name) { }
-    public record Settings(List<Site> sites, boolean saveOverLimit, int expireDays, int maxPerHour) {
+    public record Settings(List<Site> sites, int expireDays, int maxPerHour) {
         public Site byService(String service) { return sites.stream().filter(s -> s.sends(service)).findFirst().orElse(null); }
         public Site byId(String id) { return sites.stream().filter(s -> s.id().equals(id)).findFirst().orElse(null); }
     }
@@ -61,10 +59,12 @@ public final class Votes {
 
     static final ZoneId ZONE = ZoneId.of("America/Los_Angeles");
     /** Votes that count, whatever became of the reward. */
-    static final String VALID = "state IN ('PENDING','GRANTED','LIMIT','COUNTED','FAILED','EXPIRED')";
+    static final String VALID = "state IN ('PENDING','GRANTED','COUNTED','FAILED','EXPIRED')";
     private static final String COLUMNS = "id, site, service, name, stamp, received, state, detail, account, settled";
     private static final Pattern NAME = Pattern.compile("[A-Za-z0-9_]{1,16}");
     private static final long MINUTE = 60_000L, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
+    /** A site's 24 hours can look a little shorter here because two deliveries never take equally long. */
+    static final long SLACK = 5 * MINUTE;
 
     private final Db db;
     private final Supplier<Settings> settings;
@@ -111,7 +111,7 @@ public final class Votes {
         if (!stamp.isBlank() && db.count("SELECT COUNT(*) FROM vote WHERE site = ? AND name_lower = ? AND stamp = ? AND id < ? AND " + VALID, site.id(), lower(name), stamp, before) > 0)
             return "this exact vote was delivered before";
         Long last = db.one("SELECT MAX(received) FROM vote WHERE site = ? AND name_lower = ? AND id < ? AND " + VALID, r -> { long v = r.getLong(1); return r.wasNull() ? null : v; }, site.id(), lower(name), before);
-        return last != null && at - last < site.hours() * HOUR ? "already voted here " + (at - last) / MINUTE + " min earlier" : null;
+        return last != null && at - last < site.hours() * HOUR - SLACK ? "already voted here " + (at - last) / MINUTE + " min earlier" : null;
     }
 
     // ------------------------------------------------------------------ paying
@@ -173,8 +173,7 @@ public final class Votes {
         long now = clock.getAsLong();
         State to = switch (r.status()) {
             case GRANTED, ALREADY_GRANTED -> State.GRANTED;
-            case CAP_REACHED -> settings.get().saveOverLimit() ? State.PENDING : State.LIMIT;
-            case UNAVAILABLE -> State.PENDING;
+            case CAP_REACHED, UNAVAILABLE -> State.PENDING;       // a legitimate vote is never dropped
             case DENIED -> State.FAILED;
         };
         if (to == State.PENDING) {
@@ -185,10 +184,10 @@ public final class Votes {
         }
     }
 
-    /** Settled votes the player has not been told about, marked as told. */
+    /** Paid votes the player has not been told about, marked as told. */
     public synchronized List<Entry> news(UUID account) throws SQLException {
-        List<Entry> l = db.list("SELECT " + COLUMNS + " FROM vote WHERE account = ? AND told = 0 AND state IN ('GRANTED','LIMIT') ORDER BY id", Votes::map, account);
-        if (!l.isEmpty()) db.run("UPDATE vote SET told = 1 WHERE account = ? AND told = 0 AND state IN ('GRANTED','LIMIT')", account);
+        List<Entry> l = db.list("SELECT " + COLUMNS + " FROM vote WHERE account = ? AND told = 0 AND state = 'GRANTED' ORDER BY id", Votes::map, account);
+        if (!l.isEmpty()) db.run("UPDATE vote SET told = 1 WHERE account = ? AND told = 0 AND state = 'GRANTED'", account);
         return l;
     }
 

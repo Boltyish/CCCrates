@@ -89,15 +89,15 @@ final class Gui implements Listener {
                 Site site = sites.get(i);
                 List<String> l = new ArrayList<>(List.of(site.note(), ""));
                 if (in) {
-                    long next = pl.votes().last(site, p.getName()) + site.hours() * 3_600_000L;
+                    long next = pl.votes().last(site, p.getName()) + site.hours() * 3_600_000L - Votes.SLACK;
                     l.add(next <= now ? "&aYou can vote now" : "&eVoted. Again in about " + Txt.span(next - now));
                 }
-                l.add(site.reward() ? "&7Counts for a Vote Crate Key" : "&7No reward: this site's rules forbid it");
+                l.add(site.reward() ? "&7Reward: &f1 Vote Crate Key &7per vote" : "&7No reward: this site's rules forbid it");
                 l.add(""); l.add("&eClick for the link");
                 s.set(10 + i, icon(site.icon()), "&a" + site.name(), l, q -> { q.closeInventory(); link(q, site); });
             }
             s.set(29, Material.BOOK, "&fHow to vote", List.of("&71. Click a site above, then the link in chat.",
-                "&72. On the website, type your name exactly: &f" + p.getName(), "&73. Send the vote. You can vote once a day on each site.",
+                "&72. On the website, type your name exactly: &f" + p.getName(), "&73. Send the vote. You can vote on every site once each 24 hours.",
                 "&7Not online? The vote waits and is paid when you log in."), null);
             s.set(33, Material.TRIPWIRE_HOOK, "&fYour vote rewards", in ? status(p, keys, now) : List.of("Log in first to see your rewards."), null);
         } catch (SQLException e) { broken(p, e); return; }
@@ -106,17 +106,14 @@ final class Gui implements Listener {
 
     private List<String> status(Player p, int keys, long now) throws SQLException {
         long week = Votes.weekStart(now, 0);
-        String id = p.getUniqueId().toString();
-        boolean got = pl.votes().count("account = ? AND state = 'GRANTED' AND settled >= ?", id, week) > 0, limit = pl.votes().count("account = ? AND state = 'LIMIT' AND settled >= ?", id, week) > 0;
         long wait = pl.votes().count("name_lower = ? AND state = 'PENDING'", p.getName().toLowerCase(java.util.Locale.ROOT));
         List<String> l = new ArrayList<>();
-        l.add(got ? "&aYou got a vote key this week" : limit ? "&eYour weekly key limit is reached" : "&7No vote key this week yet");
+        l.add("&7Vote keys earned this week: &f" + pl.votes().count("account = ? AND state = 'GRANTED' AND settled >= ?", p.getUniqueId().toString(), week));
         if (keys >= 0) l.add("&7Unused Vote Crate Keys: &f" + keys);
         if (wait > 0) l.add("&7Votes waiting for a reward: &f" + wait);
         l.add("&7Your votes in total: &f" + pl.votes().count("name_lower = ? AND " + Votes.VALID, p.getName().toLowerCase(java.util.Locale.ROOT)));
         l.add("");
-        l.add("&7The crates' weekly limits apply to vote keys. More votes still help the server.");
-        l.add("&7New week: &f" + Txt.when(Votes.weekStart(now, 1)));
+        l.add("&7Every vote gives 1 key: one vote per site, every 24 hours.");
         l.add("&7Open keys with &f/crates &7in Survival.");
         return l;
     }
@@ -171,7 +168,6 @@ final class Gui implements Listener {
         return switch (s) {
             case PENDING -> "Waiting for the player's login or for CCCrates";
             case GRANTED -> "Vote Crate Key given";
-            case LIMIT -> "Counted, weekly key limit reached";
             case COUNTED -> "Counted, site without rewards";
             case DUPLICATE -> "Duplicate, not counted";
             case UNKNOWN -> "Unknown service, not counted";
@@ -184,7 +180,7 @@ final class Gui implements Listener {
     private static Material color(Votes.State s) {
         return switch (s) {
             case GRANTED -> Material.LIME_DYE;
-            case LIMIT, COUNTED -> Material.LIGHT_BLUE_DYE;
+            case COUNTED -> Material.LIGHT_BLUE_DYE;
             case PENDING -> Material.YELLOW_DYE;
             case DUPLICATE, UNKNOWN, INVALID, EXPIRED -> Material.GRAY_DYE;
             case FAILED -> Material.RED_DYE;

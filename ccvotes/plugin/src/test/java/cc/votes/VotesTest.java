@@ -21,7 +21,7 @@ import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** The vote ledger against a real SQLite file and a stand-in for CCCrates that behaves like its producer API: idempotent and capped per week. */
+/** The vote ledger against a real SQLite file and a stand-in for CCCrates that behaves like its producer API: idempotent, with a weekly ceiling. */
 class VotesTest {
     private static final long HOUR = 3_600_000L, DAY = 24 * HOUR;
     private static final UUID ALEX = UUID.nameUUIDFromBytes("OfflinePlayer:Alex".getBytes()), LOWER = UUID.nameUUIDFromBytes("OfflinePlayer:alex".getBytes());
@@ -30,24 +30,25 @@ class VotesTest {
     private Db db;
     private Votes votes;
     private long now = Instant.parse("2026-12-23T18:00:00Z").toEpochMilli();      // Wednesday, 10:00 Pacific
-    private Votes.Settings settings = settings(false, true, 500);
+    private Votes.Settings settings = settings(true, 500);
     private final List<Entry> settled = new ArrayList<>();
 
     // stand-in CCCrates
     private boolean up = true, denied;
     private final Set<String> paid = new HashSet<>();
     private final List<UUID> keys = new ArrayList<>();
-    private final Set<String> weeks = new HashSet<>();
+    private final java.util.Map<String, Integer> weeks = new java.util.HashMap<>();
+    private int ceiling = 16;
 
-    private static Votes.Settings settings(boolean save, boolean reward, int perHour) {
-        return new Votes.Settings(List.of(new Site("eag", "Eaglercraft", "https://e", List.of("Eaglercraft"), 23, reward, "PAPER", ""), new Site("mcsl", "MCSL", "https://m", List.of("MCSL"), 23, true, "PAPER", "")), save, 60, perHour);
+    private static Votes.Settings settings(boolean reward, int perHour) {
+        return new Votes.Settings(List.of(new Site("eag", "Eaglercraft", "https://e", List.of("Eaglercraft"), 24, reward, "PAPER", ""), new Site("mcsl", "MCSL", "https://m", List.of("MCSL"), 24, true, "PAPER", "")), 60, perHour);
     }
 
     private CompletableFuture<GrantResult> grant(UUID id, String source) {
         if (!up) return CompletableFuture.completedFuture(GrantResult.unavailable("down"));
         if (denied) return CompletableFuture.completedFuture(GrantResult.denied("no"));
         if (paid.contains(source)) return CompletableFuture.completedFuture(GrantResult.already("again"));
-        if (!weeks.add(id + ":" + Votes.weekStart(now, 0))) return CompletableFuture.completedFuture(GrantResult.capped("Cap reached: Vote 1/week"));
+        if (weeks.merge(id + ":" + Votes.weekStart(now, 0), 1, Integer::sum) > ceiling) return CompletableFuture.completedFuture(GrantResult.capped("Cap reached: Vote 1/week"));
         paid.add(source); keys.add(id);
         return CompletableFuture.completedFuture(GrantResult.granted(1, "Granted"));
     }
@@ -87,31 +88,26 @@ class VotesTest {
         assertEquals(1, votes.count(Votes.VALID));
     }
 
-    @Test void oneVotePerSiteAndDay() throws Exception {
+    @Test void oneKeyPerVotePerListingEvery24Hours() throws Exception {
         votes.loggedIn(ALEX, "Alex");
-        vote("Eaglercraft", "Alex", "1");
-        now += 22 * HOUR;
-        assertEquals(State.DUPLICATE, vote("Eaglercraft", "Alex", "2").state());
-        now += 2 * HOUR;                                                          // 24 h after the first: the refused one did not restart the wait
-        assertEquals(State.LIMIT, vote("Eaglercraft", "Alex", "3").state());
-        assertEquals(State.LIMIT, vote("MCSL", "Alex", "3").state(), "another site has its own wait");
+        assertEquals(State.GRANTED, vote("Eaglercraft", "Alex", "1").state());
+        assertEquals(State.GRANTED, vote("MCSL", "Alex", "1").state(), "each listing has its own 24 hours");
+        now += 23 * HOUR + 50 * 60_000;
+        assertEquals(State.DUPLICATE, vote("Eaglercraft", "Alex", "2").state(), "ten minutes too early");
+        now += 10 * 60_000 - 3_000;
+        assertEquals(State.GRANTED, vote("Eaglercraft", "Alex", "3").state(), "24 h on the site, 3 s less here; the refused vote did not restart the wait");
+        assertEquals(3, keys.size());
     }
 
-    @Test void theWeeklyLimitBelongsToCrates() throws Exception {
+    @Test void aWholeWeekOfVotingOnEveryListingIsPaid() throws Exception {
         votes.loggedIn(ALEX, "Alex");
-        vote("Eaglercraft", "Alex", "1");
-        Entry second = vote("MCSL", "Alex", "2");
-        assertEquals(State.LIMIT, second.state());
-        assertTrue(second.detail().contains("1/week"));
-        now = Votes.weekStart(now, 1) + HOUR;
-        votes.sweep();
-        assertEquals(State.LIMIT, state(second), "not saved for later");
-        assertEquals(State.GRANTED, vote("MCSL", "Alex", "3").state(), "a new week pays again");
-        assertEquals(2, keys.size());
+        now = Votes.weekStart(now, 1);
+        for (int day = 0; day < 7; day++, now += DAY) for (String s : List.of("Eaglercraft", "MCSL")) assertEquals(State.GRANTED, vote(s, "Alex", "d" + day).state());
+        assertEquals(14, keys.size());
     }
 
-    @Test void overLimitVotesCanBeSaved() throws Exception {
-        settings = settings(true, true, 500);
+    @Test void aVoteAboveTheCeilingIsSavedNotLost() throws Exception {
+        ceiling = 1;
         votes.loggedIn(ALEX, "Alex");
         vote("Eaglercraft", "Alex", "1");
         Entry second = vote("MCSL", "Alex", "2");
@@ -120,6 +116,12 @@ class VotesTest {
         assertEquals(State.PENDING, state(second));
         now = Votes.weekStart(now, 1) + 1; votes.sweep();
         assertEquals(State.GRANTED, state(second));
+    }
+
+    @Test void tokensNeverReachTheLog() {
+        assertEquals("Your default NuVotifier token is [hidden]", Votifier.redact("Your default NuVotifier token is abc123xyz."));
+        assertEquals("Your default Votifier token is [hidden]", Votifier.redact("Your default Votifier token is k9."));
+        assertEquals("Loaded token for website: MCSL", Votifier.redact("Loaded token for website: MCSL"));
     }
 
     @Test void cratesBeingDownOnlyDelays() throws Exception {
@@ -160,7 +162,7 @@ class VotesTest {
         assertEquals(State.UNKNOWN, e.state());
         assertEquals(0, votes.retry());
         assertTrue(keys.isEmpty());
-        settings = new Votes.Settings(List.of(new Site("t", "T", "https://t", List.of("testvote"), 23, true, "PAPER", "")), false, 60, 500);
+        settings = new Votes.Settings(List.of(new Site("t", "T", "https://t", List.of("testvote"), 23, true, "PAPER", "")), 60, 500);
         assertEquals(1, votes.retry());
         assertEquals(State.GRANTED, state(e));
     }
@@ -177,7 +179,7 @@ class VotesTest {
     }
 
     @Test void sitesWithoutRewardsOnlyCount() throws Exception {
-        settings = settings(false, false, 500);
+        settings = settings(false, 500);
         votes.loggedIn(ALEX, "Alex");
         assertEquals(State.COUNTED, vote("Eaglercraft", "Alex", "1").state());
         assertTrue(keys.isEmpty());
@@ -187,7 +189,7 @@ class VotesTest {
         assertEquals(State.INVALID, vote("Eaglercraft", "a b'; DROP TABLE vote;--", "1").state());
         assertEquals(State.INVALID, vote("Eaglercraft", "", "1").state());
         assertEquals(State.INVALID, votes.receive(null, null, null).state());
-        settings = settings(false, true, 5);
+        settings = settings(true, 5);
         assertEquals(State.PENDING, vote("Eaglercraft", "One", "1").state());
         assertEquals(State.PENDING, vote("Eaglercraft", "Two", "1").state());
         assertNull(vote("Eaglercraft", "Three", "1"));

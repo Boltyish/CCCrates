@@ -75,6 +75,12 @@ public final class CrateService {
                 .filter(java.util.Objects::nonNull).orElse(d.enabledByDefault());
     }
 
+    /** The crate's limit as players read it. */
+    public String limitText(CrateDefinition def) {
+        boolean apart = settings.get().producers().values().stream().anyMatch(p -> p.enabled() && p.separateWeeklyCap() > 0 && p.allowsCrate(def.id()));
+        return def.cap() + (apart ? " (server votes count apart: /vote)" : "");
+    }
+
     public boolean keySourceEnabled(CrateDefinition d) {
         return settings.get().crateOverride(d.id()).map(Settings.CrateOverride::keySourceEnabled)
                 .filter(java.util.Objects::nonNull).orElse(d.keySourceEnabledByDefault());
@@ -118,7 +124,9 @@ public final class CrateService {
         // 2. caps
         List<CapPolicy.Rule> rules;
         try {
-            rules = CapPolicy.rules(def, g.scopeId(), now, settings.get().caps());
+            int own = settings.get().producer(g.producer()).map(Settings.ProducerSettings::separateWeeklyCap).orElse(0);
+            rules = own > 0 ? CapPolicy.separate(def, g.producer(), own, now)
+                    : CapPolicy.rules(def, g.scopeId(), now, settings.get().caps());
         } catch (IllegalArgumentException e) {
             return GrantResult.denied(e.getMessage());
         }

@@ -168,6 +168,40 @@ class ProducerTest {
         assertEquals(ProducerRegistration.Status.UNAVAILABLE, m.register("CCRewards", 1, () -> true).status());
     }
 
+    /** Server list votes and Endgame event keys use the same crate, but never each other's allowance. */
+    @Test
+    void separateWeeklyCapNeitherUsesNorFillsTheSharedCaps() throws Exception {
+        java.util.function.Consumer<org.bukkit.configuration.file.YamlConfiguration> cfg = y -> {
+            for (String p : new String[] {"CCVotes", "CCEndgame"}) {
+                y.set("producers." + p + ".enabled", true);
+                y.set("producers." + p + ".realms", java.util.List.of("SURVIVAL"));
+                y.set("producers." + p + ".crates", java.util.List.of("vote"));
+            }
+            y.set("producers.CCVotes.separate-weekly-cap", 3);
+            Kit.enableSource("vote", "event").accept(y);
+            y.set("caps.survival-weekly-aggregate", 1);
+        };
+        Kit k = new Kit(cfg);
+        ProducerManager m = manager(k);
+        var votes = m.register("CCVotes", 1, () -> true).handle();
+        var endgame = m.register("CCEndgame", 1, () -> true).handle();
+        assertEquals("1/week (server votes count apart: /vote)", k.service.limitText(k.service.catalog().get("vote")));
+        for (int i = 1; i <= 3; i++) {
+            assertEquals(Status.GRANTED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v" + i).join().status());
+        }
+        assertEquals(Status.CAP_REACHED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v4").join().status());
+        assertEquals(Status.ALREADY_GRANTED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v1").join().status());
+        assertEquals(Status.GRANTED, endgame.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "poll").join().status(), "votes used nothing of the shared cap");
+        assertEquals(Status.CAP_REACHED, endgame.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "test").join().status(), "Endgame keeps its own limit");
+        assertEquals(4, m.balance(A, RewardRealm.SURVIVAL, "vote").join());
+        UUID b = UUID.fromString("00000000-0000-0000-0000-00000000000b");
+        assertEquals(Status.GRANTED, endgame.grantKey(b, RewardRealm.SURVIVAL, "vote", 1, "poll").join().status());
+        assertEquals(Status.GRANTED, votes.grantKey(b, RewardRealm.SURVIVAL, "vote", 1, "v1").join().status(), "and the other way round");
+        k.reconfigure(cfg.andThen(y -> y.set("producers.CCVotes.separate-weekly-cap", "lots")));
+        assertEquals(1, k.settings.warnings().size());
+        assertEquals(Status.CAP_REACHED, votes.grantKey(b, RewardRealm.SURVIVAL, "vote", 1, "v2").join().status(), "invalid = shared caps");
+    }
+
     @Test
     void invalidRequestsAreRejectedAtConstruction() {
         assertThrows(IllegalArgumentException.class, () -> new GrantRequest(A, RewardRealm.SURVIVAL, "common", 0, "e", null));
