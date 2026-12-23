@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.MockBukkit;
-import be.seeseemelk.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
 import cc.crates.CCCratesPlugin;
 import cc.crates.api.CCCratesApi;
 import cc.crates.api.ProducerRegistration;
@@ -78,7 +78,7 @@ class PluginLifecycleTest {
         ChangelogProvider c = server.getServicesManager().load(ChangelogProvider.class);
         assertNotNull(c);
         assertEquals("CCCrates", c.pluginName());
-        assertEquals("1.0.1", c.version());
+        assertEquals("1.0.1-mc1.21.11", c.version());
         c.playerNotes().forEach(n -> assertFalse(n.toLowerCase().contains("oneblock island"), n));
     }
 

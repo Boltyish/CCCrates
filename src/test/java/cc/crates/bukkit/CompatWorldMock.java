@@ -1,6 +1,6 @@
 package cc.crates.bukkit;
 
-import be.seeseemelk.mockbukkit.WorldMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.block.Biome;

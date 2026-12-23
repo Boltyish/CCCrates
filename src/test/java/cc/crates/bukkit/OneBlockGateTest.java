@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.api.RewardRealm;
 import cc.crates.api.spi.OneBlockAdapter;
 import cc.crates.gui.GuiHolder;
@@ -189,7 +189,7 @@ class OneBlockGateTest {
         assertTrue(open >= 0);
         k.oneblock = null; // CCOneBlock unloaded
         InventoryView view = p.getOpenInventory();
-        k.server.getPluginManager().callEvent(new InventoryClickEvent(view, view.getSlotType(open), open, ClickType.LEFT, InventoryAction.PICKUP_ALL));
+        k.server.getPluginManager().callEvent(new InventoryClickEvent(view, TestSlots.of(view, open), open, ClickType.LEFT, InventoryAction.PICKUP_ALL));
         k.tick(60);
         assertEquals(1, k.service().balance(p.getUniqueId(), RewardRealm.ONEBLOCK, "oneblock:starter").join());
         assertEquals(0, items(p));

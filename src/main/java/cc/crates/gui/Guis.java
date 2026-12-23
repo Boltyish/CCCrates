@@ -90,7 +90,7 @@ public final class Guis {
         }
         meta.setLore(lore);
         meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES, org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS,
-                org.bukkit.inventory.ItemFlag.HIDE_POTION_EFFECTS);
+                org.bukkit.inventory.ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         s.setItemMeta(meta);
         return s;
     }
@@ -107,7 +107,7 @@ public final class Guis {
         lore.add(ChatColor.YELLOW + "Click to receive");
         meta.setLore(lore);
         meta.addItemFlags(org.bukkit.inventory.ItemFlag.HIDE_ATTRIBUTES, org.bukkit.inventory.ItemFlag.HIDE_ENCHANTS,
-                org.bukkit.inventory.ItemFlag.HIDE_POTION_EFFECTS);
+                org.bukkit.inventory.ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         s.setItemMeta(meta);
         return s;
     }

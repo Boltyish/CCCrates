@@ -4,7 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.Kit;
 import cc.crates.api.RewardRealm;
 import cc.crates.challenge.ActivityListener;
@@ -226,7 +226,7 @@ class ActivityListenerTest {
     @Test
     void snowyAreasAlsoFeedTheSnowMetric() {
         PlayerMock p = k.player("Alex", k.survival);
-        k.survival.biome = org.bukkit.block.Biome.SNOWY_TUNDRA;
+        k.survival.biome = org.bukkit.block.Biome.SNOWY_PLAINS; // SNOWY_TUNDRA was renamed in 1.18
         Location far = new Location(k.survival, 6000, 70, 6000);
         k.kit.clock.advanceSeconds(10);
         step(p, new Location(k.survival, 10, 70, 10), far);
@@ -236,6 +236,23 @@ class ActivityListenerTest {
         step(p, far, new Location(k.survival, 7000, 70, 7000));
         assertEquals(2, progress(p, "explorer_areas"));
         assertEquals(1, progress(p, "frostbite_snow"), "plains area does not feed the snowy metric");
+    }
+
+    @Test
+    void groveAndJaggedPeaksCountAsSnowy() { // owner decision D-8
+        PlayerMock p = k.player("Alex", k.survival);
+        k.kit.clock.advanceSeconds(10);
+        k.survival.biome = org.bukkit.block.Biome.GROVE;
+        Location a = new Location(k.survival, 6000, 70, 6000);
+        step(p, new Location(k.survival, 10, 70, 10), a);
+        assertEquals(1, progress(p, "frostbite_snow"), "GROVE feeds the snowy metric");
+        k.survival.biome = org.bukkit.block.Biome.JAGGED_PEAKS;
+        Location b = new Location(k.survival, 7000, 70, 7000);
+        step(p, a, b);
+        assertEquals(2, progress(p, "frostbite_snow"), "JAGGED_PEAKS feeds the snowy metric");
+        k.survival.biome = org.bukkit.block.Biome.STONY_PEAKS;
+        step(p, b, new Location(k.survival, 8000, 70, 8000));
+        assertEquals(2, progress(p, "frostbite_snow"), "STONY_PEAKS has no snow cover and does not count");
     }
 
     @Test

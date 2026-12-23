@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.api.RewardRealm;
 import cc.crates.command.CratesCommand;
 import cc.crates.gui.GuiHolder;
@@ -92,6 +92,7 @@ class CommandTest {
             @Override public void sendMessage(java.util.UUID id, String[] m) { }
             @Override public org.bukkit.Server getServer() { return k.server; }
             @Override public String getName() { return "stub"; }
+            @Override public net.kyori.adventure.text.Component name() { return net.kyori.adventure.text.Component.text("stub"); }
             @Override public org.bukkit.command.CommandSender.Spigot spigot() { return null; }
             @Override public boolean isConversing() { return false; }
             @Override public void acceptConversationInput(String input) { }

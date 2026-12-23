@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.api.RewardRealm;
 import cc.crates.gui.GuiHolder;
 import java.util.ArrayList;
@@ -107,7 +107,7 @@ class PlacementTest {
         assertFalse(ok.isCancelled());
 
         List<Block> blocks = new ArrayList<>(List.of(crateBlock, plainBlock));
-        EntityExplodeEvent boom = new EntityExplodeEvent(p, crateBlock.getLocation(), blocks, 1f);
+        EntityExplodeEvent boom = new EntityExplodeEvent(p, crateBlock.getLocation(), blocks, 1f, org.bukkit.ExplosionResult.DESTROY);
         k.server.getPluginManager().callEvent(boom);
         assertFalse(boom.blockList().contains(crateBlock));
         assertTrue(boom.blockList().contains(plainBlock));

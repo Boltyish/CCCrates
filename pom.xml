@@ -10,8 +10,10 @@
   <description>Clark County SMP | New Horizons realm-scoped crate and key plugin</description>
 
   <properties>
+    <!-- Version the server reports and the jar name: marks the Paper 1.21.11 build apart from the 1.16.5 one. -->
+    <plugin.version>${project.version}-mc1.21.11</plugin.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.release>17</maven.compiler.release>
+    <maven.compiler.release>21</maven.compiler.release>
     <!-- fixed timestamp so the same sources always produce the same jar bytes -->
     <project.build.outputTimestamp>2026-12-03T00:00:00Z</project.build.outputTimestamp>
   </properties>
@@ -24,11 +26,11 @@
   </repositories>
 
   <dependencies>
-    <!-- Paper 1.16.5 API: provided by the server. -->
+    <!-- Paper 1.21.11 API: provided by the server. -->
     <dependency>
-      <groupId>com.destroystokyo.paper</groupId>
+      <groupId>io.papermc.paper</groupId>
       <artifactId>paper-api</artifactId>
-      <version>1.16.5-R0.1-SNAPSHOT</version>
+      <version>1.21.11-R0.1-SNAPSHOT</version>
       <scope>provided</scope>
     </dependency>
     <!-- Spigot/Paper 1.16.5 bundle the sqlite-jdbc driver; compile against it, never shade a second copy. -->
@@ -44,11 +46,18 @@
       <version>5.10.2</version>
       <scope>test</scope>
     </dependency>
+    <!-- MockBukkit 4.x is built against Paper 1.21.11-R0.1-SNAPSHOT. Its JUnit 6 API is excluded: JUnit 5 runs the tests. -->
     <dependency>
-      <groupId>com.github.seeseemelk</groupId>
-      <artifactId>MockBukkit-v1.16</artifactId>
-      <version>1.5.2</version>
+      <groupId>org.mockbukkit.mockbukkit</groupId>
+      <artifactId>mockbukkit-v1.21</artifactId>
+      <version>4.116.3</version>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.junit.jupiter</groupId>
+          <artifactId>*</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
     <!-- Paper bundles fastutil at runtime; MockBukkit's timings init needs it on the test classpath only. -->
     <dependency>
@@ -60,7 +69,7 @@
   </dependencies>
 
   <build>
-    <finalName>CCCrates-${project.version}</finalName>
+    <finalName>CCCrates-${plugin.version}</finalName>
     <resources>
       <resource>
         <directory>src/main/resources</directory>

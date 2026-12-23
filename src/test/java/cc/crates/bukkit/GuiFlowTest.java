@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import cc.crates.api.RewardRealm;
 import cc.crates.gui.GuiHolder;
 import cc.crates.realm.RealmGate.Scope;
@@ -46,7 +46,7 @@ class GuiFlowTest {
 
     private void click(PlayerMock p, int slot, ClickType type) {
         InventoryView view = p.getOpenInventory();
-        InventoryClickEvent e = new InventoryClickEvent(view, view.getSlotType(slot), slot, type, InventoryAction.PICKUP_ALL);
+        InventoryClickEvent e = new InventoryClickEvent(view, TestSlots.of(view, slot), slot, type, InventoryAction.PICKUP_ALL);
         k.server.getPluginManager().callEvent(e);
     }
 
@@ -148,10 +148,10 @@ class GuiFlowTest {
         k.controller.openMain(p, 0);
         k.tick(2);
         InventoryView view = p.getOpenInventory();
-        InventoryClickEvent e = new InventoryClickEvent(view, view.getSlotType(0), 0, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        InventoryClickEvent e = new InventoryClickEvent(view, TestSlots.of(view, 0), 0, ClickType.LEFT, InventoryAction.PICKUP_ALL);
         k.server.getPluginManager().callEvent(e);
         assertTrue(e.isCancelled());
-        InventoryClickEvent shift = new InventoryClickEvent(view, view.getSlotType(60), 60, ClickType.SHIFT_LEFT, InventoryAction.MOVE_TO_OTHER_INVENTORY);
+        InventoryClickEvent shift = new InventoryClickEvent(view, TestSlots.of(view, 60), 60, ClickType.SHIFT_LEFT, InventoryAction.MOVE_TO_OTHER_INVENTORY);
         k.server.getPluginManager().callEvent(shift);
         assertTrue(shift.isCancelled(), "shift-click from own inventory into the GUI is cancelled too");
     }
@@ -248,7 +248,7 @@ class GuiFlowTest {
         InventoryView staleView = p.getOpenInventory();
         // player moves to the lobby; the old GUI object is still referenced by an in-flight click packet
         p.teleport(k.lobby.getSpawnLocation());
-        InventoryClickEvent e = new InventoryClickEvent(staleView, staleView.getSlotType(open), open, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        InventoryClickEvent e = new InventoryClickEvent(staleView, TestSlots.of(staleView, open), open, ClickType.LEFT, InventoryAction.PICKUP_ALL);
         k.server.getPluginManager().callEvent(e);
         k.tick(10);
         assertEquals(1, k.service().balance(p.getUniqueId(), RewardRealm.SURVIVAL, "common").join(), "key untouched");

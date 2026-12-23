@@ -15,7 +15,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.bukkit.Material;
-import org.bukkit.potion.PotionType;
 import org.junit.jupiter.api.Test;
 
 class CatalogTest {
@@ -78,7 +77,7 @@ class CatalogTest {
         assertThrows(IllegalArgumentException.class, () -> IssuanceCap.parse("lots"));
     }
 
-    /** Every parsed item must be a real 1.16.5 material/potion/enchantment, with valid levels. */
+    /** Every parsed item must be a real material/potion/enchantment, with valid levels (1.16.5 names, resolvable on 1.21.11). */
     @Test
     void everyRewardIsValidFor1165() {
         Map<String, Integer> known = RewardParser.knownEnchantments();
@@ -88,7 +87,8 @@ class CatalogTest {
                     Material m = Material.valueOf(s.material());
                     assertTrue(m.isItem(), d.id() + "/" + o.id() + " " + s.material());
                     if (s.potionType() != null) {
-                        PotionType.valueOf(s.potionType());
+                        // catalog keeps the 1.16 names (e.g. INSTANT_HEAL); Potions.resolve maps them to the 1.21.11 type
+                        assertNotNull(cc.crates.bukkit.Potions.resolve(s.potionType(), s.upgraded()), s.potionType());
                         assertEquals(Material.POTION, m);
                     }
                     for (Map.Entry<String, Integer> e : s.enchants().entrySet()) {

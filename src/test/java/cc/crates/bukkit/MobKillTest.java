@@ -2,8 +2,8 @@ package cc.crates.bukkit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import be.seeseemelk.mockbukkit.entity.PlayerMock;
-import be.seeseemelk.mockbukkit.entity.ZombieMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.ZombieMock;
 import cc.crates.Kit;
 import cc.crates.api.RewardRealm;
 import cc.crates.challenge.ActivityListener;
@@ -30,7 +30,7 @@ class MobKillTest {
     static final class KilledZombie extends ZombieMock {
         private final Player killer;
 
-        KilledZombie(be.seeseemelk.mockbukkit.ServerMock server, Player killer, Location at) {
+        KilledZombie(org.mockbukkit.mockbukkit.ServerMock server, Player killer, Location at) {
             super(server, UUID.randomUUID());
             this.killer = killer;
             setLocation(at);
@@ -75,7 +75,7 @@ class MobKillTest {
     private KilledZombie kill(PlayerMock killer, CreatureSpawnEvent.SpawnReason reason) {
         KilledZombie z = new KilledZombie(k.server, killer, new Location(k.survival, 30, 70, 30));
         k.server.getPluginManager().callEvent(new CreatureSpawnEvent(z, reason));
-        k.server.getPluginManager().callEvent(new EntityDeathEvent(z, new ArrayList<ItemStack>()));
+        k.server.getPluginManager().callEvent(new EntityDeathEvent(z, org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.PLAYER_ATTACK).build(), new ArrayList<ItemStack>()));
         return z;
     }
 

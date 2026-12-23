@@ -84,7 +84,7 @@ public final class ActivityListener implements Listener {
             CreatureSpawnEvent.SpawnReason.BUILD_WITHER, CreatureSpawnEvent.SpawnReason.CURED, CreatureSpawnEvent.SpawnReason.INFECTION,
             CreatureSpawnEvent.SpawnReason.DROWNED, CreatureSpawnEvent.SpawnReason.REINFORCEMENTS, CreatureSpawnEvent.SpawnReason.EGG);
     private static final Set<PotionType> NOT_COMPLETED_POTIONS = EnumSet.of(PotionType.WATER, PotionType.AWKWARD, PotionType.MUNDANE,
-            PotionType.THICK, PotionType.UNCRAFTABLE);
+            PotionType.THICK);
 
     /** Per-account transient anti-abuse state (never persisted, dropped on quit). */
     private static final class State {
@@ -460,15 +460,16 @@ public final class ActivityListener implements Listener {
             return "-";
         }
         if (i.getItemMeta() instanceof PotionMeta pm) {
-            return i.getType() + ":" + pm.getBasePotionData().getType() + ":" + pm.getBasePotionData().isExtended() + ":"
-                    + pm.getBasePotionData().isUpgraded();
+            // 1.20.5+: long/strong variants are distinct types, and an uncraftable potion has no base type (null).
+            return i.getType() + ":" + pm.getBasePotionType();
         }
         return i.getType().name();
     }
 
     private static boolean completedPotion(ItemStack i) {
         return i != null && (i.getType() == Material.POTION || i.getType() == Material.SPLASH_POTION || i.getType() == Material.LINGERING_POTION)
-                && i.getItemMeta() instanceof PotionMeta pm && !NOT_COMPLETED_POTIONS.contains(pm.getBasePotionData().getType());
+                && i.getItemMeta() instanceof PotionMeta pm && pm.getBasePotionType() != null
+                && !NOT_COMPLETED_POTIONS.contains(pm.getBasePotionType());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -517,7 +518,10 @@ public final class ActivityListener implements Listener {
         int az = Math.floorDiv(to.getBlockZ() >> 4, size);
         boolean snowy = false;
         String biome = w.getBiome(to.getBlockX(), to.getBlockY(), to.getBlockZ()).name();
-        if (biome.contains("SNOW") || biome.contains("FROZEN") || biome.contains("ICE")) {
+        // Owner decision D-8: the 1.18 snow-covered biomes GROVE and JAGGED_PEAKS count too (SNOWY_SLOPES and
+        // FROZEN_PEAKS already match by name).
+        if (biome.contains("SNOW") || biome.contains("FROZEN") || biome.contains("ICE")
+                || biome.equals("GROVE") || biome.equals("JAGGED_PEAKS")) {
             snowy = true;
         }
         final boolean snowyFinal = snowy;
