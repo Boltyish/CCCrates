@@ -37,7 +37,7 @@ Both sites use v2, so `disable-v1-protocol: true`. v1 has no signature: anybody 
 
 * A day counts when at least one valid vote was cast on it, on any site. More votes that day give keys, not streak days. Days change at midnight
   Pacific Time. A day without a vote resets the streak.
-* Every 7 days in a row earn one reward with two parts: 1 armor trim template (18 kinds, never the Netherite Upgrade) and 1 trim material (iron, copper,
+* Every 7 days in a row earn one reward with two parts: 1 armor trim template (13 kinds: not Silence, Ward, Eye, Vex or Spire, and never the Netherite Upgrade) and 1 trim material (iron, copper,
   gold, redstone, lapis, emerald, diamond, nether quartz, amethyst, resin brick; no netherite). Each part can be claimed once, at any later time.
 * The streak is worked out from the stored votes. Earned rewards are stored on their own, so they outlive the streak.
 * Claims work in the worlds under `claim-worlds` (Survival and OneBlock), because MyWorlds keeps a separate inventory for each. With a full inventory

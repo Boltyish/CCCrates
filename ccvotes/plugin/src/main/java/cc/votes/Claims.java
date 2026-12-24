@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Level;
 
@@ -33,8 +34,11 @@ final class Claims implements Listener {
     /** The materials that can colour an armor trim, without netherite. */
     static final List<Material> MATERIALS = List.of(Material.IRON_INGOT, Material.COPPER_INGOT, Material.GOLD_INGOT, Material.REDSTONE, Material.LAPIS_LAZULI,
         Material.EMERALD, Material.DIAMOND, Material.QUARTZ, Material.AMETHYST_SHARD, Material.RESIN_BRICK);
-    /** Every armor trim template this server version knows. The Netherite Upgrade is not an armor trim. */
-    static final List<Material> TRIMS = Arrays.stream(Material.values()).filter(m -> !m.isLegacy() && m.name().endsWith("_ARMOR_TRIM_SMITHING_TEMPLATE")).toList();
+    private static final String TRIM = "_ARMOR_TRIM_SMITHING_TEMPLATE";
+    /** Too rare for a weekly reward (Owner's decision). */
+    private static final Set<String> TOO_RARE = Set.of("SILENCE", "WARD", "EYE", "VEX", "SPIRE");
+    /** The armor trim templates players can choose. The menu and the claim check both use this list. The Netherite Upgrade is not an armor trim. */
+    static final List<Material> TRIMS = Arrays.stream(Material.values()).filter(m -> !m.isLegacy() && m.name().endsWith(TRIM) && !TOO_RARE.contains(m.name().replace(TRIM, ""))).toList();
     /** MyWorlds swaps inventories when a player changes worlds. Nothing is handed out until that is over. */
     private static final long SETTLE = 2_000;
 

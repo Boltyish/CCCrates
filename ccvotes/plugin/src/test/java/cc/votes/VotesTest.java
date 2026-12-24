@@ -271,8 +271,9 @@ class VotesTest {
         assertEquals(1, votes.streaks().waiting(ALEX, TRIM));
     }
 
-    @Test void netheriteIsNeverAChoice() {
-        assertEquals(18, Claims.TRIMS.size());
+    @Test void onlyTheAllowedTrimsAndMaterialsAreChoices() {
+        assertEquals(List.of("Bolt", "Coast", "Dune", "Flow", "Host", "Raiser", "Rib", "Sentry", "Shaper", "Snout", "Tide", "Wayfinder", "Wild"),
+            Claims.choices(TRIM).stream().map(m -> Claims.name(m).replace(" Armor Trim", "")).sorted().toList(), "without Silence, Ward, Eye, Vex and Spire");
         assertEquals(10, Claims.MATERIALS.size());
         for (var m : java.util.stream.Stream.concat(Claims.TRIMS.stream(), Claims.MATERIALS.stream()).toList()) assertFalse(m.name().contains("NETHERITE") || m.name().contains("DEBRIS"), m.name());
         assertEquals("Coast Armor Trim", Claims.name(org.bukkit.Material.COAST_ARMOR_TRIM_SMITHING_TEMPLATE));
