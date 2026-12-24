@@ -42,12 +42,6 @@ public final class CapPolicy {
         return rules;
     }
 
-    /** The one rule of a producer with its own allowance. It is counted apart, so it neither uses nor fills the normal caps. */
-    public static List<Rule> separate(CrateDefinition crate, String producer, int limit, Instant now) {
-        return List.of(new Rule("producer:" + producer + ":" + crate.id(), PacificTime.weekKey(now), limit,
-                producer + " " + crate.name() + " keys " + limit + "/week"));
-    }
-
     static String period(IssuanceCap.Unit unit, String scopeId, Instant now) {
         switch (unit) {
             case WEEK:

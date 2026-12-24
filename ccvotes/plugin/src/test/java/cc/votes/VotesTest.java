@@ -21,7 +21,7 @@ import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** The vote ledger against a real SQLite file and a stand-in for CCCrates that behaves like its producer API: idempotent, with a weekly ceiling. */
+/** The vote ledger against a real SQLite file and a stand-in for CCCrates that behaves like its producer API: idempotent, and with shared caps if the Owner turns them on. */
 class VotesTest {
     private static final long HOUR = 3_600_000L, DAY = 24 * HOUR;
     private static final UUID ALEX = UUID.nameUUIDFromBytes("OfflinePlayer:Alex".getBytes()), LOWER = UUID.nameUUIDFromBytes("OfflinePlayer:alex".getBytes());
@@ -38,7 +38,7 @@ class VotesTest {
     private final Set<String> paid = new HashSet<>();
     private final List<UUID> keys = new ArrayList<>();
     private final java.util.Map<String, Integer> weeks = new java.util.HashMap<>();
-    private int ceiling = 16;
+    private int ceiling = Integer.MAX_VALUE;
 
     private static Votes.Settings settings(boolean reward, int perHour) {
         return new Votes.Settings(List.of(new Site("eag", "Eaglercraft", "https://e", List.of("Eaglercraft"), 24, reward, "PAPER", ""), new Site("mcsl", "MCSL", "https://m", List.of("MCSL"), 24, true, "PAPER", "")), 60, perHour);
@@ -55,7 +55,7 @@ class VotesTest {
 
     @BeforeEach void open() throws Exception { db = new Db(new File(dir.toFile(), "votes.db")); votes = make(this::grant); }
     @AfterEach void close() throws Exception { db.close(); }
-    private Votes make(Votes.Keys k) { return new Votes(db, () -> settings, k, settled::add, () -> now, Logger.getLogger("test")); }
+    private Votes make(Votes.Keys k) throws Exception { return new Votes(db, () -> settings, k, settled::add, () -> now, Logger.getLogger("test")); }
 
     private Entry vote(String service, String name, String stamp) throws Exception { return votes.receive(service, name, stamp); }
     private State state(Entry e) throws Exception { return votes.entry(e.id()).state(); }
@@ -88,7 +88,7 @@ class VotesTest {
         assertEquals(1, votes.count(Votes.VALID));
     }
 
-    @Test void oneKeyPerVotePerListingEvery24Hours() throws Exception {
+    @Test void everySiteFollowsItsOwnVotingLimit() throws Exception {
         votes.loggedIn(ALEX, "Alex");
         assertEquals(State.GRANTED, vote("Eaglercraft", "Alex", "1").state());
         assertEquals(State.GRANTED, vote("MCSL", "Alex", "1").state(), "each listing has its own 24 hours");
@@ -106,7 +106,7 @@ class VotesTest {
         assertEquals(14, keys.size());
     }
 
-    @Test void aVoteAboveTheCeilingIsSavedNotLost() throws Exception {
+    @Test void ifTheOwnerTurnsSharedCapsOnVotesWaitInsteadOfGettingLost() throws Exception {
         ceiling = 1;
         votes.loggedIn(ALEX, "Alex");
         vote("Eaglercraft", "Alex", "1");
@@ -116,6 +116,167 @@ class VotesTest {
         assertEquals(State.PENDING, state(second));
         now = Votes.weekStart(now, 1) + 1; votes.sweep();
         assertEquals(State.GRANTED, state(second));
+    }
+
+    // ------------------------------------------------------------------ streaks
+
+    private static final Streaks.Part TRIM = Streaks.Part.TRIM, MATERIAL = Streaks.Part.MATERIAL;
+    private Streaks.Streak streak() throws Exception { return votes.streaks().streak(ALEX); }
+    private void at(String utc) { now = Instant.parse(utc).toEpochMilli(); }
+    private void voteDays(int n) throws Exception { for (int i = 0; i < n; i++, now += DAY) vote("Eaglercraft", "Alex", "day" + now); }
+
+    @Test void twoSitesOnOneDayGiveTwoKeysAndOneStreakDay() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        vote("Eaglercraft", "Alex", "1"); vote("MCSL", "Alex", "1");
+        assertEquals(2, keys.size());
+        assertEquals(new Streaks.Streak(1, true), streak());
+        now += DAY;
+        assertEquals(new Streaks.Streak(1, false), streak(), "still alive, today's vote is missing");
+        vote("MCSL", "Alex", "2");
+        assertEquals(new Streaks.Streak(2, true), streak());
+    }
+
+    @Test void duplicatesNeverMoveTheStreakOrEarnAnything() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        voteDays(6);
+        String stamp = "day" + (now - DAY);
+        assertEquals(State.DUPLICATE, vote("Eaglercraft", "Alex", stamp).state(), "yesterday's vote delivered again on day 7");
+        assertEquals(new Streaks.Streak(6, false), streak());
+        assertEquals(0, votes.streaks().waiting(ALEX, TRIM));
+        assertEquals(6, keys.size());
+    }
+
+    @Test void theDayChangesAtMidnightPacific() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        at("2026-12-24T07:59:00Z"); vote("Eaglercraft", "Alex", "1");
+        assertEquals(new Streaks.Streak(1, true), streak());
+        at("2026-12-24T08:01:00Z");
+        assertEquals(new Streaks.Streak(1, false), streak());
+        vote("MCSL", "Alex", "1");
+        assertEquals(new Streaks.Streak(2, true), streak());
+    }
+
+    @Test void aMissedDayResetsTheStreak() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        voteDays(5);
+        assertEquals(5, streak().days());
+        now += DAY;
+        assertEquals(new Streaks.Streak(0, false), streak());
+        vote("Eaglercraft", "Alex", "new");
+        assertEquals(new Streaks.Streak(1, true), streak());
+    }
+
+    @Test void offlineVotesCountForTheDayTheyWereCast() throws Exception {
+        voteDays(3);                                            // nobody has ever logged in with this name
+        assertTrue(keys.isEmpty());
+        now -= DAY; votes.loggedIn(ALEX, "Alex");
+        assertEquals(3, keys.size());
+        assertEquals(new Streaks.Streak(3, true), streak());
+    }
+
+    /** The voting port was unreachable and the site delivers two days of votes at once, newest first. */
+    @Test void lateDeliveriesKeepTheirOriginalDayAndAreAllPaid() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        assertEquals(State.GRANTED, vote("Eaglercraft", "Alex", "" + (now - 1000)).state());
+        assertEquals(State.GRANTED, vote("Eaglercraft", "Alex", "" + (now - 2 * DAY)).state());
+        assertEquals(State.GRANTED, vote("Eaglercraft", "Alex", "" + (now - DAY) / 1000).state(), "in seconds");
+        assertEquals(new Streaks.Streak(3, true), streak());
+        assertEquals(State.DUPLICATE, vote("Eaglercraft", "Alex", "" + (now - DAY - HOUR)).state(), "one hour from another vote on that site");
+        assertEquals(3, keys.size());
+        for (String odd : List.of("", "0", "1790000000000", "" + (now + DAY), "2026-12-01 10:00", "99999999999999999999")) assertEquals(now, Votes.voted(odd, now), odd);
+    }
+
+    @Test void everySevenDaysEarnOneRewardThatOutlivesTheStreak() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        voteDays(6);
+        assertEquals(0, votes.streaks().waiting(ALEX, TRIM));
+        vote("Eaglercraft", "Alex", "7"); vote("MCSL", "Alex", "7");
+        assertEquals(1, votes.streaks().waiting(ALEX, TRIM));
+        assertEquals(1, votes.streaks().waiting(ALEX, MATERIAL));
+        assertEquals(7, streak().progress());
+        now += DAY;
+        assertEquals(0, streak().progress(), "next round");
+        voteDays(7);
+        assertEquals(2, votes.streaks().waiting(ALEX, TRIM));
+        now += 5 * DAY;
+        assertEquals(0, streak().days());
+        votes.loggedIn(ALEX, "Alex"); votes.streaks().earn(ALEX);
+        assertEquals(2, votes.streaks().waiting(ALEX, TRIM), "kept, and not earned again");
+    }
+
+    @Test void aLateVoteThatJoinsTwoStreaksEarnsOnlyWhatIsMissing() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        voteDays(3); long gap = now; now += DAY; voteDays(3); now -= DAY;
+        assertEquals(3, streak().days());
+        assertEquals(0, votes.streaks().waiting(ALEX, TRIM));
+        vote("Eaglercraft", "Alex", "" + gap);
+        assertEquals(7, streak().days());
+        assertEquals(1, votes.streaks().waiting(ALEX, TRIM));
+        now += DAY; voteDays(7); long gap2 = now; now += DAY; voteDays(7); now -= DAY;      // 14 days, a gap, 7 days
+        assertEquals(3, votes.streaks().waiting(ALEX, TRIM));
+        vote("Eaglercraft", "Alex", "" + gap2);
+        assertEquals(22, streak().days());
+        assertEquals(3, votes.streaks().waiting(ALEX, TRIM), "22 days in a row are three rounds");
+    }
+
+    @Test void eachPartIsClaimedOnceAlsoAcrossARestart() throws Exception {
+        votes.loggedIn(ALEX, "Alex");
+        voteDays(7);
+        Streaks.Open a = votes.streaks().begin(ALEX, TRIM, "COAST", "Survival", 2);
+        assertNotNull(a);
+        assertNull(votes.streaks().begin(ALEX, TRIM, "WARD", "Survival", 0), "reserved");
+        db.close(); open();                                     // the server died while the item was handed out
+        assertEquals(List.of(a), votes.streaks().unfinished());
+        assertNull(votes.streaks().begin(ALEX, TRIM, "WARD", "Survival", 0), "still reserved");
+        votes.streaks().finish(a);
+        db.close(); open();
+        assertTrue(votes.streaks().unfinished().isEmpty());
+        votes.streaks().release(a);                             // must not reopen a finished claim
+        assertEquals(0, votes.streaks().waiting(ALEX, TRIM));
+        assertEquals(1, votes.streaks().waiting(ALEX, MATERIAL), "the other part is separate");
+        Streaks.Open b = votes.streaks().begin(ALEX, MATERIAL, "QUARTZ", "OneBlock", 0);
+        votes.streaks().release(b);                             // it never arrived
+        assertEquals(1, votes.streaks().waiting(ALEX, MATERIAL));
+        now += 30 * DAY; votes.streaks().earn(ALEX);
+        assertEquals(1, votes.streaks().waiting(ALEX, MATERIAL), "saved for later");
+    }
+
+    @Test void aLookalikeNameNeverGetsAVoteThatAlreadyBelongsToSomebody() throws Exception {
+        up = false;
+        votes.loggedIn(ALEX, "Alex");
+        Entry e = vote("Eaglercraft", "ALEX", "1");
+        now += HOUR; votes.loggedIn(LOWER, "alex");
+        up = true; now += HOUR; votes.sweep();
+        assertEquals(State.GRANTED, state(e));
+        assertEquals(List.of(ALEX), keys);
+        assertEquals(0, votes.streaks().streak(LOWER).days());
+    }
+
+    /** votes.db as 1.0.0 wrote it: no voted and day columns, no reward tables. */
+    @Test void votesOf100AreKeptAndCountForStreaks() throws Exception {
+        db.close();
+        File old = new File(dir.toFile(), "old.db");
+        try (var c = java.sql.DriverManager.getConnection("jdbc:sqlite:" + old); var st = c.createStatement()) {
+            st.execute("CREATE TABLE vote(id INTEGER PRIMARY KEY AUTOINCREMENT, site TEXT NOT NULL, service TEXT NOT NULL, name TEXT NOT NULL, name_lower TEXT NOT NULL, stamp TEXT NOT NULL, received INTEGER NOT NULL, "
+                + "state TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', account TEXT, settled INTEGER, retry_at INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0)");
+            st.execute("CREATE TABLE account(uuid TEXT PRIMARY KEY, name TEXT NOT NULL, name_lower TEXT NOT NULL, seen INTEGER NOT NULL)");
+            st.execute("INSERT INTO account VALUES('" + ALEX + "','Alex','alex',1)");
+            for (int i = 6; i >= 1; i--) st.execute("INSERT INTO vote(site,service,name,name_lower,stamp,received,state,account,told) VALUES('eag','Eaglercraft','Alex','alex','s" + i + "'," + (now - i * DAY) + ",'GRANTED','" + ALEX + "',1)");
+            st.execute("INSERT INTO vote(site,service,name,name_lower,stamp,received,state) VALUES('mcsl','MCSL','Alex','alex','p'," + now + ",'PENDING')");
+        }
+        db = new Db(old); votes = make(this::grant);
+        votes.sweep();
+        assertEquals(List.of(ALEX), keys, "the waiting vote is paid, the old ones are not paid again");
+        assertEquals(new Streaks.Streak(7, true), streak());
+        assertEquals(1, votes.streaks().waiting(ALEX, TRIM));
+    }
+
+    @Test void netheriteIsNeverAChoice() {
+        assertEquals(18, Claims.TRIMS.size());
+        assertEquals(10, Claims.MATERIALS.size());
+        for (var m : java.util.stream.Stream.concat(Claims.TRIMS.stream(), Claims.MATERIALS.stream()).toList()) assertFalse(m.name().contains("NETHERITE") || m.name().contains("DEBRIS"), m.name());
+        assertEquals("Coast Armor Trim", Claims.name(org.bukkit.Material.COAST_ARMOR_TRIM_SMITHING_TEMPLATE));
+        assertEquals("Nether Quartz", Claims.name(org.bukkit.Material.QUARTZ));
     }
 
     @Test void tokensNeverReachTheLog() {

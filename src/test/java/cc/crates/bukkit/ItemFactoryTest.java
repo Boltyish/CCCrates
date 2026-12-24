@@ -142,4 +142,13 @@ class ItemFactoryTest {
             assertNotNull(ItemFactory.icon(o));
         }
     }
+
+    @Test
+    void crateItemShowsHowItsKeysAreEarnedAndLimited() throws Exception {
+        cc.crates.catalog.CrateDefinition vote = new cc.crates.Kit().service.catalog().get("vote");
+        java.util.List<String> lore = cc.crates.gui.Guis.crateItem(vote, 2, true, true, null, new cc.crates.service.CrateService.Rules(
+                java.util.List.of("1 key for every vote on every site: /vote", "Vote 7 days in a row"), "none for these")).getItemMeta().getLore()
+                .stream().map(org.bukkit.ChatColor::stripColor).toList();
+        assertEquals(java.util.List.of("Keys: 2", "Earn: 1 key for every vote on every site: /vote", "  Vote 7 days in a row", "Limit: none for these"), lore.subList(0, 4));
+    }
 }

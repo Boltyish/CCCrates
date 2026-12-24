@@ -7,7 +7,7 @@ description: Server list votes for Clark County SMP. Receives them from NuVotifi
 softdepend: [Votifier, CCCrates, CCSMPControl]
 commands:
   vote:
-    description: Vote for the server and see your vote reward
+    description: Vote for the server, see your streak and claim rewards
     usage: /vote
   votes:
     description: Owner voting dashboard (verified Owners and the console only)

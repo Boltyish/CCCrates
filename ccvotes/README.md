@@ -1,7 +1,8 @@
 # CCVotes
 
 Server list votes for Clark County SMP (Paper 1.21.11, Java 21). It receives votes from **NuVotifier**, stores each one, and asks
-**CCCrates** for one Survival Vote Crate Key through the existing producer API. It has no keys or crates of its own. Needs CCCrates 1.0.2 or newer.
+**CCCrates** for one Survival Vote Crate Key through the existing producer API. It has no keys or crates of its own. Needs CCCrates 1.0.3 or newer.
+Seven voting days in a row earn an armor trim template and a trim material, chosen and claimed in `/vote`.
 
 ```
 server list --(signed v2 vote, TCP)--> NuVotifier on the Paper server --> CCVotes (votes.db) --> CCCrates producer API --> key ledger
@@ -21,17 +22,28 @@ Both sites use v2, so `disable-v1-protocol: true`. v1 has no signature: anybody 
 
 ## Rules
 
-* One Vote Crate Key per accepted vote: one vote per name and listing every 24 hours (`hours`, with 5 minutes of slack because two deliveries
-  never take equally long).
-* Vote keys have their own allowance in CCCrates (`producers.CCVotes.separate-weekly-cap`). They neither use nor fill the Vote crate's 1 a week or the
-  5 regular Survival keys a week, so Endgame poll and playtest keys, challenges and votes never block each other.
-* The allowance is a safety ceiling, 8 per listing and Pacific week: **16 for two listings; add 8 when you add a listing**. A vote above it is saved and
-  paid the next week, never dropped.
+* One Vote Crate Key for every accepted vote on every configured site, without a weekly limit. The only limit is how often the site itself lets the
+  same name vote (`hours`, with 5 minutes of slack because two deliveries never take equally long).
+* Vote keys are `uncapped` in CCCrates (`producers.CCVotes`). They neither use nor fill the Vote crate's 1 a week or the 5 regular Survival keys a
+  week, so Endgame poll and playtest keys, challenges and votes never block each other.
+* The time a site puts in the vote counts, at most 7 days back. A late delivery therefore keeps its original day and is not mistaken for a duplicate.
 * The name in a vote is typed by a stranger. A key is only requested for an account that has logged in with that name (CCSMPControl's
   `authenticated`). Until then the vote waits, at most `expire-days`. Java and Eaglercraft accounts are the same kind of account here.
 * Duplicates: the same site, name and timestamp never counts twice, and neither does a second vote within `hours`. NuVotifier refuses replayed
   v2 packets. The grant id is stable, so a crash or retry can never pay twice.
 * The voter's IP address is never stored or logged (`debug: false` in NuVotifier).
+
+### Streaks
+
+* A day counts when at least one valid vote was cast on it, on any site. More votes that day give keys, not streak days. Days change at midnight
+  Pacific Time. A day without a vote resets the streak.
+* Every 7 days in a row earn one reward with two parts: 1 armor trim template (18 kinds, never the Netherite Upgrade) and 1 trim material (iron, copper,
+  gold, redstone, lapis, emerald, diamond, nether quartz, amethyst, resin brick; no netherite). Each part can be claimed once, at any later time.
+* The streak is worked out from the stored votes. Earned rewards are stored on their own, so they outlive the streak.
+* Claims work in the worlds under `claim-worlds` (Survival and OneBlock), because MyWorlds keeps a separate inventory for each. With a full inventory
+  nothing happens and the reward stays.
+* The player is saved before and after an item is given. If the server dies in between, the saved number of that item shows whether it arrived. The open
+  claim is then closed or given back when the player is in the same place again.
 
 ## Commands
 
@@ -59,18 +71,22 @@ Never commit or post anything from `plugins/Votifier/`.
        min-api-version: 1
        realms: [SURVIVAL]
        crates: ["vote"]
-       separate-weekly-cap: 16
+       uncapped: true
+       note:
+         - "1 key for every vote on every site: /vote"
+         - "Vote 7 days in a row for an armor trim reward"
    ```
 5. Restart. Console: `votes status`.
 6. Copy each site's token from `plugins/Votifier/config.yml` into that site's own form, then send its test vote.
 
-Rollback: remove both jars and the `CCVotes` producer entry, restart. Keys already granted stay in CCCrates.
+Rollback: remove both jars and the `CCVotes` producer entry, restart. Keys already granted stay in CCCrates. `votes.db` of 1.0.0 is upgraded in place, with its votes and waiting rewards.
 
 ## Build and tests
 
 `mvn -B package` in this folder. `stubs/` compiles the real CCCrates API sources of this repository plus signatures of NuVotifier and CCSMPControl.
 
-Tested 2026-12-23 on a local Paper 1.21.11 build 133 (the production build) with NuVotifier 2.7.3, the CCCrates 1.0.2 jar and real protocol votes:
-login gating, offline votes, duplicates, 24 hours per listing, separation from Endgame keys, wrong token, replayed packet, token rotation and privacy, v1 off, hard kill and restart, missing plugins,
+Tested 2026-12-24 on a local Paper 1.21.11 build 133 (the production build) with NuVotifier 2.7.3, the CCCrates 1.0.3 jar and real protocol votes:
+login gating, offline votes, duplicates, two sites on one day, streaks, claims with a full inventory, in wrong worlds and
+across hard kills, upgrade of a 1.0.0 database, separation from Endgame keys, wrong token, replayed packet, token rotation and privacy, v1 off, hard kill and restart, missing plugins,
 `/vote` and `/votes` with a 1.21.11 client, `/vote` with a 1.8.8 protocol client through the Via plugins. CCSMPControl was a stand-in with the same interface.
-Not tested: the real login plugin, a real Eaglercraft browser client, the public port, delivery from the real websites.
+Not tested: MyWorlds' inventory swap (two vanilla worlds stood in for Survival and OneBlock), the real login plugin, a real Eaglercraft browser client, the public port, delivery from the real websites.

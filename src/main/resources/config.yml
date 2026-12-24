@@ -1,4 +1,4 @@
-# CCCrates 1.0.2 - Clark County SMP | New Horizons
+# CCCrates 1.0.3 - Clark County SMP | New Horizons
 # Realm-scoped (SURVIVAL / ONEBLOCK) virtual-key crates. Keys are free, account-bound grants; there is nothing to buy,
 # trade or wager. Everything that could mint keys or touch an inventory is OFF or LOCKED until you verify and enable it.
 # Edit, then run: /crate admin reload   (invalid values fall back to the safest option and are reported in the console)
@@ -97,15 +97,18 @@ producers:
     min-api-version: 1
     realms: [SURVIVAL]
     crates: ["lifesteal"]
-  # Server list votes (ccvotes/). CCVotes itself pays one key per vote, per listing, per 24 hours. separate-weekly-cap gives it its
-  # own allowance per player and Pacific week, so vote keys never use up or wait for the normal caps that challenges, events and
-  # every other source share. It is only a safety ceiling: 8 for each listing. Raise it when a listing is added.
+  # Server list votes (ccvotes/). CCVotes limits itself: one key per vote and site, as often as that site allows a vote.
+  # uncapped: its keys have no weekly cap here and never use up the caps that events, challenges and every other source share.
+  # note: how players earn these keys, shown in /crates.
   CCVotes:
     enabled: false
     min-api-version: 1
     realms: [SURVIVAL]
     crates: ["vote"]
-    separate-weekly-cap: 16
+    uncapped: true
+    note:
+      - "1 key for every vote on every site: /vote"
+      - "Vote 7 days in a row for an armor trim reward"
   # Vote/event/milestone providers: set the exact plugin name you approve, then enable.
   VerifiedVoteProvider:
     enabled: false

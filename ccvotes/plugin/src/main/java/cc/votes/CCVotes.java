@@ -20,7 +20,9 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -34,12 +36,18 @@ public final class CCVotes extends JavaPlugin implements Listener {
     private Votes votes;
     private Links links;
     private Gui gui;
+    private Claims claims;
+    private volatile Map<String, List<String>> claimWorlds = Map.of();
     /** Online players who have not proved their login yet. Empty most of the time, and then the timer does nothing. */
     private final Set<UUID> waiting = new HashSet<>();
 
     Votes votes() { return votes; }
     Votes.Settings settings() { return settings; }
     Links links() { return links; }
+    Streaks streaks() { return votes.streaks(); }
+    Claims claims() { return claims; }
+    /** Name of the place players know, to its worlds. */
+    Map<String, List<String>> claimWorlds() { return claimWorlds; }
     String publicAddress() { return publicAddress; }
 
     /** Runs before NuVotifier starts: it must never invent and print a token of its own. */
@@ -51,19 +59,21 @@ public final class CCVotes extends JavaPlugin implements Listener {
         try {
             load();
             db = new Db(new File(getDataFolder(), "votes.db"));
+            votes = new Votes(db, this::settings, links::grant, this::settled, System::currentTimeMillis, getLogger());
+            claims = new Claims(this);
         } catch (IOException | InvalidConfigurationException | SQLException | IllegalArgumentException e) {
             getLogger().log(Level.SEVERE, "CCVotes stays off: " + e.getMessage(), e);
             Bukkit.getPluginManager().disablePlugin(this);
             return;
         }
-        votes = new Votes(db, this::settings, links::grant, this::settled, System::currentTimeMillis, getLogger());
         gui = new Gui(this);
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getPluginManager().registerEvents(gui, this);
+        Bukkit.getPluginManager().registerEvents(claims, this);
         if (Votifier.plugin() != null) Bukkit.getPluginManager().registerEvents(new Votifier.Receiver(this), this);
         else getLogger().warning("NuVotifier is not installed or did not start: no votes can arrive.");
         for (Player p : Bukkit.getOnlinePlayers()) waiting.add(p.getUniqueId());
-        Bukkit.getScheduler().runTaskTimer(this, this::logins, 40, 40);
+        Bukkit.getScheduler().runTaskTimer(this, () -> { logins(); claims.check(); }, 40, 40);
         Bukkit.getScheduler().runTaskTimer(this, () -> quiet("sweep", () -> votes.sweep()), 200, 1200);
         Bukkit.getScheduler().runTask(this, () -> {      // after every plugin has started
             String k = links.keyProblem(), l = links.loginProblem();
@@ -89,6 +99,11 @@ public final class CCVotes extends JavaPlugin implements Listener {
             sites.add(new Site(id, s.getString("name", id), url, List.copyOf(s.getStringList("services")), Math.clamp(s.getInt("hours", 24), 0, 168), s.getBoolean("reward", false), s.getString("icon", "PAPER"), s.getString("note", "")));
         }
         settings = new Votes.Settings(List.copyOf(sites), Math.max(1, y.getInt("expire-days", 60)), Math.max(1, y.getInt("max-votes-per-hour", 500)));
+        Map<String, List<String>> places = new LinkedHashMap<>();
+        ConfigurationSection w = y.getConfigurationSection("claim-worlds");
+        if (w != null) for (String place : w.getKeys(false)) places.put(place, List.copyOf(w.getStringList(place)));
+        else places.put("Survival", List.of("world", "world_nether"));
+        claimWorlds = java.util.Collections.unmodifiableMap(places);
         publicAddress = y.getString("public-address", "");
     }
 
@@ -121,9 +136,11 @@ public final class CCVotes extends JavaPlugin implements Listener {
     private void tell(Player p) {
         quiet("news", () -> {
             List<Votes.Entry> l = votes.news(p.getUniqueId());
+            long open = Math.max(streaks().waiting(p.getUniqueId(), Streaks.Part.TRIM), streaks().waiting(p.getUniqueId(), Streaks.Part.MATERIAL));
+            if (open > 0) Txt.to(p, "&6You have " + Txt.plural(open, "unclaimed streak reward") + ". &7Claim with &f/vote&7.");
             if (l.isEmpty()) return;
             Txt.to(p, "Thank you for " + (l.size() == 1 ? "voting on &f" + siteName(l.get(0).site()) : "your &f" + l.size() + " votes") + "&7!");
-            Txt.to(p, "&aYou got " + Txt.plural(l.size(), "Vote Crate Key") + ". &7Open it with &f/crates &7in Survival.");
+            Txt.to(p, "&aYou got " + Txt.plural(l.size(), "Vote Crate Key") + ". &7Open with &f/crates &7in Survival. Voting streak: &f" + Txt.plural(streaks().streak(p.getUniqueId()).days(), "day") + "&7.");
         });
     }
 
@@ -205,6 +222,7 @@ public final class CCVotes extends JavaPlugin implements Listener {
         l.add("&7Different voters this month: &f" + votes.voters(month));
         l.add("&7Keys paid this week: &f" + votes.count("state = 'GRANTED' AND settled >= ?", week) + " &7all: &f" + votes.count("state = 'GRANTED'"));
         l.add("&7Waiting for a reward: &f" + votes.count("state = 'PENDING'") + " &7failed: &f" + votes.count("state = 'FAILED'"));
+        l.add("&7Streak rewards earned: &f" + streaks().earned() + " &7claimed: &f" + streaks().claimed(Streaks.Part.TRIM) + " templates, " + streaks().claimed(Streaks.Part.MATERIAL) + " materials");
         l.add("&7Refused, 30 days: duplicate &f" + votes.count("state = 'DUPLICATE'") + "&7, unknown &f" + votes.count("state = 'UNKNOWN'") + "&7, bad name &f" + votes.count("state = 'INVALID'"));
         for (Site s : settings.sites()) l.add("&7" + s.name() + " this month: &f" + votes.count("site = ? AND " + since, s.id(), month) + "&7, last: &f" + Txt.when(votes.last(s)));
         return l;

@@ -1,10 +1,11 @@
 # Changelog
 
-## 1.0.2
-* New optional `producers.<name>.separate-weekly-cap`: a producer's keys get their own weekly allowance and neither use nor fill the
-  crate, aggregate and high-tier caps. Used by CCVotes, so vote rewards and Endgame poll or playtest keys never block each other.
-  Without the setting nothing changes. An invalid value falls back to the shared caps.
-* Database, keys, catalog and API v1 are unchanged. 1.0.1 can be put back without touching the database.
+## 1.0.3
+* New optional `producers.<name>.uncapped`: a producer that limits its own keys. They have no weekly cap and neither use nor fill the crate,
+  aggregate and high-tier caps. Used by CCVotes, so votes and Endgame poll or playtest keys never block each other. An invalid value means `false`.
+* New optional `producers.<name>.note`: `/crates` shows these lines as the way to earn the key, and the matching limit.
+* Without these settings nothing changes. Database, keys, catalog and API v1 are unchanged. 1.0.1 can be put back without touching the database.
+* 1.0.2 was a release candidate with a separate weekly cap for votes. It was never installed on the server.
 
 ## 1.0.1
 * Fixed: authenticated players in the Survival worlds were refused crate and challenge menus. The login check now discovers

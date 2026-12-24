@@ -78,7 +78,7 @@ class PluginLifecycleTest {
         ChangelogProvider c = server.getServicesManager().load(ChangelogProvider.class);
         assertNotNull(c);
         assertEquals("CCCrates", c.pluginName());
-        assertEquals("1.0.2-mc1.21.11", c.version());
+        assertEquals("1.0.3-mc1.21.11", c.version());
         c.playerNotes().forEach(n -> assertFalse(n.toLowerCase().contains("oneblock island"), n));
     }
 

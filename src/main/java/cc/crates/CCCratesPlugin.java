@@ -56,7 +56,7 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 /**
- * CCCrates 1.0.2. Fail-closed: invalid catalogs or an unusable database disable the plugin entirely (no rewards at all).
+ * CCCrates 1.0.3. Fail-closed: invalid catalogs or an unusable database disable the plugin entirely (no rewards at all).
  * Everything that mints keys or touches inventories is off or locked until the owner verifies and enables it in config.yml.
  */
 // Not final: MockBukkit 4 loads a plugin main class through a generated subclass.

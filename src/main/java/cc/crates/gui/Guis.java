@@ -4,6 +4,7 @@ import cc.crates.bukkit.ItemFactory;
 import cc.crates.bukkit.Msg;
 import cc.crates.catalog.CrateDefinition;
 import cc.crates.catalog.Outcome;
+import cc.crates.service.CrateService;
 import cc.crates.service.Claim;
 import java.util.ArrayList;
 import java.util.List;
@@ -59,11 +60,13 @@ public final class Guis {
         return ChatColor.DARK_PURPLE + "" + ChatColor.BOLD + t;
     }
 
-    public static ItemStack crateItem(CrateDefinition d, int keys, boolean enabled, boolean sourceOn, String lock, String limit) {
+    public static ItemStack crateItem(CrateDefinition d, int keys, boolean enabled, boolean sourceOn, String lock, CrateService.Rules rules) {
         List<String> lore = new ArrayList<>();
         lore.add(ChatColor.GRAY + "Keys: " + ChatColor.YELLOW + keys);
-        lore.add(ChatColor.GRAY + "Earn: " + ChatColor.WHITE + d.keySource());
-        lore.add(ChatColor.GRAY + "Limit: " + ChatColor.WHITE + limit);
+        for (int i = 0; i < rules.earn().size(); i++) {
+            lore.add(ChatColor.GRAY + (i == 0 ? "Earn: " : "  ") + ChatColor.WHITE + rules.earn().get(i));
+        }
+        lore.add(ChatColor.GRAY + "Limit: " + ChatColor.WHITE + rules.limit());
         if (lock != null) {
             lore.add(ChatColor.RED + lock);
         } else if (!enabled) {

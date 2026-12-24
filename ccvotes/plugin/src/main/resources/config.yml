@@ -7,7 +7,7 @@ public-address: ""
 
 # One entry per server list.
 #   services: the service names its votes arrive with. A vote with any other service name is stored but never paid.
-#   hours:    one rewarded vote per player and listing in this time. Five minutes of delivery delay are allowed for.
+#   hours:    how often the site lets the same name vote. An earlier second vote is a duplicate. Five minutes of delivery delay are allowed for.
 #   reward:   false for a list whose rules do not allow rewards. Its votes are counted without a key.
 sites:
   eaglercraft:
@@ -27,9 +27,13 @@ sites:
     icon: GRASS_BLOCK
     note: "Press Vote and type your in-game name."
 
-# Every accepted vote gives one Vote Crate Key. Vote keys have their own allowance in CCCrates (producers.CCVotes.separate-weekly-cap),
-# apart from Endgame, challenge and other keys. It is a safety ceiling of 8 per listing and week: raise it there when you add a listing here.
-# A vote that ever meets the ceiling is saved and paid the next week.
+# Every accepted vote gives one Vote Crate Key, without a weekly limit (CCCrates: producers.CCVotes.uncapped: true).
+
+# Where streak rewards can be claimed: name of the place, then the worlds that share one inventory there. Leave out worlds with their own rules,
+# such as the End during an event.
+claim-worlds:
+  Survival: [world, world_nether]
+  OneBlock: [oneblock, oneblock_nether, oneblock_the_end, oneblock_hub]
 
 # A vote for a name nobody has ever logged in with waits this many days.
 expire-days: 60

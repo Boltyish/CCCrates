@@ -170,14 +170,15 @@ class ProducerTest {
 
     /** Server list votes and Endgame event keys use the same crate, but never each other's allowance. */
     @Test
-    void separateWeeklyCapNeitherUsesNorFillsTheSharedCaps() throws Exception {
+    void uncappedProducerNeitherUsesNorFillsTheSharedCaps() throws Exception {
         java.util.function.Consumer<org.bukkit.configuration.file.YamlConfiguration> cfg = y -> {
             for (String p : new String[] {"CCVotes", "CCEndgame"}) {
                 y.set("producers." + p + ".enabled", true);
                 y.set("producers." + p + ".realms", java.util.List.of("SURVIVAL"));
                 y.set("producers." + p + ".crates", java.util.List.of("vote"));
             }
-            y.set("producers.CCVotes.separate-weekly-cap", 3);
+            y.set("producers.CCVotes.uncapped", true);
+            y.set("producers.CCVotes.note", java.util.List.of("vote"));
             Kit.enableSource("vote", "event").accept(y);
             y.set("caps.survival-weekly-aggregate", 1);
         };
@@ -185,21 +186,25 @@ class ProducerTest {
         ProducerManager m = manager(k);
         var votes = m.register("CCVotes", 1, () -> true).handle();
         var endgame = m.register("CCEndgame", 1, () -> true).handle();
-        assertEquals("1/week (server votes count apart: /vote)", k.service.limitText(k.service.catalog().get("vote")));
-        for (int i = 1; i <= 3; i++) {
+        assertEquals("[vote] none for these, 1/week from other sources", rules(k, "vote"));
+        for (int i = 1; i <= 30; i++) {
             assertEquals(Status.GRANTED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v" + i).join().status());
         }
-        assertEquals(Status.CAP_REACHED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v4").join().status());
         assertEquals(Status.ALREADY_GRANTED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v1").join().status());
         assertEquals(Status.GRANTED, endgame.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "poll").join().status(), "votes used nothing of the shared cap");
         assertEquals(Status.CAP_REACHED, endgame.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "test").join().status(), "Endgame keeps its own limit");
-        assertEquals(4, m.balance(A, RewardRealm.SURVIVAL, "vote").join());
-        UUID b = UUID.fromString("00000000-0000-0000-0000-00000000000b");
-        assertEquals(Status.GRANTED, endgame.grantKey(b, RewardRealm.SURVIVAL, "vote", 1, "poll").join().status());
-        assertEquals(Status.GRANTED, votes.grantKey(b, RewardRealm.SURVIVAL, "vote", 1, "v1").join().status(), "and the other way round");
-        k.reconfigure(cfg.andThen(y -> y.set("producers.CCVotes.separate-weekly-cap", "lots")));
+        assertEquals(Status.GRANTED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v31").join().status(), "and the other way round");
+        assertEquals(32, m.balance(A, RewardRealm.SURVIVAL, "vote").join());
+        k.reconfigure(cfg.andThen(y -> y.set("producers.CCVotes.uncapped", "maybe")));
         assertEquals(1, k.settings.warnings().size());
-        assertEquals(Status.CAP_REACHED, votes.grantKey(b, RewardRealm.SURVIVAL, "vote", 1, "v2").join().status(), "invalid = shared caps");
+        assertEquals(Status.CAP_REACHED, votes.grantKey(A, RewardRealm.SURVIVAL, "vote", 1, "v32").join().status(), "invalid = shared caps");
+        assertEquals("[vote] 1/week", rules(k, "vote"));
+        assertEquals("1/week", new Kit().service.rules(new Kit().service.catalog().get("vote")).limit(), "without CCVotes: as before");
+    }
+
+    private static String rules(Kit k, String crate) {
+        var r = k.service.rules(k.service.catalog().get(crate));
+        return r.earn() + " " + r.limit();
     }
 
     @Test

@@ -75,10 +75,21 @@ public final class CrateService {
                 .filter(java.util.Objects::nonNull).orElse(d.enabledByDefault());
     }
 
-    /** The crate's limit as players read it. */
-    public String limitText(CrateDefinition def) {
-        boolean apart = settings.get().producers().values().stream().anyMatch(p -> p.enabled() && p.separateWeeklyCap() > 0 && p.allowsCrate(def.id()));
-        return def.cap() + (apart ? " (server votes count apart: /vote)" : "");
+    /** How a crate's keys are earned and limited, as players read it: the catalog's text, or that of the enabled producers. */
+    public record Rules(List<String> earn, String limit) {
+    }
+
+    public Rules rules(CrateDefinition def) {
+        List<String> earn = new ArrayList<>();
+        boolean uncapped = false;
+        for (Settings.ProducerSettings p : settings.get().producers().values()) {
+            if (p.enabled() && p.allowsCrate(def.id())) {
+                earn.addAll(p.note());
+                uncapped |= p.uncapped();
+            }
+        }
+        return new Rules(earn.isEmpty() ? List.of(def.keySource()) : List.copyOf(earn),
+                uncapped ? "none for these, " + def.cap() + " from other sources" : def.cap().toString());
     }
 
     public boolean keySourceEnabled(CrateDefinition d) {
@@ -124,9 +135,8 @@ public final class CrateService {
         // 2. caps
         List<CapPolicy.Rule> rules;
         try {
-            int own = settings.get().producer(g.producer()).map(Settings.ProducerSettings::separateWeeklyCap).orElse(0);
-            rules = own > 0 ? CapPolicy.separate(def, g.producer(), own, now)
-                    : CapPolicy.rules(def, g.scopeId(), now, settings.get().caps());
+            boolean uncapped = settings.get().producer(g.producer()).map(Settings.ProducerSettings::uncapped).orElse(false);
+            rules = uncapped ? List.of() : CapPolicy.rules(def, g.scopeId(), now, settings.get().caps());
         } catch (IllegalArgumentException e) {
             return GrantResult.denied(e.getMessage());
         }

@@ -19,12 +19,15 @@ public final class Db implements AutoCloseable {
 
     private static final String[] SCHEMA = {
         "CREATE TABLE IF NOT EXISTS vote(id INTEGER PRIMARY KEY AUTOINCREMENT, site TEXT NOT NULL, service TEXT NOT NULL, name TEXT NOT NULL, name_lower TEXT NOT NULL, stamp TEXT NOT NULL, "
-            + "received INTEGER NOT NULL, state TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', account TEXT, settled INTEGER, retry_at INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0)",
+            + "received INTEGER NOT NULL, state TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', account TEXT, settled INTEGER, retry_at INTEGER NOT NULL DEFAULT 0, told INTEGER NOT NULL DEFAULT 0, voted INTEGER NOT NULL DEFAULT 0, day TEXT NOT NULL DEFAULT '')",
         "CREATE INDEX IF NOT EXISTS vote_state ON vote(state, retry_at)",
         "CREATE INDEX IF NOT EXISTS vote_name ON vote(name_lower, received)",
         "CREATE INDEX IF NOT EXISTS vote_time ON vote(received)",
         "CREATE TABLE IF NOT EXISTS account(uuid TEXT PRIMARY KEY, name TEXT NOT NULL, name_lower TEXT NOT NULL, seen INTEGER NOT NULL)",
         "CREATE INDEX IF NOT EXISTS account_name ON account(name_lower)",
+        "CREATE INDEX IF NOT EXISTS vote_account ON vote(account)",
+        "CREATE TABLE IF NOT EXISTS reward(id INTEGER PRIMARY KEY AUTOINCREMENT, account TEXT NOT NULL, day TEXT NOT NULL, earned INTEGER NOT NULL, UNIQUE(account, day))",
+        "CREATE TABLE IF NOT EXISTS claim(reward INTEGER NOT NULL, part TEXT NOT NULL, item TEXT NOT NULL, place TEXT NOT NULL, before INTEGER NOT NULL, state TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(reward, part))",
     };
 
     private final Connection c;
@@ -38,12 +41,15 @@ public final class Db implements AutoCloseable {
             s.execute("PRAGMA synchronous=FULL");      // a stored vote must survive a power cut
             s.execute("PRAGMA busy_timeout=5000");
             for (String q : SCHEMA) s.execute(q);
+            // votes.db of 1.0.0: the columns are added, the votes stay. Votes fills them in.
+            for (String[] n : new String[][] {{"voted", "INTEGER NOT NULL DEFAULT 0"}, {"day", "TEXT NOT NULL DEFAULT ''"}})
+                if (count("SELECT COUNT(*) FROM pragma_table_info('vote') WHERE name = ?", n[0]) == 0) s.execute("ALTER TABLE vote ADD COLUMN " + n[0] + " " + n[1]);
         }
     }
 
     private PreparedStatement bind(String sql, Object... a) throws SQLException {
         PreparedStatement p = c.prepareStatement(sql);
-        for (int i = 0; i < a.length; i++) p.setObject(i + 1, a[i] instanceof java.util.UUID u ? u.toString() : a[i] instanceof Enum<?> e ? e.name() : a[i]);
+        for (int i = 0; i < a.length; i++) p.setObject(i + 1, a[i] instanceof java.util.UUID u ? u.toString() : a[i] instanceof Enum<?> e ? e.name() : a[i] instanceof java.time.LocalDate d ? d.toString() : a[i]);
         return p;
     }
 

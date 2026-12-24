@@ -48,7 +48,7 @@ final class Gui implements Listener {
             List<Component> l = new ArrayList<>();
             for (String s : lore) for (String w : wrap(s)) l.add(Txt.c(w));
             x.lore(l);
-            x.addItemFlags(ItemFlag.HIDE_ATTRIBUTES);
+            x.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         });
         return i;
     }
@@ -80,7 +80,7 @@ final class Gui implements Listener {
     }
 
     private void build(Player p, int keys) {
-        Screen s = new Screen("&2&lVote for the server", 4, false);
+        Screen s = new Screen("&2&lVote for the server", 5, false);
         boolean in = pl.links().authenticated(p);
         List<Site> sites = pl.settings().sites();
         long now = System.currentTimeMillis();
@@ -96,9 +96,11 @@ final class Gui implements Listener {
                 l.add(""); l.add("&eClick for the link");
                 s.set(10 + i, icon(site.icon()), "&a" + site.name(), l, q -> { q.closeInventory(); link(q, site); });
             }
+            if (in) week(s, pl.streaks().streak(p.getUniqueId()));
             s.set(29, Material.BOOK, "&fHow to vote", List.of("&71. Click a site above, then the link in chat.",
-                "&72. On the website, type your name exactly: &f" + p.getName(), "&73. Send the vote. You can vote on every site once each 24 hours.",
-                "&7Not online? The vote waits and is paid when you log in."), null);
+                "&72. On the website, type your name exactly: &f" + p.getName(), "&73. Send the vote. Every site counts, as often as it lets you vote.",
+                "&7That is all. Not online? The vote waits and is paid when you log in."), null);
+            s.set(31, Material.CHEST, "&6Streak rewards", in ? rewards(p) : List.of("Log in first to see your streak."), in ? this::claim : null);
             s.set(33, Material.TRIPWIRE_HOOK, "&fYour vote rewards", in ? status(p, keys, now) : List.of("Log in first to see your rewards."), null);
         } catch (SQLException e) { broken(p, e); return; }
         p.openInventory(s.frame().inv);
@@ -106,16 +108,66 @@ final class Gui implements Listener {
 
     private List<String> status(Player p, int keys, long now) throws SQLException {
         long week = Votes.weekStart(now, 0);
-        long wait = pl.votes().count("name_lower = ? AND state = 'PENDING'", p.getName().toLowerCase(java.util.Locale.ROOT));
+        long wait = pl.votes().count("account = ? AND state = 'PENDING'", p.getUniqueId().toString());
         List<String> l = new ArrayList<>();
         l.add("&7Vote keys earned this week: &f" + pl.votes().count("account = ? AND state = 'GRANTED' AND settled >= ?", p.getUniqueId().toString(), week));
         if (keys >= 0) l.add("&7Unused Vote Crate Keys: &f" + keys);
         if (wait > 0) l.add("&7Votes waiting for a reward: &f" + wait);
-        l.add("&7Your votes in total: &f" + pl.votes().count("name_lower = ? AND " + Votes.VALID, p.getName().toLowerCase(java.util.Locale.ROOT)));
+        l.add("&7Your votes in total: &f" + pl.votes().count("account = ? AND " + Votes.VALID, p.getUniqueId().toString()));
         l.add("");
-        l.add("&7Every vote gives 1 key: one vote per site, every 24 hours.");
+        l.add("&7Every vote on every site gives 1 key. There is no weekly limit.");
         l.add("&7Open keys with &f/crates &7in Survival.");
         return l;
+    }
+
+    /** Seven panes: done, today, still to come. */
+    private void week(Screen s, Streaks.Streak k) {
+        int done = k.progress();
+        for (int i = 1; i <= Streaks.WEEK; i++) {
+            boolean next = i == done + 1 && !k.today();
+            s.set(18 + i, i <= done ? Material.LIME_STAINED_GLASS_PANE : next ? Material.YELLOW_STAINED_GLASS_PANE : Material.WHITE_STAINED_GLASS_PANE,
+                (i <= done ? "&a" : next ? "&e" : "&7") + "Day " + i + (i == Streaks.WEEK ? ": reward" : ""), List.of(i <= done ? "&aDone" : next ? "&eVote today to fill this day" : "&7Still to come"), null);
+        }
+    }
+
+    private List<String> rewards(Player p) throws SQLException {
+        java.util.UUID id = p.getUniqueId();
+        Streaks.Streak k = pl.streaks().streak(id);
+        return List.of("&7Voting streak: &f" + Txt.plural(k.days(), "day") + " &7(" + k.progress() + " of " + Streaks.WEEK + ")",
+            k.today() ? "&aToday's vote counted" : "&eNo vote counted today yet", "",
+            "&7Unclaimed armor trim templates: &f" + pl.streaks().waiting(id, Streaks.Part.TRIM), "&7Unclaimed trim materials: &f" + pl.streaks().waiting(id, Streaks.Part.MATERIAL), "",
+            "&7One vote on any site counts for the day. More votes that day still give keys.",
+            "&7Every " + Streaks.WEEK + " days in a row: 1 armor trim template and 1 trim material of your choice.",
+            "&7Miss a day and the streak starts again. Earned rewards stay until you claim them. A new day starts at midnight Pacific Time.", "", "&eClick to choose and claim");
+    }
+
+    // ------------------------------------------------------------------ claiming streak rewards
+
+    void claim(Player p) {
+        try {
+            Screen s = new Screen("&2&lStreak rewards", 6, false);
+            long trims = pl.streaks().waiting(p.getUniqueId(), Streaks.Part.TRIM), mats = pl.streaks().waiting(p.getUniqueId(), Streaks.Part.MATERIAL);
+            String no = pl.claims().blocked(p);
+            s.set(4, Material.CHEST, "&6Unclaimed rewards", List.of("&7Armor trim templates: &f" + trims, "&7Trim materials: &f" + mats, "", no == null ? "&aClick an item below to choose it." : "&e" + no), null);
+            int i = 9;
+            for (Material m : Claims.TRIMS) if (i < 27) choice(s, i++, Streaks.Part.TRIM, m, trims);
+            int[] at = {29, 30, 31, 32, 33, 38, 39, 40, 41, 42};
+            for (i = 0; i < at.length; i++) choice(s, at[i], Streaks.Part.MATERIAL, Claims.MATERIALS.get(i), mats);
+            s.set(49, Material.ARROW, "&fBack", List.of(), this::vote);
+            p.openInventory(s.frame().inv);
+        } catch (SQLException e) { broken(p, e); }
+    }
+
+    private void choice(Screen s, int slot, Streaks.Part part, Material m, long open) {
+        s.set(slot, m, (open > 0 ? "&a" : "&7") + Claims.name(m), List.of(open > 0 ? "&eClick to choose" : "&7Vote " + Streaks.WEEK + " days in a row to earn one"), open > 0 ? p -> sure(p, part, m) : null);
+    }
+
+    private void sure(Player p, Streaks.Part part, Material m) {
+        Screen s = new Screen("&2&lTake this one?", 3, false);
+        s.set(11, Material.LIME_WOOL, "&aYes, take it", List.of("You get 1 " + Claims.name(m) + ". This cannot be changed later."), q -> { q.closeInventory(); pl.claims().take(q, part, m); });
+        s.set(13, m, "&f" + Claims.name(m), List.of(), null);
+        s.set(15, Material.RED_WOOL, "&cNo, go back", List.of(), this::claim);
+        p.openInventory(s.frame().inv);
     }
 
     private void link(Player p, Site s) {
