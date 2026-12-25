@@ -137,7 +137,7 @@ final class Gui implements Listener {
             k.today() ? "&aToday's vote counted" : "&eNo vote counted today yet", "",
             "&7Unclaimed armor trim templates: &f" + pl.streaks().waiting(id, Streaks.Part.TRIM), "&7Unclaimed trim materials: &f" + pl.streaks().waiting(id, Streaks.Part.MATERIAL), "",
             "&7One vote on any site counts for the day. More votes that day still give keys.",
-            "&7Every " + Streaks.WEEK + " days in a row: 1 armor trim template and 1 trim material of your choice.",
+            "&7Every " + Streaks.WEEK + " days in a row: 1 armor trim template and " + Claims.amount(Streaks.Part.MATERIAL) + " of a trim material, both your choice.",
             "&7Miss a day and the streak starts again. Earned rewards stay until you claim them. A new day starts at midnight Pacific Time.", "", "&eClick to choose and claim");
     }
 
@@ -159,12 +159,12 @@ final class Gui implements Listener {
     }
 
     private void choice(Screen s, int slot, Streaks.Part part, Material m, long open) {
-        s.set(slot, m, (open > 0 ? "&a" : "&7") + Claims.name(m), List.of(open > 0 ? "&eClick to choose" : "&7Vote " + Streaks.WEEK + " days in a row to earn one"), open > 0 ? p -> sure(p, part, m) : null);
+        s.set(slot, m, (open > 0 ? "&a" : "&7") + (Claims.amount(part) > 1 ? Claims.amount(part) + " " : "") + Claims.name(m), List.of(open > 0 ? "&eClick to choose" : "&7Vote " + Streaks.WEEK + " days in a row to earn one"), open > 0 ? p -> sure(p, part, m) : null);
     }
 
     private void sure(Player p, Streaks.Part part, Material m) {
         Screen s = new Screen("&2&lTake this one?", 3, false);
-        s.set(11, Material.LIME_WOOL, "&aYes, take it", List.of("You get 1 " + Claims.name(m) + ". This cannot be changed later."), q -> { q.closeInventory(); pl.claims().take(q, part, m); });
+        s.set(11, Material.LIME_WOOL, "&aYes, take it", List.of("You get " + Claims.amount(part) + " " + Claims.name(m) + ". This cannot be changed later."), q -> { q.closeInventory(); pl.claims().take(q, part, m); });
         s.set(13, m, "&f" + Claims.name(m), List.of(), null);
         s.set(15, Material.RED_WOOL, "&cNo, go back", List.of(), this::claim);
         p.openInventory(s.frame().inv);

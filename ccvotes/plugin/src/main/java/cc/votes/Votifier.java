@@ -46,7 +46,12 @@ final class Votifier {
     static void prepare(java.util.logging.Logger log) {
         Plugin p = Bukkit.getPluginManager().getPlugin("Votifier");
         if (p == null) return;
-        p.getLogger().setFilter(r -> { r.setMessage(redact(r.getMessage())); return true; });
+        p.getLogger().setFilter(r -> {
+            boolean refused = r.getMessage() != null && r.getMessage().startsWith(REFUSED);
+            r.setMessage(redact(refused ? explain(r.getMessage(), r.getThrown()) : r.getMessage()));
+            if (refused) r.setThrown(null);
+            return true;
+        });
         Path file = config(p).toPath();
         if (!Files.exists(file)) return;
         try {
@@ -64,7 +69,31 @@ final class Votifier {
         } catch (IOException | org.bukkit.configuration.InvalidConfigurationException e) { log.warning("plugins/Votifier/config.yml could not be prepared: " + e.getClass().getSimpleName()); }
     }
 
-    static String redact(String s) { return s == null ? null : SPOKEN.matcher(s).replaceAll("$1[hidden]"); }
+    /** Voters' addresses stay out of the log, also with debug on. */
+    private static final Pattern VOTER = Pattern.compile("(?i)(\\baddress: ?)[^\\s)]+");
+    private static final String REFUSED = "Unable to process vote from";
+    private static volatile String lastRefused;
+
+    static String redact(String s) { return s == null ? null : VOTER.matcher(SPOKEN.matcher(s).replaceAll("$1[hidden]")).replaceAll("$1[hidden]"); }
+
+    /** One line with the reason instead of a stack trace. NuVotifier only hands the reason over with debug: true. */
+    static String explain(String message, Throwable t) {
+        Throwable root = t;
+        for (int i = 0; i < 10 && root != null && root.getCause() != null; i++) root = root.getCause();
+        String why = root == null ? null : reason(root);
+        lastRefused = Txt.when(System.currentTimeMillis()) + ": " + (why == null ? "no reason given (set debug: true in plugins/Votifier/config.yml)" : why);
+        return why == null ? message : message + ": " + why;
+    }
+    private static String reason(Throwable t) {
+        String m = String.valueOf(t.getMessage()), l = m.toLowerCase(java.util.Locale.ROOT);
+        if (l.contains("signature")) return "wrong token: the token in this website's form is not the one for its service name in plugins/Votifier/config.yml";
+        if (l.contains("unknown service")) return "unknown service name (" + CCVotes.printable(m.length() > 80 ? m.substring(0, 80) : m) + "): give it a token with votes token <service> and list it under services in plugins/CCVotes/config.yml";
+        if (l.contains("challenge")) return "wrong challenge: a replayed or badly timed delivery";
+        if (l.contains("timestamp") || l.contains("missing")) return "incomplete vote";
+        return "not a Votifier v2 vote, often just a port scanner (" + CCVotes.printable(t.getClass().getSimpleName() + ": " + (m.length() > 80 ? m.substring(0, 80) : m)) + ")";
+    }
+    /** The last delivery NuVotifier turned away since the start, or null. */
+    static String lastRefused() { return lastRefused; }
     private static String random() { return new BigInteger(130, new SecureRandom()).toString(32); }
     private static void write(Path file, String text) throws IOException {
         Path tmp = file.resolveSibling("config.yml.new");

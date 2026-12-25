@@ -239,6 +239,7 @@ public final class CCVotes extends JavaPlugin implements Listener {
         Votifier.Net n = Votifier.net();
         if (n == null) { done.accept(l); return; }
         l.add(n.v1() ? "&eThe old v1 protocol is on. No site here needs it" : "&aOnly signed v2 votes are accepted");
+        l.add(Votifier.lastRefused() == null ? "&aNo delivery was refused since the start" : "&eLast refused delivery: &f" + Votifier.lastRefused());
         if (n.port() == Votifier.UNCHANGED_PORT) l.add("&eStill on NuVotifier's standard port, not one given by the host");
         Bukkit.getScheduler().runTaskAsynchronously(this, () -> {
             String p = Votifier.probe(n);

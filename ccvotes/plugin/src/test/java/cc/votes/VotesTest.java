@@ -275,6 +275,8 @@ class VotesTest {
         assertEquals(List.of("Bolt", "Coast", "Dune", "Flow", "Host", "Raiser", "Rib", "Sentry", "Shaper", "Snout", "Tide", "Wayfinder", "Wild"),
             Claims.choices(TRIM).stream().map(m -> Claims.name(m).replace(" Armor Trim", "")).sorted().toList(), "without Silence, Ward, Eye, Vex and Spire");
         assertEquals(10, Claims.MATERIALS.size());
+        assertEquals(1, Claims.amount(TRIM));
+        assertEquals(4, Claims.amount(MATERIAL));
         for (var m : java.util.stream.Stream.concat(Claims.TRIMS.stream(), Claims.MATERIALS.stream()).toList()) assertFalse(m.name().contains("NETHERITE") || m.name().contains("DEBRIS"), m.name());
         assertEquals("Coast Armor Trim", Claims.name(org.bukkit.Material.COAST_ARMOR_TRIM_SMITHING_TEMPLATE));
         assertEquals("Nether Quartz", Claims.name(org.bukkit.Material.QUARTZ));
@@ -284,6 +286,29 @@ class VotesTest {
         assertEquals("Your default NuVotifier token is [hidden]", Votifier.redact("Your default NuVotifier token is abc123xyz."));
         assertEquals("Your default Votifier token is [hidden]", Votifier.redact("Your default Votifier token is k9."));
         assertEquals("Loaded token for website: MCSL", Votifier.redact("Loaded token for website: MCSL"));
+    }
+
+    @Test void refusedDeliveriesSayWhyWithoutPrivateData() {
+        String m = "Unable to process vote from /192.0.2.1:1";
+        assertTrue(Votifier.explain(m, new RuntimeException("x", new IllegalStateException("Signature is not valid (invalid token?)"))).contains("wrong token"));
+        assertTrue(Votifier.lastRefused().contains("wrong token"));
+        assertTrue(Votifier.explain(m, new RuntimeException("Unknown service 'X'")).contains("unknown service name"));
+        assertTrue(Votifier.explain(m, new RuntimeException("Not in GZIP format")).contains("port scanner"));
+        assertEquals(m, Votifier.explain(m, null));
+        assertEquals("vote record -> Vote (from:MCSL username:Alex address:[hidden] timeStamp:1)", Votifier.redact("vote record -> Vote (from:MCSL username:Alex address:203.0.113.9 timeStamp:1)"));
+    }
+
+    @Test void bedrockPlayersArePaidWithAndWithoutTheDot() throws Exception {
+        UUID kid = new UUID(0, 2535400000000001L), java = UUID.randomUUID();
+        votes.loggedIn(kid, ".Xbox_Kid");
+        Entry a = vote("Eaglercraft", ".Xbox_Kid", "1"), b = vote("MCSL", "xbox_kid", "1");
+        assertEquals(State.GRANTED, state(a)); assertEquals(State.GRANTED, state(b));
+        assertEquals(List.of(kid, kid), keys);
+        assertEquals(State.DUPLICATE, vote("Eaglercraft", "Xbox_Kid", "2").state(), "with and without the dot is one player");
+        votes.loggedIn(java, "Xbox_Kid");
+        Entry c = vote("Eaglercraft", "Xbox_Kid", "3");
+        assertEquals(java, votes.entry(c.id()).account(), "a Java player's own name always comes first");
+        assertEquals(State.INVALID, vote("Eaglercraft", "..Kid", "4").state());
     }
 
     @Test void cratesBeingDownOnlyDelays() throws Exception {

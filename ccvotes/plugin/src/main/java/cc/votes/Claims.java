@@ -88,17 +88,24 @@ final class Claims implements Listener {
         return n;
     }
     private static boolean fits(Player p, ItemStack it) {
-        for (ItemStack s : p.getInventory().getStorageContents()) if (s == null || s.isEmpty() || s.isSimilar(it) && s.getAmount() < s.getMaxStackSize()) return true;
-        return false;
+        int room = 0;
+        for (ItemStack s : p.getInventory().getStorageContents()) {
+            if (s == null || s.isEmpty()) return true;
+            if (s.isSimilar(it)) room += s.getMaxStackSize() - s.getAmount();
+        }
+        return room >= it.getAmount();
     }
 
-    /** Gives one item, or says why not. The reward stays saved in every case where nothing was given. */
+    /** How many of the chosen item one reward gives. */
+    static int amount(Part p) { return p == Part.TRIM ? 1 : 4; }
+
+    /** Gives the whole reward, or nothing and says why not. The reward stays saved in every case where nothing was given. */
     void take(Player p, Part part, Material m) {
         if (!choices(part).contains(m)) return;
         check();
         String no = blocked(p);
         if (no != null) { Txt.to(p, no + " Your reward stays saved."); return; }
-        ItemStack it = new ItemStack(m);
+        ItemStack it = new ItemStack(m, amount(part));
         if (!fits(p, it)) { Txt.to(p, "&eYour inventory is full. &7Free one slot and claim again. Your reward stays saved."); return; }
         Open o = null;
         try {
@@ -114,8 +121,8 @@ final class Claims implements Listener {
             Txt.to(p, "&cSomething went wrong. Your reward is safe and is checked again automatically.");
             return;
         }
-        pl.getLogger().info("Streak reward " + o.reward() + ": " + p.getName() + " took " + m.name() + " in " + o.place());
-        Txt.to(p, "&aYou received 1 " + name(m) + ".");
+        pl.getLogger().info("Streak reward " + o.reward() + ": " + p.getName() + " took " + amount(part) + " " + m.name() + " in " + o.place());
+        Txt.to(p, "&aYou received " + amount(part) + " " + name(m) + ".");
     }
 
     /** Decides claims a crash left open, as soon as their player's inventory of that place is loaded. Does nothing when there are none. */

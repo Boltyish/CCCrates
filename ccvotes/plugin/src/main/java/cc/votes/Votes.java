@@ -61,7 +61,7 @@ public final class Votes {
     /** Votes that count, whatever became of the reward. */
     static final String VALID = "state IN ('PENDING','GRANTED','COUNTED','FAILED','EXPIRED')";
     private static final String COLUMNS = "id, site, service, name, stamp, received, state, detail, account, settled, voted";
-    private static final Pattern NAME = Pattern.compile("[A-Za-z0-9_]{1,16}");
+    private static final Pattern NAME = Pattern.compile("\\.?[A-Za-z0-9_]{1,16}");      // Bedrock players have a dot in front
     private static final long MINUTE = 60_000L, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
     /** A site's 24 hours can look a little shorter here because two deliveries never take equally long. */
     static final long SLACK = 5 * MINUTE;
@@ -106,6 +106,7 @@ public final class Votes {
         }
         service = cut(service, 64); name = cut(name, 32); stamp = cut(stamp, 64);
         Site site = s.byService(service);
+        name = owner(name);
         long at = voted(stamp, now);
         State state; String detail;
         if (!NAME.matcher(name).matches()) { state = State.INVALID; detail = "not a possible player name"; }
@@ -132,6 +133,13 @@ public final class Votes {
     }
 
     // ------------------------------------------------------------------ paying
+
+    /** Some sites do not take the dot of a Bedrock name. A name no account here has goes to the Bedrock player it belongs to, if there is one. */
+    private String owner(String name) throws SQLException {
+        if (name.startsWith(".") || !NAME.matcher(name).matches() || account(name) != null) return name;
+        Account bedrock = account("." + name);
+        return bedrock == null ? name : bedrock.name();
+    }
 
     /** The account that owns a name: the exact spelling first, otherwise whoever logged in last with it. Null when nobody did. */
     public Account account(String name) throws SQLException {
